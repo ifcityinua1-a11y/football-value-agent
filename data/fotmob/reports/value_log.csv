@@ -16,3 +16,8 @@ log_ts,kickoff,match,outcome,bk_odd,our_p,edge,value
 20261120_2057,21.11 05:10 К,Tijuana - Atlante: BTTS-1Т НІ,no,1.17,0.955,+0.118,БЕТ 1% (λ 0.56/0.11; Atlante n=8 у гостях — крихко; чутл. 0.94-0.97)
 20261120_2057,20.11 21:00 К,MC Oran - JS Saoura: BTTS-1Т НІ,no,1.075,0.974,+0.047,НІ БЕТ (нижче порога +5%)
 20261120_2057,21.11 03:40 К,Deportivo Cali - Millonarios: BTTS-1Т НІ,no,1.12,0.942,+0.055,0.5% max (межа; H2H 0:0 і 1:1 підтримують; чутл. 0.92-0.96)
+20261120_2125,2026-11-20 21:30 Kyiv,Andorra-Leganes,htft X/1,5.00,0.362,+,NO BET: bootstrap p10 edge +4% < +10% (HT/FT threshold), 2/1 p10 -38%
+20261120_2125,2026-11-20 21:30 Kyiv,Andorra-Leganes,htft 2/1,25.00,0.105,+,NO BET: bootstrap p10 edge -38%, reality band wide
+20261120_2125,2026-11-21 07:00 Kyiv,Hiroshima-Yokohama,htft X/1,4.50,0.438,+,BET 0.5%: bootstrap p10 +20.1% survives; risks: J1 halves correlation, Hiroshima 1T ga=0/12 sample, H2H 3:0 Yokohama
+20261120_2125,2026-11-20 21:45 Kyiv,Southend-Boreham Wood,htft X/2,14.00,0.268,+,BET 0.5%: bootstrap p10 +113% most stable cell; H2H 0:2 supports Boreham; model-market disagreement on 2/2 noted
+20261120_2125,2026-11-20 21:45 Kyiv,Southend-Boreham Wood,htft 1/2,25.00,0.089,+,NO BET: p10 edge -41%
