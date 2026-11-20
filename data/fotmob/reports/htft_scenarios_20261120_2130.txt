@@ -1,0 +1,66 @@
+Матчів у вікні 24 год: 571; ліг з даними: 63/571
+LaLiga | 2026-11-20T20:00 Київ | Athletic Club - Espanyol => ТОП: 1/1 P=20% (частота в лізі 27%) | 2-й: X/1 17%
+J. League 3 | 2026-11-21T05:00 Київ | Ehime FC - FC Gifu => ТОП: 1/1 P=27% (частота в лізі 26%) | 2-й: 2/2 16%
+J. League 3 | 2026-11-21T05:00 Київ | Gainare Tottori - Nagano Parceiro => ТОП: 2/2 P=23% (частота в лізі 21%) | 2-й: X/1 20%
+J. League 3 | 2026-11-21T05:00 Київ | Kochi United SC - Fukushima United => ТОП: 2/2 P=43% (частота в лізі 21%) | 2-й: X/X 13%  <<< СЦЕНАРІЙ ВИДІЛЕНО
+J. League 3 | 2026-11-21T05:00 Київ | Matsumoto Yamaga - FC Ryūkyū => ТОП: 1/1 P=24% (частота в лізі 26%) | 2-й: X/1 19%
+J. League 3 | 2026-11-21T05:00 Київ | Nara Club - SC Sagamihara => ТОП: 1/1 P=35% (частота в лізі 26%) | 2-й: 2/2 14%
+J. League 3 | 2026-11-21T05:00 Київ | Thespa Gunma - Tochigi SC => ТОП: 2/2 P=26% (частота в лізі 21%) | 2-й: 1/1 17%
+J. League 3 | 2026-11-21T05:00 Київ | Zweigen Kanazawa - Kagoshima United => ТОП: 1/1 P=31% (частота в лізі 26%) | 2-й: X/1 15%
+Super League | 2026-11-21T08:30 Київ | Persebaya Surabaya - Java United F.C. => ТОП: 1/1 P=29% (частота в лізі 30%) | 2-й: X/X 17%
+Super League | 2026-11-21T08:30 Київ | Persik - PSIM Yogyakarta => ТОП: 1/1 P=21% (частота в лізі 30%) | 2-й: X/X 19%
+Erovnuli Liga | 2026-11-21T10:00 Київ | FC Samgurali Tskhaltubo - Iberia 1999 => ТОП: 2/2 P=28% (частота в лізі 18%) | 2-й: 1/1 18%
+Premier League | 2026-11-21T10:30 Київ | Shamakhi FK - Turan Tovuz => ТОП: X/2 P=25% (частота в лізі 15%) | 2-й: 2/2 17%
+Frauen-Bundesliga | 2026-11-21T11:00 Київ | Eintracht Frankfurt (W) - Hamburger SV (W) => ТОП: 1/1 P=44% (частота в лізі 33%) | 2-й: X/1 20%
+II Liga | 2026-11-21T11:00 Київ | Rekord Bielsko-Biała - Śląsk Wrocław ll => ТОП: 2/2 P=21% (частота в лізі 19%) | 2-й: 1/1 18%
+[ВІДМОВА] II Liga | 2026-11-21T11:00 Київ | Sokół Kleczew - GKS Tychy: n=18/7 (<8)
+[ВІДМОВА] Premier League | 2026-11-21T11:00 Київ | Syunik - Urartu FC: n=5/19 (<8)
+[ВІДМОВА] Prva Liga | 2026-11-21T11:00 Київ | FK Skopje - Arsimi: n=6/22 (<8)
+V-League | 2026-11-21T11:00 Київ | Nam Định - Hải Phòng => ТОП: X/1 P=22% (частота в лізі 16%) | 2-й: 1/1 19%
+[ВІДМОВА] V-League | 2026-11-21T11:00 Київ | Trường Tươi Đồng Nai - Ha Nội FC: n=4/16 (<8)
+[ВІДМОВА] II Liga | 2026-11-21T11:30 Київ | Avia Świdnik - Legia Warszawa II: n=8/7 (<8)
+1. CFL | 2026-11-21T12:00 Київ | OFK Mladost Donja Gorica - FK Arsenal Tivat => ТОП: X/1 P=20% (частота в лізі 17%) | 2-й: 1/1 18%
+[ВІДМОВА] 1. CFL | 2026-11-21T12:00 Київ | Otrant - FK Bokelj: n=7/24 (<8)
+2. Bundesliga | 2026-11-21T12:00 Київ | Hannover 96 - Greuther Fürth => ТОП: 1/1 P=27% (частота в лізі 26%) | 2-й: X/1 14%
+2. Bundesliga | 2026-11-21T12:00 Київ | 1. FC Nürnberg - Eintracht Braunschweig => ТОП: 1/1 P=34% (частота в лізі 26%) | 2-й: X/1 20%
+[ВІДМОВА] 2. Bundesliga | 2026-11-21T12:00 Київ | Wolfsburg - Holstein Kiel: n=5/21 (<8)
+Prva Liga | 2026-11-21T12:00 Київ | FK Vardar Skopje - GFK Tikves Kavadarci => ТОП: 1/1 P=31% (частота в лізі 29%) | 2-й: X/1 16%
+Super League | 2026-11-21T12:00 Київ | Bhayangkara Presisi Lampung FC - Persijap Jepara => ТОП: X/1 P=28% (частота в лізі 15%) | 2-й: 1/1 27%
+Super League | 2026-11-21T12:00 Київ | PSM Makassar - Persija Jakarta => ТОП: 2/2 P=34% (частота в лізі 18%) | 2-й: X/2 16%
+Superliga | 2026-11-21T12:00 Київ | Kokand 1912 - Sogdiana => ТОП: X/2 P=21% (частота в лізі 27%) | 2-й: X/X 20%
+Superliga | 2026-11-21T12:00 Київ | Nasaf Qarshi - Mashal Muborak => ТОП: 1/1 P=41% (частота в лізі 15%) | 2-й: X/1 27%  <<< СЦЕНАРІЙ ВИДІЛЕНО
+Liga Super | 2026-11-21T12:30 Київ | Melaka FC - Star City => ТОП: 2/2 P=27% (частота в лізі 25%) | 2-й: 1/1 18%
+[ВІДМОВА] LaLiga | 2026-11-21T13:00 Київ | Deportivo Alavés - Deportivo A Coruña: n=24/6 (<8)
+[ВІДМОВА] 3. Liga | 2026-11-21T13:00 Київ | Fortuna Düsseldorf - Sonnenhof Großaspach: n=6/6 (<8)
+[ВІДМОВА] 3. Liga | 2026-11-21T13:00 Київ | Fortuna Köln - Meppen: n=6/6 (<8)
+[ВІДМОВА] 3. Liga | 2026-11-21T13:00 Київ | Hoffenheim II - Preussen Münster: n=14/6 (<8)
+[ВІДМОВА] 3. Liga | 2026-11-21T13:00 Київ | Jahn Regensburg - Würzburger Kickers: n=15/7 (<8)
+3. Liga | 2026-11-21T13:00 Київ | SC Verl - RW Essen => ТОП: 1/1 P=30% (частота в лізі 27%) | 2-й: X/1 17%
+Eliteserien | 2026-11-21T13:00 Київ | Tromsø - Viking => ТОП: 1/1 P=24% (частота в лізі 37%) | 2-й: 2/2 23%
+Frauen-Bundesliga | 2026-11-21T13:00 Київ | FC Köln (W) - Werder Bremen (W) => ТОП: 1/1 P=37% (частота в лізі 33%) | 2-й: 2/2 15%
+[ВІДМОВА] Liga Super | 2026-11-21T13:00 Київ | Kelantan Red Warrior - Sabah: n=4/12 (<8)
+Ligue 2 | 2026-11-21T13:00 Київ | Laval - Montpellier => ТОП: 2/2 P=21% (частота в лізі 20%) | 2-й: X/2 21%
+[ВІДМОВА] Premier League | 2026-11-21T13:00 Київ | Shafa - FK Qabala: n=5/21 (<8)
+Premier League | 2026-11-21T13:00 Київ | Pamba Jiji - Coastal Union => ТОП: 1/1 P=23% (частота в лізі 29%) | 2-й: 2/2 20%
+Superliga | 2026-11-21T13:00 Київ | Xorazm - Buxoro => ТОП: X/2 P=26% (частота в лізі 27%) | 2-й: X/X 17%
+[ВІДМОВА] I Liga | 2026-11-21T14:30 Київ | Pogoń Grodzisk Mazowiecki - Arka Gdynia: n=16/7 (<8)
+I Liga | 2026-11-21T14:30 Київ | Polonia Warszawa - Stal Mielec => ТОП: 1/1 P=27% (частота в лізі 25%) | 2-й: X/1 21%
+I Liga | 2026-11-21T14:30 Київ | Ruch Chorzów - Warta Poznań => ТОП: 1/1 P=27% (частота в лізі 25%) | 2-й: 2/2 18%
+Eliteserien | 2026-11-21T15:00 Київ | Hamarkameratene - Fredrikstad => ТОП: 1/1 P=32% (частота в лізі 37%) | 2-й: 2/2 14%
+Erovnuli Liga | 2026-11-21T15:00 Київ | Dinamo Batumi - FC Rustavi => ТОП: 2/2 P=22% (частота в лізі 18%) | 2-й: X/X 19%
+[ВІДМОВА] Kategoria Superiore | 2026-11-21T15:00 Київ | Teuta Durrës - Laçi: n=23/5 (<8)
+Premier League | 2026-11-21T15:00 Київ | Ararat - BKMA => ТОП: 2/2 P=25% (частота в лізі 18%) | 2-й: X/2 17%
+LaLiga | 2026-11-21T15:15 Київ | Rayo Vallecano - Valencia => ТОП: 1/1 P=28% (частота в лізі 27%) | 2-й: X/X 18%
+3. Liga | 2026-11-21T15:30 Київ | Alemannia Aachen - Waldhof Mannheim => ТОП: 1/1 P=43% (частота в лізі 27%) | 2-й: 2/2 12%
+Eerste Divisie | 2026-11-21T15:30 Київ | FC Eindhoven - RKC Waalwijk => ТОП: 2/2 P=20% (частота в лізі 20%) | 2-й: 1/1 18%
+Premier League | 2026-11-21T15:30 Київ | JKT Tanzania - Simba SC => ТОП: 2/2 P=40% (частота в лізі 15%) | 2-й: X/X 17%  <<< СЦЕНАРІЙ ВИДІЛЕНО
+[ВІДМОВА] II Liga | 2026-11-21T15:45 Київ | Sandecja Nowy Sącz - Znicz Pruszków: n=16/6 (<8)
+1. CFL | 2026-11-21T17:00 Київ | Petrovac - Dečić Tuzi => ТОП: X/1 P=21% (частота в лізі 17%) | 2-й: 1/1 19%
+Eliteserien | 2026-11-21T17:00 Київ | Vålerenga - Start => ТОП: 1/1 P=36% (частота в лізі 37%) | 2-й: X/1 21%
+LaLiga | 2026-11-21T17:30 Київ | Sevilla - Real Betis => ТОП: 2/2 P=21% (частота в лізі 13%) | 2-й: 1/1 16%
+Kategoria Superiore | 2026-11-21T17:30 Київ | Partizani - Vllaznia => ТОП: 1/1 P=21% (частота в лізі 26%) | 2-й: X/X 19%
+Premier League | 2026-11-21T18:00 Київ | Dodoma Jiji FC - Fountain Gate FC => ТОП: 1/1 P=31% (частота в лізі 29%) | 2-й: X/X 25%
+Ligue 2 | 2026-11-21T19:00 Київ | Reims - Saint-Étienne => ТОП: 1/1 P=26% (частота в лізі 19%) | 2-й: X/X 16%
+[ВІДМОВА] 2. Bundesliga | 2026-11-21T19:30 Київ | St. Pauli - Bochum: n=5/21 (<8)
+
+Пораховано сценаріїв: 45
