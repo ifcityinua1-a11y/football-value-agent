@@ -1,0 +1,10 @@
+# Важкі FotMob-кеші — відтворювані, не зберігаємо в git
+data/fotmob/md/
+data/fotmob/_dates/
+data/fotmob/leagues/
+data/fotmob/_allleagues.json
+data/fotmob/_league_*.json
+data/fotmob/bookmaker/
+# службові логи запуску
+_*.log
+__pycache__/

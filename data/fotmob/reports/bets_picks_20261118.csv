@@ -1,0 +1,4 @@
+date,match,market,odd,stake_pct,league,rationale,result_note_area
+2026-11-18,Coritiba - Santos,1 (P1),3.52,1,BRA Série A,fair 2.47 vs 3.52; модель давала перевагу гостю,[див. result]
+2026-11-18,Gremio - Bahia,1 (P1),2.35,1,BRA Série A,fair 2.30 vs 2.35; Poisson/Elo обидва за,[див. result]
+2026-11-18,Cruzeiro - Palmeiras,Палмейрас не пропустить у 1Т,1.72,1,BRA Série A,ga1 виїзд=0.235 (n=17) проти норми 0.596; λ=0.256 -> P=77.5%; умова: склад без ротаци 3+
