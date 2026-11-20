@@ -21,3 +21,8 @@ log_ts,kickoff,match,outcome,bk_odd,our_p,edge,value
 20261120_2125,2026-11-21 07:00 Kyiv,Hiroshima-Yokohama,htft X/1,4.50,0.438,+,BET 0.5%: bootstrap p10 +20.1% survives; risks: J1 halves correlation, Hiroshima 1T ga=0/12 sample, H2H 3:0 Yokohama
 20261120_2125,2026-11-20 21:45 Kyiv,Southend-Boreham Wood,htft X/2,14.00,0.268,+,BET 0.5%: bootstrap p10 +113% most stable cell; H2H 0:2 supports Boreham; model-market disagreement on 2/2 noted
 20261120_2125,2026-11-20 21:45 Kyiv,Southend-Boreham Wood,htft 1/2,25.00,0.089,+,NO BET: p10 edge -41%
+20261120_2140,21.11 07:00 Kyiv,Kataller-Oita,htft all cells,-,-,-,ALL NO BET: найкраща X/1 p10 -8.5% (маржа Vbet ~18%)
+20261120_2140,21.11 07:00 Kyiv,Fujieda-Imabari,htft all cells,-,-,-,ALL NO BET: X/1 p10 -2.5%; X/X p10 -33%
+20261120_2140,21.11 07:00 Kyiv,Kochi-Fukushima,htft 2/2,3.41,0.506,+,NO BET: p10 edge +5.9% < +10% (поріг для складних ринків); value якщо кеф >=3.55
+20261120_2140,21.11 07:00 Kyiv,Kochi-Fukushima,reshis-time 1>2 first half,2.91,0.412,+,NO BET: точковий +22.9% але p10 -33% (нестабільно)
+20261120_2140,21.11 07:00 Kyiv,Kochi-Fukushima,goal both halves Ні,2.28,-,-,NO BET: Ні edge +3.6% (ниже порога), Так edge -18.2%
