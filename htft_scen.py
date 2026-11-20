@@ -162,28 +162,110 @@ def cmd_predict(hours=24):
     ts = dt2.datetime.now(TZ).strftime("%Y%m%d_%H%M")
     out_csv = f"data/fotmob/reports/htft_open_{ts}.csv"
     n_ok = 0
-    with open(out_csv, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["mid","kickoff_kyiv","league","home","away","top1","p1","base1","top2","p2","top3","p3","n_h","n_a"])
-        for m in ms:
-            lid = m["lid"]
-            if lid not in have: continue
-            try: rows = load_rows(lid)
-            except Exception: continue
-            if len(rows) < 30: continue
+    f = open(out_csv, "w", newline="", encoding="utf-8")
+    w = csv.writer(f)
+    hdr = ["mid","kickoff_utc","kickoff_kyiv","league","home","away","n_h","n_a","n_rows"]
+    hdr += ["p_"+c for c in CELLS] + ["base_"+c for c in CELLS] + ["refusal"]
+    w.writerow(hdr)
+    for m in ms:
+        lid = m["lid"]
+        if lid not in have: continue
+        try: rows = load_rows(lid)
+        except Exception: continue
+        if len(rows) < 30: continue
+        ref = ""
+        def find(nm):
+            best = None
+            for tt in set(r["home"] for r in rows) | set(r["away"] for r in rows):
+                if nrm(tt) == nrm(nm): return tt
+                if nrm(nm) in nrm(tt) or nrm(tt) in nrm(nm): best = tt
+            return best
+        H, A = find(m["h"]), find(m["a"])
+        hs = [r for r in rows if r["home"] == H] if H else []
+        aw = [r for r in rows if r["away"] == A] if A else []
+        pr = None
+        if not H or not A: ref = "nomatch"
+        elif len(hs) < 8 or len(aw) < 8: ref = f"n={len(hs)}/{len(aw)}"
+        else:
             pr = predict_match(rows, m["h"], m["a"])
-            if pr is None:
-                print(f"[ВІДМОВА] {m['lg']} | {m['utc']} UTC | {m['h']} - {m['a']}")
-                continue
-            t1, t2, t3 = pr["top"]
-            kyiv = (dt2.datetime.fromisoformat(m["utc"] + "+00:00") + dt2.timedelta(hours=2)).strftime("%d.%m %H:%M")
-            w.writerow([m["mid"], kyiv, m["lg"], m["h"], m["a"],
-                        t1, f"{pr['P'][t1]:.3f}", f"{pr['base'][t1]:.3f}",
-                        t2, f"{pr['P'][t2]:.3f}", t3, f"{pr['P'][t3]:.3f}",
-                        pr["n_home"], pr["n_away"]])
-            n_ok += 1
-            print(f"{m['lg']} | {kyiv} | {m['h']} - {m['a']} => {t1} P={pr['P'][t1]*100:.0f}% (ліга {pr['base'][t1]*100:.0f}%) | 2-й: {t2} {pr['P'][t2]*100:.0f}%")
-    print(f"\nЗбережено: {out_csv} ({n_ok} прогнозів)")
+        kyiv = (dt2.datetime.fromisoformat(m["utc"] + "+00:00") + dt2.timedelta(hours=2)).strftime("%d.%m %H:%M")
+        if pr is None:
+            w.writerow([m["mid"], m["utc"], kyiv, m["lg"], m["h"], m["a"], len(hs), len(aw), len(rows)] + [""]*18 + [ref])
+            print(f"[ВІДМОВА] {m['lg']} | {kyiv} | {m['h']} - {m['a']} ({ref})")
+            continue
+        row = [m["mid"], m["utc"], kyiv, m["lg"], m["h"], m["a"], len(hs), len(aw), len(rows)]
+        row += [f"{pr['P'][c]:.4f}" for c in CELLS]
+        row += [f"{pr['base'][c]:.4f}" for c in CELLS]
+        row += [""]
+        w.writerow(row)
+        n_ok += 1
+        t1 = pr["top"][0]
+        print(f"{m['lg']} | {kyiv} | {m['h']} - {m['a']} => {t1} {pr['P'][t1]*100:.0f}% (ліга {pr['base'][t1]*100:.0f}%)")
+    f.close()
+    print(f"\nЗбережено: {out_csv} ({n_ok} прогнозів + відмови)")
+
+LEAGUES_FULL = [("LaLiga2",140),("J1",223),("J2",8974),("J3",9136),("NatLeagueENG",117),("EersteDivisie",111),("SUI-Challenge",163),("BEL-1DivB",264),("GER2",146),("GER3",8971),("FRA-L2",8973),("NOR",59)]
+
+def cmd_backfill(minn=8):
+    """Walk-forward прогнози на всі історичні матчі ліг: повна матриця + факт."""
+    ts = dt2.datetime.now(TZ).strftime("%Y%m%d_%H%M")
+    out_csv = f"data/fotmob/reports/htft_history_{ts}.csv"
+    total = 0
+    f = open(out_csv, "w", newline="", encoding="utf-8")
+    w = csv.writer(f)
+    hdr = ["league","lid","mid","ts","home","away","n_h","n_a","n_rows","true_cell"] + ["p_"+c for c in CELLS] + ["base_"+c for c in CELLS]
+    w.writerow(hdr)
+    for lname, lid in LEAGUES_FULL:
+        try: rows = json.load(open(f"data/fotmob/tables/{lid}_rows.json"))
+        except Exception:
+            print(f"{lname}: немає rows, пропуск"); continue
+        def t(r): return time.mktime(time.strptime(r["ts"][:19], "%Y-%m-%dT%H:%M:%S"))
+        rows = sorted([r for r in rows if t(r) <= NOW and all(r.get(k) is not None for k in ("hg1","ag1","hg2","ag2"))], key=lambda r: r["ts"])
+        if len(rows) < 30:
+            print(f"{lname}: only {len(rows)} rows, skip"); continue
+        teams = set(r["home"] for r in rows) | set(r["away"] for r in rows)
+        idx_h = {x: [] for x in teams}; idx_a = {x: [] for x in teams}
+        for k, r in enumerate(rows):
+            idx_h[r["home"]].append(k); idx_a[r["away"]].append(k)
+        nlg = 0
+        for k, r in enumerate(rows):
+            hs = [rows[j] for j in idx_h[r["home"]] if j < k]
+            aw = [rows[j] for j in idx_a[r["away"]] if j < k]
+            if len(hs) < minn or len(aw) < minn: continue
+            pr = predict_match_from_sorted(rows, k, hs, aw)
+            if pr is None: continue
+            row = [lname, lid, r["id"], r["ts"][:16], r["home"], r["away"], len(hs), len(aw), len(rows), pr["true"]]
+            row += [f"{pr['P'][c]:.4f}" for c in CELLS]
+            row += [f"{pr['base'][c]:.4f}" for c in CELLS]
+            w.writerow(row); nlg += 1
+        print(f"{lname}: записано {nlg}")
+        total += nlg
+    f.close()
+    print(f"\nЗбережено: {out_csv} ({total} рядів)")
+
+def predict_match_from_sorted(rows, k, hs, aw):
+    """Прогноз для rows[k] тільки малим prior; повертає P, base, true."""
+    prior = rows[:k]
+    if not prior: return None
+    def rate2(l, c): n = len(l); return (sum(r2[c] for r2 in l) + 0.5) / (n + 1)
+    na1, nh1, na2, nh2 = rate2(prior,"hg1"), rate2(prior,"ag1"), rate2(prior,"hg2"), rate2(prior,"ag2")
+    l1h = rate2(hs,"hg1") * (rate2(aw,"hg1") / na1); l1a = rate2(aw,"ag1") * (rate2(hs,"ag1") / nh1)
+    l2h = rate2(hs,"hg2") * (rate2(aw,"hg2") / na2); l2a = rate2(aw,"ag2") * (rate2(hs,"ag2") / nh2)
+    Pc = pois_cells(l1h, l1a, l2h, l2a)
+    Pp = {c: max(Pc.get(c, 0), 1e-4) for c in CELLS}
+    s = sum(Pp.values()); Pp = {c: Pp[c] / s for c in CELLS}
+    def emp(l):
+        d = {c: 1.2 for c in CELLS}
+        for rr in l: d[cell_of(rr)] += 1
+        s2 = sum(d.values()); return {c: d[c] / s2 for c in CELLS}
+    Dh, Da = emp(hs), emp(aw)
+    Pe = {c: 0.5 * Dh[c] + 0.5 * Da[c] for c in CELLS}
+    s = sum(Pe.values()); Pe = {c: Pe[c] / s for c in CELLS}
+    Pb = {c: 0.5 * Pp[c] + 0.5 * Pe[c] for c in CELLS}
+    basec = {c: 0 for c in CELLS}
+    for rr in prior: basec[cell_of(rr)] += 1
+    nb = len(prior)
+    return {"P": Pb, "base": {c: basec[c] / nb for c in CELLS}, "true": cell_of(rows[k])}
 
 def cmd_verify(path=None):
     path = path or sorted(glob.glob("data/fotmob/reports/htft_open_*.csv"))[-1]
@@ -215,6 +297,8 @@ if __name__ == "__main__":
         hours = 24
         if len(sys.argv) > 2: hours = int(sys.argv[2])
         cmd_predict(hours)
+    elif mode == "backfill":
+        cmd_backfill(int(sys.argv[2]) if len(sys.argv) > 2 else 8)
     elif mode == "verify":
         cmd_verify(sys.argv[2] if len(sys.argv) > 2 else None)
     else:
