@@ -5,3 +5,9 @@ log_ts,kickoff,match,outcome,bk_odd,our_p,edge,value
 20261120_1215,2026-11-20T17:00:00+00:00,Molde - Bodo/Glimt,cards Molde win,1.76,0.626,+0.101,1
 20261120_1215,2026-11-20T16:30:00+00:00,Al Ahli - Al Nassr FC,corners total over 8.5,1.70,0.835,+0.419,1
 20261120_1215,2026-11-20T19:30:00+00:00,Bayern Munchen - 1. FC Koln,cards Koln over 1.5,1.60,0.619,-0.010,0
+20261120_2030,20.11 21:00 К,Almere City - NAC Breda: Almere кутові >4.5,>4.5,1.6,0.7,+0.05,"0.5 max або проп (NAC отримує лише 3.62/м, n=8; наївний +20% скориговано)"
+20261120_2030,20.11 21:00 К,Helmond - FC Dordrecht: Dordrecht більше ЖК,win,2.32,0.498,+0.156,VALUE БЕТ 1% (H2H теж за Дордрехт)
+20261120_2030,20.11 21:00 К,Jong Utrecht - FC Emmen: Emmen більше ЖК,win,1.53,0.655,+0.003,НІ БЕТ (fair 1.53 = кеф)
+20261120_2030,20.11 21:00 К,Vitesse - Jong AZ: Vitesse кутові-він,win,1.43,0.7,+0.001,НІ БЕТ (fair 1.43 = кеф)
+20261120_2030,20.11 20:15 К,Rapperswil-Jona - Aarau: Rapperswil кутові-він,win,2.2,0.443,-0.026,"НІ БЕТ (H2H кутові за Аарау: 8-4, 14-2, 10-3)"
+20261120_2030,20.11 ?:00 К,Lierse - KSC Lokeren: Lokeren кутові-він,win,1.59,0.611,-0.028,НІ БЕТ (fair 1.64)
