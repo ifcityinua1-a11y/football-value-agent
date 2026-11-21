@@ -214,12 +214,13 @@ class DrawModel:
         h2h_adj = ""
         if n_h >= MIN_H2H:
             if h2s >= H2H_THR:
-                p = 0.75 * p + 0.25 * min(h2s, 0.40)
+                p = 0.75 * p + 0.25 * h2s      # без капу на H2H (вирішено 21.11: верхній відсоток нічиєї не обмежуємо)
                 h2h_adj = f"H2H X {h2s*100:.0f}%({n_h})+"
             elif h2s == 0 and n_h >= MIN_H2H_NEG:
                 p *= 0.9
                 h2h_adj = f"H2H X 0%({n_h})-"
-        p = max(0.10, min(0.40, p))
+        # лише нижня підлога: верхню межу знято за рішенням користувача (21.11)
+        p = max(0.10, p)
         return dict(p=p, base_lg=base_lg, ph=ph, pa=pa, mn=mn, ch=ch, ca=ca,
                     gap=gap, gap_adj=gap_adj, p_team=p_team, p_clus=p_clus,
                     n_clus=n_clus, h2h_share=h2s, n_h2h=n_h, h2h_adj=h2h_adj), None
