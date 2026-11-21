@@ -1,0 +1,60 @@
+mid;kickoff_utc;league;home;away;p_final;base_lg;dsh_h;dsh_a;min_dsh;cluster_h;cluster_a;gap;n_cluster_cell;h2h_share;n_h2h;h2h_adj;refusal
+6672247;2026-11-21T20:30;Primera Nacional Promotion Playoff;Colón;Deportivo Morón;;;;;;;;;;;;;no_table
+6506261;2026-11-21T20:30;Taca de Portugal;Vitória de Guimarães;Braga;;;;;;;;;;;;;no_table
+1000017306;2026-11-21T20:30;Liga 1;Alianza Lima;FC Cajamarca;;;;;;;;;;;;;league_draw<27%(0.252)
+5103722;2026-11-21T20:30;Série A;Bahia;Coritiba;;;;;;;;;;;;;league_draw<27%(0.261)
+6580836;2026-11-21T21:00;Major League Soccer Playoff;FC Dallas;Portland Timbers;;;;;;;;;;;;;no_table
+6365921;2026-11-21T21:00;Liga Nacional - Apertura;Genesis FC;Atletico Independiente;;;;;;;;;;;;;no_table
+5861329;2026-11-21T21:00;Liga Nacional Apertura;Deportivo Mixco;Deportivo Malacateco;;;;;;;;;;;;;no_table
+5962492;2026-11-21T21:00;Primera Division - Apertura;Atletico Balboa;Firpo;;;;;;;;;;;;;no_table
+5962491;2026-11-21T21:00;Primera Division - Apertura;CD Águila;CD Platense Municipal;;;;;;;;;;;;;no_table
+5962493;2026-11-21T21:00;Primera Division - Apertura;CD FAS;CD Cacahuatique;;;;;;;;;;;;;no_table
+5962495;2026-11-21T21:00;Primera Division - Apertura;Isidro Metapan;Inter Santa Tecla;;;;;;;;;;;;;no_table
+5962496;2026-11-21T21:00;Primera Division - Apertura;Municipal Limeno;Alianza FC;;;;;;;;;;;;;no_table
+1000013273;2026-11-21T21:00;Primera División;O'Higgins;Universidad de Chile;;;;;;;;;;;;;no_table
+1000022380;2026-11-21T21:15;Primera División;ABB;Aurora;;;;;;;;;;;;;league_draw<27%(0.206)
+1000024432;2026-11-21T21:30;Primera B - Championship Decider;Cobreloa;San Luis;;;;;;;;;;;;;no_table
+1000022587;2026-11-21T21:30;Primera División;Carabobo FC;Portuguesa FC;0.296;0.291;0.333;0.667;0.333;ЛІДЕР;СЕРЕДН;0.36;0;0.33;3;H2H X 33%(3)+;OK
+1000022596;2026-11-21T21:30;Primera División;Deportivo Táchira;Caracas;0.308;0.291;0.167;0.167;0.167;ЛІДЕР;НАД АУТ;0.83;0;0.40;5;H2H X 40%(5)+;OK
+1000022040;2026-11-21T21:30;Serie A - Championship Round;Universidad Católica;Barcelona SC;;;;;;;;;;;;;no_table
+5887408;2026-11-21T22:00;USL Super League;Sporting JAX (W);Carolina Ascent FC (W);;;;;;;;;;;;;no_table
+1000021774;2026-11-21T22:30;Copa Sudamericana;Atlético-MG;Boca Juniors;;;;;;;;;;;;;no_table
+1000014647;2026-11-21T22:50;Liga MX;Pachuca;Toluca;0.271;0.273;0.333;0.417;0.333;СЕРЕДН;ЛІДЕР;0.31;0;1.00;1;;OK
+6580837;2026-11-21T23:00;Major League Soccer Playoff;Inter Miami CF;Columbus Crew;;;;;;;;;;;;;no_table
+5887409;2026-11-21T23:00;USL Super League;Tampa Bay Sun FC (W);Brooklyn FC (W);;;;;;;;;;;;;no_table
+1000014646;2026-11-21T23:00;Liga MX;Santos Laguna;León;0.262;0.273;0.083;0.417;0.083;ПІДЛІД;СЕРЕДН;0.12;0;0.00;1;;OK
+6365919;2026-11-21T23:15;Liga Nacional - Apertura;Estrella Roja;Lobos UPNFM;;;;;;;;;;;;;no_table
+5833836;2026-11-21T23:30;Primera Division Apertura;Puntarenas FC;Club Sport Herediano;;;;;;;;;;;;;no_table
+1000013275;2026-11-21T23:30;Primera División;Universidad de Concepción;Ñublense;;;;;;;;;;;;;no_table
+1000022381;2026-11-21T23:30;Primera División;Oriente Petrolero;Independiente Petrolero;;;;;;;;;;;;;league_draw<27%(0.206)
+1000024444;2026-11-22T00:00;Primera B - Promotion Play-offs - 1st Round;Deportes Copiapó;Antofagasta;;;;;;;;;;;;;no_table
+5103723;2026-11-22T00:00;Série A;Chapecoense;Cruzeiro;;;;;;;;;;;;;league_draw<27%(0.261)
+6702465;2026-11-22T00:30;Primera Nacional Promotion Playoff;Gimnasia Jujuy;Deportivo Madryn;;;;;;;;;;;;;no_table
+6663662;2026-11-22T01:00;NWSL Playoff;Washington Spirit (W);Kansas City Current (W);;;;;;;;;;;;;no_table
+1000014648;2026-11-22T01:00;Liga MX;Pumas;Monterrey;0.266;0.273;0.417;0.250;0.250;СЕРЕДН;ПІДЛІД;0.19;0;1.00;1;;OK
+1000024433;2026-11-22T01:15;Primera A;Once Caldas;Atlético Nacional;0.292;0.303;0.333;0.333;0.333;ПІДЛІД;ЛІДЕР;0.61;0;0.50;2;;OK
+6365920;2026-11-22T01:30;Liga Nacional - Apertura;Real España;CD Marathón;;;;;;;;;;;;;no_table
+6690248;2026-11-22T01:30;LPF Apertura;CD Árabe Unido;San Francisco FC;;;;;;;;;;;;;no_table
+5887410;2026-11-22T01:30;USL Super League;Dallas Trinity FC (W);Lexington SC (W);;;;;;;;;;;;;no_table
+5861330;2026-11-22T02:00;Liga Nacional Apertura;Guastatoya;Comunicaciones FC;;;;;;;;;;;;;no_table
+5833837;2026-11-22T02:00;Primera Division Apertura;Municipal Pérez Zeledón;Deportivo Saprissa;;;;;;;;;;;;;no_table
+1000017585;2026-11-22T02:00;A-League;Wellington Phoenix;Macarthur FC;0.290;0.309;0.167;0.167;0.167;ПІДЛІД;НАД АУТ;0.12;0;0.00;2;;OK
+1000024180;2026-11-22T02:00;Liga de Expansión MX - Apertura - Final;Atlético Morelia;Atlético La Paz;;;;;;;;;;;;;no_table
+6255290;2026-11-22T03:00;National League Championship;Eastern Suburbs AFC;Wellington Phoenix B;;;;;;;;;;;;;no_table
+1000014649;2026-11-22T03:00;Liga MX;Tigres;CF América;0.271;0.273;0.417;0.417;0.417;АУТСАЙД;ЛІДЕР;0.79;0;;0;;OK
+6284013;2026-11-22T04:00;Australian Championship Grp. B;Adelaide City;Broadmeadow Magic;;;;;;;;;;;;;no_table
+6284014;2026-11-22T04:00;Australian Championship Grp. B;Avondale FC;APIA Leichhardt FC;;;;;;;;;;;;;no_table
+5987264;2026-11-22T04:00;J. League 3;Roasso Kumamoto;Giravanz Kitakyushu;;;;;;;;;;;;;league_draw<27%(0.190)
+1000020340;2026-11-22T04:00;A-League Women;Melbourne Victory (W);Perth Glory (W);;;;;;;;;;;;;no_table
+5836384;2026-11-22T05:00;J. League 2;Tokushima Vortis;Shonan Bellmare;;;;;;;;;;;;;league_draw<27%(0.249)
+5987265;2026-11-22T05:00;J. League 3;Renofa Yamaguchi;Reilac Shiga;;;;;;;;;;;;;league_draw<27%(0.190)
+6503955;2026-11-22T05:00;K-League 1 Final Group B;Gimcheon Sangmu;Jeju SK;;;;;;;;;;;;;no_table
+6503956;2026-11-22T05:00;K-League 1 Final Group B;Gwangju FC;Bucheon FC 1995;;;;;;;;;;;;;no_table
+5155964;2026-11-22T05:00;K League 2;Daegu FC;Gimhae FC 2008;0.227;0.310;0.250;0.333;0.250;ПІДЛІД;АУТСАЙД;1.27;0;0.00;1;;OK
+5155965;2026-11-22T05:00;K League 2;Jeonnam Dragons;Ansan Greeners;0.291;0.310;0.250;0.167;0.167;АУТСАЙД;АУТСАЙД;0.01;0;0.00;3;;OK
+5987266;2026-11-22T06:00;J. League 3;FC Osaka;Kamatamare Sanuki;;;;;;;;;;;;;league_draw<27%(0.190)
+6671528;2026-11-22T07:30;China League Qualification;Dingnan United;Guizhou Zhucheng Athletic;;;;;;;;;;;;;no_table
+5155966;2026-11-22T07:30;K League 2;Paju Frontier;Cheonan City;0.297;0.310;0.417;0.417;0.417;НАД АУТ;НАД АУТ;0.10;0;1.00;1;;OK
+5155967;2026-11-22T07:30;K League 2;Seoul E-Land FC;Chungnam Asan FC;0.291;0.310;0.250;0.333;0.250;ЛІДЕР;ПІДЛІД;0.43;0;0.00;2;;OK
+5897672;2026-11-22T08:30;First League;FC Ufa;Ural;;;;;;;;;;;;;no_table
+6011916;2026-11-22T08:30;Super League;Isenmulang Kalteng;Borneo Samarinda;;;;;;;;;;;;;league_draw<27%(0.216)
