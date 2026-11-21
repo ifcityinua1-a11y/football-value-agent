@@ -343,16 +343,29 @@ def _played_from_history(j):
 _MD_LOCK = threading.Lock()
 
 
+def _md_finished(j):
+    """Перевірка: матч завершено? надійні прапорці: header.status.finished або general.finished."""
+    if not j:
+        return False
+    f1 = ((j.get("header", {}) or {}).get("status", {}) or {}).get("finished")
+    f2 = (j.get("general", {}) or {}).get("finished")
+    return f1 is True or f2 is True
+
+
 def fetch_md(mid):
     p = os.path.join(P_MD, f"{mid}.json")
     if os.path.exists(p):
         j = _jload(p)
-        if j:
+        # захист від отруєного кешу: у кеші незавершений матч — перечитуємо
+        # (раніше кешували не-розпочаті матчі з фейковим 0:0 — це брудні факти)
+        if j and _md_finished(j):
             return j
     j = api_get(f"{BASE}/api/data/matchDetails?matchId={mid}")
     with _MD_LOCK:
         time.sleep(PAUSE)
-    _jsave(p, j)
+    # КЕШУЄМО ЛИШЕ ЗАВЕРШЕНІ матчі: незавершений наступного разу перечитається
+    if _md_finished(j):
+        _jsave(p, j)
     return j
 
 
