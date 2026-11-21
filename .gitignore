@@ -8,3 +8,6 @@ data/fotmob/bookmaker/
 # службові логи запуску
 _*.log
 __pycache__/
+
+# сміття фаз 1-7 (football-data csv) не трекаємо; data/fotmob — окремо
+/data/*.csv
