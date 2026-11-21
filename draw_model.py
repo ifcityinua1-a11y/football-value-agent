@@ -258,6 +258,9 @@ class DrawModel:
                     refus[ref.split("(")[0]] += 1
                 else:
                     ev.append((res["p"], res["base_lg"], d))
+                    if os.environ.get("DRAW_DUMP"):
+                        with open(os.environ["DRAW_DUMP"], "a") as fh:
+                            fh.write(f"{lid};{r['ts']};{r['home']};{r['away']};{res['p']:.6f};{res['base_lg']:.6f};{int(d)}\n")
                     b = min(int(res["p"] * 10), 4)
                     cal[b][0] += 1
                     cal[b][1] += d
