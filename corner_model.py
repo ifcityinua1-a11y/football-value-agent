@@ -279,6 +279,20 @@ def cmd_model(a):
             w(f"  P(стан ПТ): дом-лідер {sp['H']*100:.0f}% | нічия {sp['D']*100:.0f}% | гість-лідер {sp['A']*100:.0f}%")
             w(f"  УМОВНІ λ (стан-калібровані): {lh:.1f}-{la:.1f} | очік. тотал {lh+la:.1f}")
             w(f"  ДУЕЛЬ (ум.): дом {w1*100:.0f}% / нічия {t1*100:.0f}% / гість {l1*100:.0f}%")
+            # H2H по кутових: матчі пари у вікні (урок 21.11: кейс Alianza-Cajamarca, Spartak-Cherno)
+            _h_, _a_ = res["home"], res["away"]
+            pair = [r for r in rows if ((r["home"] == _h_ and r["away"] == _a_) or
+                                        (r["home"] == _a_ and r["away"] == _h_))
+                    and r.get("corh") is not None and r.get("cora") is not None][-5:]
+            if pair:
+                def _h(r): return (r["corh"], r["cora"]) if r["home"] == _h_ else (r["cora"], r["corh"])
+                cells = [f"{str(r['ts'])[:10]}: {hh}:{aa}" for r, (hh, aa) in zip(pair, map(_h, pair))]
+                hw = sum(1 for (hh, aa) in map(_h, pair) if hh > aa)
+                w(f"  H2H кутові ({len(pair)} матчів): " + " | ".join(cells))
+                if (w1 >= l1 and hw == 0) or (l1 > w1 and hw == len(pair)):
+                    w("  > ⚠ H2H СУПЕРЕЧИТЬ: прогнозований переможець дуелі НЕ виграв жодного H2H — сигнал знецінено, звір руками")
+                elif max(w1, l1) >= 0.90:
+                    w("  > ⓘ 90%+ дуель — екстрим на малому n: реальний діапазон ±8 п.п.; дуель ≠ фора")
             dd = w1 - w0
             if abs(dd) >= 0.05:
                 d_ = "НА КОРИСТЬ дом-дуелі" if dd > 0 else "НА КОРИСТЬ гостя-дуелі"
