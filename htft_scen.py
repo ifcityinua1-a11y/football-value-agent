@@ -292,7 +292,8 @@ def predict_match_from_sorted(rows, k, hs, aw):
     basec = {c: 0 for c in CELLS}
     for rr in prior: basec[cell_of(rr)] += 1
     nb = len(prior)
-    return {"P": Pb, "base": {c: basec[c] / nb for c in CELLS}, "true": cell_of(rows[k])}
+    return {"P": Pb, "base": {c: basec[c] / nb for c in CELLS},
+            "true": (cell_of(rows[k]) if k < len(rows) else None)}
 
 # ===================== ТЗМ v2 (21.11.2026) =====================
 # Користувач: "опирайся поки на показники ліги". Чесний walk-forward бектест
