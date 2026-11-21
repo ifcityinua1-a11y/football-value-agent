@@ -1,0 +1,250 @@
+ВОКНО: 20.11 13:04 — 21.11 13:04 Київ
+ЛІГ: 86 | МАТЧІВ: 216
+Кубків відфільтровано: 26 |_blocked: 4
+---
+--- 20.11 (Київ) ---
+13:15  IRQ  Stars League                               Al Zawraa - Al Talaba
+13:30  IND  Indian Super League                        East Bengal FC - SC Delhi
+13:30  POL  II Liga                                    Swit Skolwin - Stal Stalowa Wola
+13:30  SIN  Premier League                             FC Jurong - Balestier Khalsa FC
+14:00  IDN  Super League                               Dewa United FC - Persita
+14:00  MKD  Prva Liga                                  Shkendija Haracine - Bashkimi
+14:00  THA  Thai League 2                              Police Tero FC - Chanthaburi FC
+14:00  UZB  Superliga                                  AGMK - Qizilqum Zarafshon
+14:00  UZB  Superliga                                  Lokomotiv Tashkent - Pakhtakor Tashkent
+14:15  VIE  V-League                                   Viettel - Song Lam Nghe An
+14:30  ROU  Liga II                                    FC Bihor Oradea - Gloria Bistrița
+14:45  UAE  Pro League                                 Kalba FC - Sharjah Cultural Club
+15:00  IND  I League                                   Mohammedan SC - Gokulam FC
+15:00  IRQ  Stars League                               Zakho - Al Shorta
+15:00  MAS  Liga Super                                 Terengganu - Brunei DPMM
+15:00  QAT  Qatar Stars League                         Al-Duhail SC - Qatar SC
+15:00  QAT  Qatar Stars League                         Al-Sadd - Lusail SC
+15:00  TAN  Premier League                             Polisi Tanzania FC - Young Africans
+15:30  TUN  Ligue I                                    CS Hammam-Lif - Etoile Métlaoui
+15:30  TUN  Ligue I                                    ES Hamam Sousse - PS Sakiet Eddaïer
+15:30  TUN  Ligue I                                    Olympique de Béja - Avenir de La Marsa
+15:30  UZB  Superliga                                  Navbahor Namangan - Neftchi Fargona
+16:00  GEO  Erovnuli Liga                              FC Gagra - Dila Gori
+16:00  GEO  Erovnuli Liga                              Spaeri - FC Meshakhte Tkibuli
+16:00  IND  Indian Super League                        Bengaluru FC - Mumbai City FC
+16:00  IRQ  Stars League                               Al Minaa - Karbalaa
+17:00  ALB  Kategoria Superiore                        Skënderbeu - Egnatia
+17:00  ARM  Premier League                             Shirak - Gandzasar
+17:00  AZE  Premier League                             Sumqayıt - Sabah FK
+17:25  UAE  Pro League                                 Shabab Al-Ahli Dubai F - Ajman
+17:30  QAT  Qatar Stars League                         Al-Gharafa - Al-Arabi
+17:30  ROU  Superliga                                  Botoșani - FC Voluntari
+17:30  TAN  Premier League                             Namungo FC - Mbeya City
+18:00  ALG  Ligue 1                                    ASO Chlef - USM Khenchela
+18:00  ALG  Ligue 1                                    ES Sétif - US Biskra
+18:00  BUL  First Professional League                  Septemvri Sofia - Lokomotiv Plovdiv
+18:00  CZE  FNL                                        FC Silon Táborsko - Slavia Prague B
+18:00  GEO  Erovnuli Liga                              Dinamo Tbilisi - Torpedo Kutaisi
+18:00  UKR  Premier League                             Shakhtar Donetsk - Liviy Bereh
+18:15  IRQ  Stars League                               Duhok - Erbil
+19:00  CYP  2. Division                                PAEEK - Chalkanoras Idaliou
+19:00  CZE  FNL                                        Karviná - Baník Ostrava B
+19:00  CZE  FNL                                        Příbram - Ústí nad Labem
+19:00  DEN  A-Liga                                     FC Nordsjælland (W) - Fortuna Hjørring (W)
+19:00  POL  Ekstraklasa                                Piast Gliwice - Korona Kielce
+19:00  POL  I Liga                                     Chrobry Głogów - Puszcza Niepołomice
+19:00  POL  II Liga                                    Lechia Zielona Góra - Chojniczanka Chojnice
+19:00  TUR  1. Lig                                     Iğdır FK - Ümraniyespor
+19:30  ALB  Kategoria Superiore                        Elbasani - FC Dinamo City
+19:30  AUT  2. Liga                                    Floridsdorfer AC - Austria Wien II
+19:30  AUT  2. Liga                                    Kapfenberger SV - FC Hertha Wels
+19:30  AUT  2. Liga                                    Rapid Wien II - BW Linz
+19:30  AUT  2. Liga                                    SKN St. Pölten - Voitsberg
+19:30  GER  2. Bundesliga                              Arminia Bielefeld - Magdeburg
+19:30  GER  2. Bundesliga                              Darmstadt - FC Heidenheim
+19:30  GER  Frauen-Bundesliga                          Union Berlin (W) - Bayer Leverkusen (W)
+19:30  GER  Regionalliga West                          Wattenscheid - FC Köln II
+19:30  KSA  Saudi Pro League                           Al Ahli - Al Nassr FC
+20:00  DEN  1. Division                                Aarhus Fremad - Hobro
+20:00  DEN  1. Division                                Kolding IF - AaB
+20:00  DEN  Superligaen                                AGF - Lyngby
+20:00  ESP  Primera Federacion - Group 2               CD Teruel - Hércules
+20:00  GER  3. Liga                                    TSV Havelse - Viktoria Köln 1904
+20:00  GER  Regionalliga Bayern                        FV Illertissen - VfB Eichstätt
+20:00  GER  Regionalliga Bayern                        TSV Buchbach - TSV Schwaben Augsburg
+20:00  GER  Regionalliga North                         Kickers Emden - Bremer SV
+20:00  GER  Regionalliga Northeast                     Lokomotive Leipzig - RSV Eintracht 1949
+20:00  GER  Regionalliga Northeast                     Magdeburg II - FSV Zwickau
+20:00  GER  Regionalliga Northeast                     RW Erfurt - VSG Altglienicke
+20:00  GER  Regionalliga Southwest                     Kickers Offenbach - VfR Mannheim
+20:00  GER  Regionalliga Southwest                     Mainz 05 II - TSV Steinbach
+20:00  NOR  Eliteserien                                Molde - Bodø/Glimt
+20:00  TAN  Premier League                             Azam FC - Singida Black Stars
+20:30  GER  Regionalliga West                          Borussia Dortmund II - Sportfreunde Lotte
+20:30  GER  Regionalliga West                          SC Wiedenbrück - Bochum II
+20:30  ROU  Superliga                                  FCV Farul Constanța - Universitatea Cluj
+20:30  SUI  Challenge League                           FC Rapperswil-Jona - Aarau
+20:30  SUI  Challenge League                           FC Stade Lausanne-Ouch - Kriens
+20:30  SUI  Challenge League                           Stade Nyonnais - Wil
+20:30  SUI  Challenge League                           Xamax - Etoile Carouge
+21:00  ALG  Ligue 1                                    MC Oran - JS Saoura
+21:00  BEL  First Division B                           Club Brugge NXT - Virton
+21:00  BEL  First Division B                           K. Lierse SK - KSC Lokeren
+21:00  FRA  Ligue 2                                    Annecy FC - Clermont Foot
+21:00  FRA  Ligue 2                                    Guingamp - Rodez
+21:00  FRA  Ligue 2                                    Metz - Boulogne
+21:00  FRA  Ligue 2                                    Nancy - Dijon
+21:00  FRA  Ligue 2                                    Red Star - Pau
+21:00  MNE  1. CFL                                     Mornar - Sutjeska
+21:00  NED  Eerste Divisie                             Almere City FC - NAC Breda
+21:00  NED  Eerste Divisie                             De Graafschap - MVV Maastricht
+21:00  NED  Eerste Divisie                             FC Den Bosch - VVV-Venlo
+21:00  NED  Eerste Divisie                             FC Volendam - Jong Ajax
+21:00  NED  Eerste Divisie                             Helmond Sport - FC Dordrecht
+21:00  NED  Eerste Divisie                             Heracles - Jong PSV
+21:00  NED  Eerste Divisie                             Jong FC Utrecht - FC Emmen
+21:00  NED  Eerste Divisie                             TOP Oss - Roda JC Kerkrade
+21:00  NED  Eerste Divisie                             Vitesse - Jong AZ Alkmaar
+21:15  SUI  Challenge League                           Yverdon - Winterthur
+21:30  AUT  2. Liga                                    Austria Salzburg - Admira Wacker
+21:30  ESP  LaLiga2                                    FC Andorra - Leganés
+21:30  GER  Bundesliga                                 Bayern München - 1. FC Köln
+21:30  ITA  Serie B                                    Hellas Verona - Cesena
+21:30  ITA  Serie C - Girone A                         Trento - Cittadella
+21:30  ITA  Serie C - Girone C                         Casertana - Salernitana
+21:30  POL  Ekstraklasa                                Pogoń Szczecin - Śląsk Wrocław
+21:30  POL  I Liga                                     Miedź Legnica - ŁKS Łódź
+21:30  SCO  Championship                               Inverness Caledonian T - Ayr United
+21:30  URU  Liga AUF Uruguaya Clausura                 Cerro - Nacional
+21:30  URU  Liga AUF Uruguaya Clausura                 Liverpool FC - Montevideo Wanderers
+21:30  URU  Liga AUF Uruguaya Clausura                 Racing - Central Español
+21:45  BEL  Belgian Pro League                         Cercle Brugge - Westerlo
+21:45  ENG  National League                            Southend United - Boreham Wood
+21:45  FRA  Ligue 1                                    Troyes - Le Havre
+21:45  NIR  Premiership                                Cliftonville - Glentoran
+21:45  WAL  Premier League                             Airbus UK Broughton - Colwyn Bay
+21:45  WAL  Premier League                             Briton Ferry Llansawel - Holywell Town
+21:45  WAL  Premier League                             Caernarfon - Connah's Quay Nomads
+21:45  WAL  Premier League                             Cardiff Met FC - Ammanford
+21:45  WAL  Premier League                             Flint Town United - Cambrian United
+21:45  WAL  Premier League                             Llandudno FC - Barry Town
+21:45  WAL  Premier League                             Penybont - Haverfordwest
+21:45  WAL  Premier League                             The New Saints - Trefelin BGC
+22:00  ENG  League One                                 Barnsley - Sheffield Wednesday
+22:00  ESP  LaLiga                                     Athletic Club - Espanyol
+22:00  ESP  Primera Federacion - Group 2               Villarreal B - Gimnàstic
+22:00  FRA  Premiere Ligue                             Toulouse (W) - Marseille (W)
+22:15  ESP  Primera Federacion - Group 2               Real Madrid Castilla - Real Murcia
+22:30  PAR  Division Profesional                       Sportivo Ameliano - Luqueño
+23:00  CHI  Primera División                           Cobresal - Audax Italiano
+23:30  COL  Primera A                                  Independiente Medellín - Santa Fe
+--- 21.11 (Київ) ---
+01:00  PAR  Division Profesional                       Recoleta - Guaraní
+01:30  CHI  Primera División                           Palestino - Unión La Calera
+01:35  COL  Primera A                                  Bucaramanga - América de Cali
+02:00  NZL  National League Championship               Auckland City FC - Napier City Rovers
+03:00  MEX  Liga MX                                    Puebla - Atlético de San Luis
+03:00  NZL  National League Championship               Miramar Rangers - Cashmere Technical
+03:00  NZL  National League Championship               Wellington Olympic - Birkenhead United
+03:40  COL  Primera A                                  Deportivo Cali - Millonarios
+04:00  CRC  Primera Division Apertura                  Escorpiones - Deportiva San Carlos
+04:00  NZL  National League Championship               Ferrymead Bays - Auckland FC B
+05:00  MEX  Liga MX                                    FC Juárez - Atlas
+05:10  MEX  Liga MX                                    Tijuana - Atlante
+06:00  AUS  A-League                                   Auckland FC - Melbourne Victory
+07:00  JPN  J. League                                  Kyoto Sanga FC - Urawa Red Diamonds
+07:00  JPN  J. League                                  Machida Zelvia - V-Varen Nagasaki
+07:00  JPN  J. League                                  Sanfrecce Hiroshima - Yokohama F.Marinos
+07:00  JPN  J. League                                  Tokyo Verdy - Nagoya Grampus
+07:00  JPN  J. League 2                                Blaublitz Akita - Montedio Yamagata
+07:00  JPN  J. League 2                                Fujieda MYFC - FC Imabari
+07:00  JPN  J. League 2                                Júbilo Iwata - RB Omiya Ardija
+07:00  JPN  J. League 2                                Kataller Toyama - Oita Trinita
+07:00  JPN  J. League 2                                Sagan Tosu - Vegalta Sendai
+07:00  JPN  J. League 2                                Tegevajaro Miyazaki - Iwaki FC
+07:00  JPN  J. League 2                                Tochigi City FC - Albirex Niigata
+07:00  JPN  J. League 2                                Ventforet Kofu - Vanraure Hachinohe
+07:00  JPN  J. League 2                                Yokohama FC - Hokkaido Consadole Sap
+07:00  JPN  J. League 3                                Ehime FC - FC Gifu
+07:00  JPN  J. League 3                                Gainare Tottori - Nagano Parceiro
+07:00  JPN  J. League 3                                Kochi United SC - Fukushima United
+07:00  JPN  J. League 3                                Matsumoto Yamaga - FC Ryūkyū
+07:00  JPN  J. League 3                                Nara Club - SC Sagamihara
+07:00  JPN  J. League 3                                Thespa Gunma - Tochigi SC
+07:00  JPN  J. League 3                                Zweigen Kanazawa - Kagoshima United
+07:00  JPN  WE League                                  Mynavi Sendai Ladies ( - Cerezo Osaka Sakai (W)
+07:00  KOR  K League 2                                 Busan I'Park - Cheongju FC
+07:00  KOR  K League 2                                 Suwon Samsung Bluewing - Gyeongnam FC
+07:00  KOR  K-League 1 Final Group A                   Jeonbuk Hyundai Motors - FC Seoul
+07:00  KOR  K-League 1 Final Group B                   Pohang Steelers - FC Anyang
+07:50  AUS  A-League Women                             Brisbane Roar FC (W) - Melbourne City FC (W)
+08:00  AUS  A-League                                   Central Coast Mariners - Perth Glory
+08:00  AUS  A-League Women                             Sydney FC (W) - Canberra United FC (W)
+08:00  JPN  J. League                                  Cerezo Osaka - FC Tokyo
+08:00  JPN  J. League                                  Kawasaki Frontale - Avispa Fukuoka
+08:00  JPN  WE League                                  AS Elfen Saitama (W) - JEF Ladies (W)
+09:00  JPN  J. League                                  Gamba Osaka - Fagiano Okayama FC
+09:30  KOR  K League 2                                 Gimpo FC - Suwon FC
+09:30  KOR  K League 2                                 Seongnam FC - Yongin FC
+09:30  KOR  K-League 1 Final Group A                   Gangwon FC - Daejeon Hana Citizen
+09:30  KOR  K-League 1 Final Group A                   Incheon United - Ulsan HD FC
+10:30  IDN  Super League                               Persebaya Surabaya - Java United F.C.
+10:30  IDN  Super League                               Persik - PSIM Yogyakarta
+10:40  AUS  A-League                                   Brisbane Roar FC - Sydney FC
+11:00  ROU  Liga II                                    CSC Dumbrăvița - CS Afumați
+11:00  ROU  Liga II                                    CSL Ștefănești - FC Unirea Slobozia
+11:00  ROU  Liga II                                    CSM Olimpia Satu Mare - Concordia Chiajna
+11:00  ROU  Liga II                                    CSM Reșița - FC Metaloglobus Bucure
+11:00  ROU  Liga II                                    CSM Slatina - ASA Târgu Mureș
+11:00  ROU  Liga II                                    FC Bacău - CS Dinamo București
+11:00  ROU  Liga II                                    Popești Leordeni - Comunal Șelimbăr
+12:00  GEO  Erovnuli Liga                              FC Samgurali Tskhaltub - Iberia 1999
+12:15  BUL  Second Professional League                 FC Chernomorets Burgas - Rilski Sportist
+12:30  AZE  Premier League                             Shamakhi FK - Turan Tovuz
+12:30  ROU  Liga II                                    Cetatea Suceava - ASU Politehnica Timișo
+12:30  TUR  1. Lig                                     Mardin 1969 Spor - Bandırmaspor
+12:30  TUR  1. Lig                                     İstanbulspor - Keçiörengücü
+12:30  TUR  Süper Lig                                  Gençlerbirliği - Gaziantep FK
+13:00  ARM  Premier League                             Syunik - Urartu FC
+13:00  ENG  Premier League U18                         Birmingham City U18 - Aston Villa U18
+13:00  ENG  Premier League U18                         Brighton & Hove Albion - Fulham U18
+13:00  ENG  Premier League U18                         Chelsea U18 - Arsenal U18
+13:00  ENG  Premier League U18                         Middlesbrough U18 - Sunderland U18
+13:00  ENG  Premier League U18                         Norwich City U18 - Brentford U18
+13:00  ESP  Liga F                                     Levante Badalona (W) - Deportivo de A Coruña 
+13:00  ESP  Segunda Federacion - Group 4               Tenerife B - UD Tamaraceite
+13:00  GER  Frauen-Bundesliga                          Eintracht Frankfurt (W - Hamburger SV (W)
+13:00  MDA  Super Liga                                 Politehnica UTM - Zimbru
+13:00  MKD  Prva Liga                                  FK Skopje - Arsimi
+13:00  POL  II Liga                                    Rekord Bielsko-Biała - Śląsk Wrocław ll
+13:00  POL  II Liga                                    Sokół Kleczew - GKS Tychy
+13:00  THA  Thai League                                Pattani FC - Sukhothai FC
+13:00  THA  Thai League 2                              Mahasarakham Sam Bai T - PT Satun FC
+13:00  UKR  Premier League                             FC Kolos Kovalivka - FC Kharkiv
+13:00  UKR  Premier League                             Kryvbas - Kudrivka
+13:00  VIE  V-League                                   Nam Định - Hải Phòng
+13:00  VIE  V-League                                   Trường Tươi Đồng Nai - Ha Nội FC
+---КУБКИ/ПЛЕЙ-ОФИ ВІДФІЛЬТРОВАНО:
+   ARG Liga Profesional - Clausura - 8th Finals (id=1000001730)
+   ARG Primera B Metropolitana Promotion Playoff (id=957031)
+   ARG Primera Nacional Promotion Playoff (id=956085)
+   AUS Australian Championship Grp. C (id=949116)
+   CHI Primera B - Promotion Play-offs - 1st Round (id=1000001232)
+   CHN Cup (id=9550)
+   ECU Serie A - Championship Round (id=1000001250)
+   EGY Cup (id=9941)
+   INT Copa Sudamericana (id=1000001656)
+   INT World Cup U17 - E (id=306)
+   INT World Cup U17 - F (id=306)
+   INT World Cup U17 - G (id=306)
+   INT World Cup U17 - H (id=306)
+   INT World Cup U17 - I (id=306)
+   INT World Cup U17 - J (id=306)
+   INT World Cup U17 - K (id=306)
+   INT World Cup U17 - L (id=306)
+   LTU A Lyga Qualification (id=9632)
+   POR Taca de Portugal (id=186)
+   RSA League Cup (id=1000001217)
+   SVN Cup (id=174)
+   SWE Allsvenskan Qualification (id=958044)
+   SWE Ettan Qualification (id=9634)
+   SWE Superettan Qualification (id=172)
+   USA Major League Soccer Playoff (id=957981)
+   USA USL Championship Playoff (id=8972)
+---ЗАБЛОКОВАНІ: BLR Premier League; IRN Persian Gulf; RUS First League; RUS Premier League

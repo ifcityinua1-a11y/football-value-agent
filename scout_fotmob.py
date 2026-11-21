@@ -326,6 +326,10 @@ def _played_from_history(j):
         st = m.get("status", {})
         if not st.get("finished") or st.get("cancelled") or st.get("awarded"):
             continue
+        # перервані/скасовані/відкладені: FotMob позначає їх finished з 0:0 — пастка
+        rk = ((st.get("reason") or {}).get("longKey") or "")
+        if any(k in rk for k in ("aborted", "cancel", "postpon", "suspend")):
+            continue
         ss = str(st.get("scoreStr", "")).split("-")
         if len(ss) != 2:
             continue
@@ -488,6 +492,13 @@ def build_rows(lid, ccode, days, md_max, log):
     for m in in_win:
         r = dict(m)
         md = _jload(os.path.join(P_MD, f"{m['id']}.json"))
+        if md:
+            # md знає правду: незавершений/перерваний матч не потрапляє в рядки
+            if not _md_finished(md):
+                continue
+            rk = ((((md.get("header") or {}).get("status") or {}) .get("reason") or {}).get("longKey")) or ""
+            if any(k in rk for k in ("aborted", "cancel", "postpon", "suspend")):
+                continue
         ex = md_extract(md) if md else None
         if ex:
             r.update(ex)
