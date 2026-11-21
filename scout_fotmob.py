@@ -154,7 +154,9 @@ def collect_upcoming(hours=24, league_ids=None):
             name, cc, lid = lg.get("name"), lg.get("ccode"), lg.get("id")
             if cc in BLOCK_CC or is_cup(name, lid):
                 continue
-            if allow is not None and lid not in allow:
+            pid = lg.get("primaryId") or lid
+            # day-кеш інколи видає тимчасові id (100000xxxx) — фільтр і по id, і по primaryId
+            if allow is not None and lid not in allow and pid not in allow:
                 continue
             if allow is None and cat and (cc, _name_norm(name)) not in cat_names:
                 continue
