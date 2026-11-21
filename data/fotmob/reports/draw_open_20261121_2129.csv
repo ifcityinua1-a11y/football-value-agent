@@ -1,0 +1,395 @@
+mid;kickoff_utc;league;home;away;p_final;base_lg;dsh_h;dsh_a;min_dsh;cluster_h;cluster_a;gap;n_cluster_cell;h2h_share;n_h2h;h2h_adj;refusal
+1000022380;2026-11-21T21:15;Primera División;ABB;Aurora;;;;;;;;;;;;;league_draw<27%(0.206)
+1000024432;2026-11-21T21:30;Primera B - Championship Decider;Cobreloa;San Luis;;;;;;;;;;;;;no_table
+1000022587;2026-11-21T21:30;Primera División;Carabobo FC;Portuguesa FC;;;;;;;;;;;;;league_draw<27%(0.235)
+1000022596;2026-11-21T21:30;Primera División;Deportivo Táchira;Caracas;;;;;;;;;;;;;league_draw<27%(0.235)
+1000022040;2026-11-21T21:30;Serie A - Championship Round;Universidad Católica;Barcelona SC;;;;;;;;;;;;;no_table
+5887408;2026-11-21T22:00;USL Super League;Sporting JAX (W);Carolina Ascent FC (W);;;;;;;;;;;;;no_table
+1000021774;2026-11-21T22:30;Copa Sudamericana;Atlético-MG;Boca Juniors;;;;;;;;;;;;;no_table
+1000014647;2026-11-21T22:50;Liga MX;Pachuca;Toluca;0.279;0.273;0.333;0.417;0.333;СЕРЕДН;ЛІДЕР;0.31;0;1.00;1;;OK
+6580837;2026-11-21T23:00;Major League Soccer Playoff;Inter Miami CF;Columbus Crew;;;;;;;;;;;;;no_table
+5887409;2026-11-21T23:00;USL Super League;Tampa Bay Sun FC (W);Brooklyn FC (W);;;;;;;;;;;;;no_table
+1000014646;2026-11-21T23:00;Liga MX;Santos Laguna;León;0.269;0.273;0.083;0.417;0.083;ПІДЛІД;СЕРЕДН;0.12;0;0.00;1;;OK
+6365919;2026-11-21T23:15;Liga Nacional - Apertura;Estrella Roja;Lobos UPNFM;;;;;;;;;;;;;no_table
+5833836;2026-11-21T23:30;Primera Division Apertura;Puntarenas FC;Club Sport Herediano;;;;;;;;;;;;;no_table
+1000013275;2026-11-21T23:30;Primera División;Universidad de Concepción;Ñublense;;;;;;;;;;;;;no_table
+1000022381;2026-11-21T23:30;Primera División;Oriente Petrolero;Independiente Petrolero;;;;;;;;;;;;;league_draw<27%(0.206)
+1000024444;2026-11-22T00:00;Primera B - Promotion Play-offs - 1st Round;Deportes Copiapó;Antofagasta;;;;;;;;;;;;;no_table
+5103723;2026-11-22T00:00;Série A;Chapecoense;Cruzeiro;;;;;;;;;;;;;league_draw<27%(0.261)
+6702465;2026-11-22T00:30;Primera Nacional Promotion Playoff;Gimnasia Jujuy;Deportivo Madryn;;;;;;;;;;;;;no_table
+6663662;2026-11-22T01:00;NWSL Playoff;Washington Spirit (W);Kansas City Current (W);;;;;;;;;;;;;no_table
+1000014648;2026-11-22T01:00;Liga MX;Pumas;Monterrey;0.273;0.273;0.417;0.250;0.250;СЕРЕДН;ПІДЛІД;0.19;0;1.00;1;;OK
+1000024433;2026-11-22T01:15;Primera A;Once Caldas;Atlético Nacional;0.309;0.303;0.333;0.333;0.333;ПІДЛІД;ЛІДЕР;0.61;0;0.50;2;;OK
+6365920;2026-11-22T01:30;Liga Nacional - Apertura;Real España;CD Marathón;;;;;;;;;;;;;no_table
+6690248;2026-11-22T01:30;LPF Apertura;CD Árabe Unido;San Francisco FC;;;;;;;;;;;;;no_table
+5887410;2026-11-22T01:30;USL Super League;Dallas Trinity FC (W);Lexington SC (W);;;;;;;;;;;;;no_table
+5861330;2026-11-22T02:00;Liga Nacional Apertura;Guastatoya;Comunicaciones FC;;;;;;;;;;;;;no_table
+5833837;2026-11-22T02:00;Primera Division Apertura;Municipal Pérez Zeledón;Deportivo Saprissa;;;;;;;;;;;;;no_table
+1000017585;2026-11-22T02:00;A-League;Wellington Phoenix;Macarthur FC;0.308;0.309;0.167;0.167;0.167;ПІДЛІД;НАД АУТ;0.12;0;0.00;2;;OK
+1000024180;2026-11-22T02:00;Liga de Expansión MX - Apertura - Final;Atlético Morelia;Atlético La Paz;;;;;;;;;;;;;no_table
+6255290;2026-11-22T03:00;National League Championship;Eastern Suburbs AFC;Wellington Phoenix B;;;;;;;;;;;;;no_table
+1000014649;2026-11-22T03:00;Liga MX;Tigres;CF América;0.279;0.273;0.417;0.417;0.417;АУТСАЙД;ЛІДЕР;0.79;0;;0;;OK
+6284013;2026-11-22T04:00;Australian Championship Grp. B;Adelaide City;Broadmeadow Magic;;;;;;;;;;;;;no_table
+6284014;2026-11-22T04:00;Australian Championship Grp. B;Avondale FC;APIA Leichhardt FC;;;;;;;;;;;;;no_table
+5987264;2026-11-22T04:00;J. League 3;Roasso Kumamoto;Giravanz Kitakyushu;;;;;;;;;;;;;league_draw<27%(0.190)
+1000020340;2026-11-22T04:00;A-League Women;Melbourne Victory (W);Perth Glory (W);;;;;;;;;;;;;no_table
+5836384;2026-11-22T05:00;J. League 2;Tokushima Vortis;Shonan Bellmare;;;;;;;;;;;;;league_draw<27%(0.249)
+5987265;2026-11-22T05:00;J. League 3;Renofa Yamaguchi;Reilac Shiga;;;;;;;;;;;;;league_draw<27%(0.190)
+6503955;2026-11-22T05:00;K-League 1 Final Group B;Gimcheon Sangmu;Jeju SK;;;;;;;;;;;;;no_table
+6503956;2026-11-22T05:00;K-League 1 Final Group B;Gwangju FC;Bucheon FC 1995;;;;;;;;;;;;;no_table
+5155964;2026-11-22T05:00;K League 2;Daegu FC;Gimhae FC 2008;0.241;0.310;0.250;0.333;0.250;ПІДЛІД;АУТСАЙД;1.27;0;0.00;1;;OK
+5155965;2026-11-22T05:00;K League 2;Jeonnam Dragons;Ansan Greeners;0.308;0.310;0.250;0.167;0.167;АУТСАЙД;АУТСАЙД;0.01;0;0.00;3;;OK
+5987266;2026-11-22T06:00;J. League 3;FC Osaka;Kamatamare Sanuki;;;;;;;;;;;;;league_draw<27%(0.190)
+6671528;2026-11-22T07:30;China League Qualification;Dingnan United;Guizhou Zhucheng Athletic;;;;;;;;;;;;;no_table
+5155966;2026-11-22T07:30;K League 2;Paju Frontier;Cheonan City;0.316;0.310;0.417;0.417;0.417;НАД АУТ;НАД АУТ;0.10;0;1.00;1;;OK
+5155967;2026-11-22T07:30;K League 2;Seoul E-Land FC;Chungnam Asan FC;0.309;0.310;0.250;0.333;0.250;ЛІДЕР;ПІДЛІД;0.43;0;0.00;2;;OK
+5897672;2026-11-22T08:30;First League;FC Ufa;Ural;;;;;;;;;;;;;no_table
+6011916;2026-11-22T08:30;Super League;Isenmulang Kalteng;Borneo Samarinda;;;;;;;;;;;;;league_draw<27%(0.216)
+1000015766;2026-11-22T09:15;FNL;Žižkov;Opava;;;;;;;;;;;;;league_draw<27%(0.267)
+5998180;2026-11-22T09:30;Liga Super;Kuala Lumpur City;Penang;;;;;;;;;;;;;league_draw<27%(0.193)
+5976968;2026-11-22T10:30;Liga II;Râmnicu Vâlcea;Metalul Buzău;;;;;;;;;;;;;league_draw<27%(0.185)
+6594718;2026-11-22T10:30;Meistriliiga Qualification;Viimsi JK;FC Kuressaare;;;;;;;;;;;;;no_table
+5987557;2026-11-22T10:30;Premier League;Araz PFK;FK Neftchi;;;;;;;;;;;;;league_draw<27%(0.255)
+5884916;2026-11-22T10:30;Segunda Federacion - Group 3;Peña Dep. Santa Eulalia;Lorca Deportiva;;;;;;;;;;;;;no_table
+5885606;2026-11-22T10:30;Segunda Federacion - Group 5;Getafe B;RSD Alcalá;;;;;;;;;;;;;no_table
+6140270;2026-11-22T10:30;Super League 2;Anagennisi Karditsas;Athens Kallithea FC;;;;;;;;;;;;;league_draw<27%(0.243)
+5908711;2026-11-22T10:30;1. Lig;Batman Petrolspor;Muğlaspor;;;;;;;;;;;;;league_draw<27%(0.241)
+5904811;2026-11-22T10:30;Süper Lig;Erzurumspor FK;Göztepe;;;;;;;;;;;;;league_draw<27%(0.249)
+5760532;2026-11-22T11:00;First Professional League;Botev Vratsa;CSKA 1948;0.281;0.267;0.250;0.083;0.083;ПІДЛІД;ПІДЛІД;0.72;0;0.33;3;H2H X 33%(3)+;OK
+5861992;2026-11-22T11:00;I Liga;Skierniewice;Pogoń Siedlce;;;;;;;;;;;;;league_draw<27%(0.270)
+5862762;2026-11-22T11:00;II Liga;Hutnik Kraków;Resovia;;;;;;;;;;;;;league_draw<27%(0.259)
+5882356;2026-11-22T11:00;Liga F;Granada (W);Real Madrid (W);;;;;;;;;;;;;league_draw<27%(0.189)
+5882362;2026-11-22T11:00;Liga F;Real Sociedad (W);Sevilla (W);;;;;;;;;;;;;league_draw<27%(0.189)
+5847234;2026-11-22T11:00;Premier League;Dynamo Moscow;FC Krasnodar;;;;;;;;;;;;;no_table
+5909210;2026-11-22T11:00;Premier League;Dynamo Kyiv;Obolon Kyiv;0.218;0.280;0.167;0.417;0.167;ЛІДЕР;АУТСАЙД;1.35;0;0.50;2;;OK
+5909216;2026-11-22T11:00;Premier League;Veres Rivne;Bukovyna Chernivtsi;0.279;0.280;0.250;0.583;0.250;НАД АУТ;СЕРЕДН;0.28;0;;0;;OK
+5215575;2026-11-22T11:00;Premier League;Arsenal Dzerzhinsk;Neman Grodno;;;;;;;;;;;;;no_table
+5883353;2026-11-22T11:00;Primera Federacion - Group 1;Arenas Getxo;Real Avilés CF;;;;;;;;;;;;;no_table
+5883361;2026-11-22T11:00;Primera Federacion - Group 1;UD Ourense;Racing de Ferrol;;;;;;;;;;;;;no_table
+5883739;2026-11-22T11:00;Primera Federacion - Group 2;Alcorcón;Algeciras;;;;;;;;;;;;;no_table
+5883742;2026-11-22T11:00;Primera Federacion - Group 2;SD Huesca;UD Ibiza;;;;;;;;;;;;;no_table
+5804969;2026-11-22T11:00;Prva Liga;FK Bregalnica Štip;FK Struga;;;;;;;;;;;;;league_draw<27%(0.205)
+5884951;2026-11-22T11:00;Segunda Federacion - Group 3;Atlético Baleares;Murcia B;;;;;;;;;;;;;no_table
+6147177;2026-11-22T11:00;Segunda Federacion - Group 3;Castellón B;Castellonense;;;;;;;;;;;;;no_table
+5884914;2026-11-22T11:00;Segunda Federacion - Group 3;Mallorca B;Cieza;;;;;;;;;;;;;no_table
+5884917;2026-11-22T11:00;Segunda Federacion - Group 3;UCAM Murcia;Yeclano;;;;;;;;;;;;;no_table
+5884276;2026-11-22T11:00;Segunda Federacion - Group 1;Deportivo Alavés B;Compostela;;;;;;;;;;;;;no_table
+5921185;2026-11-22T11:00;Segunda Federacion - Group 1;Real Oviedo B;Atlético Astorga;;;;;;;;;;;;;no_table
+5884588;2026-11-22T11:00;Segunda Federacion - Group 2;Girona B;UD Logroñés B;;;;;;;;;;;;;no_table
+5884579;2026-11-22T11:00;Segunda Federacion - Group 2;Náxara;Ebro;;;;;;;;;;;;;no_table
+5921287;2026-11-22T11:00;Segunda Federacion - Group 2;Utebo;CF Calamocha;;;;;;;;;;;;;no_table
+5885298;2026-11-22T11:00;Segunda Federacion - Group 4;Atletico Central;Xerez;;;;;;;;;;;;;no_table
+5885299;2026-11-22T11:00;Segunda Federacion - Group 4;Don Benito;Marbella FC;;;;;;;;;;;;;no_table
+5885303;2026-11-22T11:00;Segunda Federacion - Group 4;Mijas-Las Lagunas;Las Palmas B;;;;;;;;;;;;;no_table
+6089738;2026-11-22T11:00;Super Liga;Real Sireți;CS Petrocub;;;;;;;;;;;;;no_table
+5200699;2026-11-22T11:00;Superliga;Dinamo Samarkand;Bunyodkor Tashkent;;;;;;;;;;;;;league_draw<27%(0.236)
+6506256;2026-11-22T11:00;Taca de Portugal;Sanjoanense;Académica;;;;;;;;;;;;;no_table
+6095777;2026-11-22T11:00;V-League;Da Nẵng;Ninh Bình Club;;;;;;;;;;;;;league_draw<27%(0.227)
+6095778;2026-11-22T11:00;V-League;Hong Linh Ha Tinh;Cong An Ho Chí Minh City;;;;;;;;;;;;;league_draw<27%(0.227)
+1000017786;2026-11-22T11:00;Thai League;Bangkok United;Ayutthaya United FC;0.264;0.268;0.250;0.083;0.083;ПІДЛІД;ПІДЛІД;0.29;0;0.00;2;;OK
+1000018203;2026-11-22T11:00;Thai League 2;Nakhon Ratchasima FC;Khonkaen United FC;0.271;0.275;0.300;0.083;0.083;ПІДЛІД;ПІДЛІД;0.16;0;;0;;OK
+1000018204;2026-11-22T11:00;Thai League 2;Songkhla United FC;Kanchanaburi Power;0.281;0.275;0.333;0.500;0.333;АУТСАЙД;ПІДЛІД;0.76;0;;0;;OK
+5804045;2026-11-22T11:15;Ekstraklasa;Raków Częstochowa;Widzew Łódź;;;;;;;;;;;;;league_draw<27%(0.257)
+5781812;2026-11-22T11:15;Eredivisie;FC Twente;Willem II;0.221;0.283;0.250;0.250;0.250;ЛІДЕР;АУТСАЙД;1.69;0;;0;;OK
+5874532;2026-11-22T11:15;Eredivisie Vrouwen;SC Heerenveen (W);ADO Den Haag (W);;;;;;;;;;;;;no_table
+5749754;2026-11-22T11:30;Serie A;Juventus;Venezia;;;;;;;;;;;;;league_draw<27%(0.210)
+5862764;2026-11-22T11:30;II Liga;Olimpia Grudziądz;Górnik Łęczna;;;;;;;;;;;;;league_draw<27%(0.259)
+5973216;2026-11-22T11:30;Premier League;Hougang United FC;Tampines Rovers FC;;;;;;;;;;;;;no_table
+5973217;2026-11-22T11:30;Premier League;Lion City Sailors FC;Geylang International FC;;;;;;;;;;;;;no_table
+5884581;2026-11-22T11:30;Segunda Federacion - Group 2;Reus;UE Olot;;;;;;;;;;;;;no_table
+6147890;2026-11-22T11:30;Segunda Federacion - Group 4;CA Antoniano;Puente Genil;;;;;;;;;;;;;no_table
+5977808;2026-11-22T11:30;Serie A Femminile;Como Women (W);Roma (W);;;;;;;;;;;;;league_draw<27%(0.268)
+5977812;2026-11-22T11:30;Serie A Femminile;Ternana Femminile (W);Inter (W);;;;;;;;;;;;;league_draw<27%(0.268)
+5990564;2026-11-22T11:30;Serie C - Girone A;Pro Vercelli;Novara;;;;;;;;;;;;;no_table
+5990558;2026-11-22T11:30;Serie C - Girone A;Union Brescia;Renate;;;;;;;;;;;;;no_table
+5991533;2026-11-22T11:30;Serie C - Girone C;Scafatese;Foggia;;;;;;;;;;;;;no_table
+1000017787;2026-11-22T11:30;Thai League;Chiangrai United;Lamphun Warrior;0.274;0.268;0.333;0.417;0.333;НАД АУТ;СЕРЕДН;0.15;0;1.00;2;;OK
+1000018205;2026-11-22T11:30;Thai League 2;Muang Loei United;Uttaradit FC;0.277;0.275;0.300;0.400;0.300;НАД АУТ;ЛІДЕР;0.70;0;;0;;OK
+6617683;2026-11-22T12:00;1. Division Kvinner Qualification;Kolbotn (W);Øvrevoll Hosle (W);;;;;;;;;;;;;no_table
+6651328;2026-11-22T12:00;1. Divisjon Qualification;Sogndal;Bjarg;;;;;;;;;;;;;no_table
+5831222;2026-11-22T12:00;1. Liga;Pardubice;FC Zbrojovka Brno;;;;;;;;;;;;;league_draw<27%(0.211)
+5903869;2026-11-22T12:00;A-Liga;FC Midtjylland (W);HB Køge (W);;;;;;;;;;;;;league_draw<27%(0.168)
+5922832;2026-11-22T12:00;NB II;Szentlőrinc;Kecskeméti TE;;;;;;;;;;;;;league_draw<27%(0.211)
+6147839;2026-11-22T12:00;Segunda Federacion - Group 5;CD Atlético Paso;Real Valladolid B;;;;;;;;;;;;;no_table
+5885301;2026-11-22T12:00;Segunda Federacion - Group 4;Linares Deportivo;Atletico Sanluqueño CF;;;;;;;;;;;;;no_table
+6011917;2026-11-22T12:00;Super League;Persib Bandung;Bali United FC;;;;;;;;;;;;;league_draw<27%(0.216)
+6140275;2026-11-22T12:00;Super League 2;Zakynthos APS;Panserraikos FC;;;;;;;;;;;;;league_draw<27%(0.243)
+6598271;2026-11-22T12:00;Toppserien Qualification;Røa (W);Arna-Bjørnar (W);;;;;;;;;;;;;no_table
+5981698;2026-11-22T12:00;WSL;Birmingham City (W);Manchester United (W);;;;;;;;;;;;;league_draw<27%(0.195)
+5981703;2026-11-22T12:00;WSL;Manchester City (W);Tottenham Hotspur (W);;;;;;;;;;;;;league_draw<27%(0.195)
+5836935;2026-11-22T12:00;Championship;Burnley;Blackburn Rovers;;;;;;;;;;;;;league_draw<27%(0.255)
+1000015034;2026-11-22T12:00;Super Liga;FK Radnički 1923;Čukarički;0.302;0.293;0.167;0.333;0.167;ПІДЛІД;СЕРЕДН;0.15;0;0.33;3;H2H X 33%(3)+;OK
+1000022408;2026-11-22T12:00;SWF Scottish Cup - 3rd Round;Dunipace (W);Montrose (W);;;;;;;;;;;;;no_table
+1000017788;2026-11-22T12:00;Thai League;Rayong FC;Rasisalai United;0.206;0.268;0.333;0.125;0.125;НАД АУТ;АУТСАЙД;0.95;0;;0;;OK
+1000018206;2026-11-22T12:00;Thai League 2;Phrae United;Nong Bua Pitchaya FC;0.274;0.275;0.167;0.250;0.167;НАД АУТ;ЛІДЕР;0.55;0;0.00;2;;OK
+5881727;2026-11-22T12:30;2. Bundesliga;Energie Cottbus;Hertha BSC;0.267;0.272;0.455;0.083;0.083;АУТСАЙД;ЛІДЕР;0.88;0;;0;;OK
+5881730;2026-11-22T12:30;2. Bundesliga;Kaiserslautern;Dynamo Dresden;0.270;0.272;0.250;0.167;0.167;ПІДЛІД;СЕРЕДН;0.24;0;0.00;2;;OK
+5881731;2026-11-22T12:30;2. Bundesliga;Karlsruher SC;VfL Osnabrück;0.270;0.272;0.167;0.182;0.167;АУТСАЙД;АУТСАЙД;0.03;0;;0;;OK
+6142326;2026-11-22T12:30;2. Division;AEP Polemidion;Anagennisi Deryneia;;;;;;;;;;;;;prop_n
+6142320;2026-11-22T12:30;2. Division;Akritas Chlorakas;Doxa Katokopia;;;;;;;;;;;;;prop_n
+5905985;2026-11-22T12:30;3. Liga;VfB Stuttgart II;Ingolstadt;;;;;;;;;;;;;league_draw<27%(0.223)
+5811810;2026-11-22T12:30;Belgian Pro League;SK Beveren;Gent;;;;;;;;;;;;;no_table
+6629688;2026-11-22T12:30;Eliteserien Qualification;Odds Ballklubb;Bryne;;;;;;;;;;;;;no_table
+5944217;2026-11-22T12:30;Kategoria Superiore;Vora;KF Tirana;0.287;0.287;0.250;0.250;0.250;АУТСАЙД;ПІДЛІД;0.36;0;0.20;5;;OK
+5865500;2026-11-22T12:30;NB I;Zalaegerszeg;Vasas Budapest;;;;;;;;;;;;;no_table
+5910940;2026-11-22T12:30;Regionalliga Northeast;BFC Preussen;BSG Chemie Leipzig;;;;;;;;;;;;;no_table
+5874286;2026-11-22T12:30;Second Professional League;Montana;Dobrudzha Dobrich;;;;;;;;;;;;;league_draw<27%(0.266)
+1000015768;2026-11-22T12:30;FNL;FC Vlašim;SK Prostějov;;;;;;;;;;;;;league_draw<27%(0.267)
+1000015765;2026-11-22T12:30;FNL;Kladno;Vysočina Jihlava;;;;;;;;;;;;;league_draw<27%(0.267)
+6139074;2026-11-22T12:30;World Cup U17 - A;Greece U17;Panama U17;;;;;;;;;;;;;no_table
+6139098;2026-11-22T12:30;World Cup U17 - C;Denmark U17;Australia U17;;;;;;;;;;;;;no_table
+5868133;2026-11-22T13:00;LaLiga;Barcelona;Villarreal;;;;;;;;;;;;;league_draw<27%(0.244)
+5975453;2026-11-22T13:00;Cyprus League;Olympiakos Nicosia;AEK Larnaca;;;;;;;;;;;;;no_table
+5934572;2026-11-22T13:00;Frauen-Bundesliga;Freiburg (W);VfB Stuttgart (W);;;;;;;;;;;;;league_draw<27%(0.159)
+5987559;2026-11-22T13:00;Premier League;FC Kapaz;Qarabağ FK;;;;;;;;;;;;;league_draw<27%(0.255)
+5973008;2026-11-22T13:00;Premier League;Pyunik;Sardarapat;;;;;;;;;;;;;league_draw<27%(0.216)
+5911634;2026-11-22T13:00;Regionalliga Bayern;Nürnberg II;DJK Vilzing;;;;;;;;;;;;;no_table
+5911971;2026-11-22T13:00;Regionalliga North;1. FC Phönix Lübeck;St. Pauli II;;;;;;;;;;;;;no_table
+5911970;2026-11-22T13:00;Regionalliga North;Eintracht Norderstedt;Schöningen;;;;;;;;;;;;;no_table
+5911968;2026-11-22T13:00;Regionalliga North;HSC Hannover;Lübeck;;;;;;;;;;;;;no_table
+5911972;2026-11-22T13:00;Regionalliga North;SV Todesfelde;SV Atlas Delmenhorst;;;;;;;;;;;;;no_table
+5916124;2026-11-22T13:00;Regionalliga Southwest;Sandhausen;Stuttgarter Kickers;;;;;;;;;;;;;no_table
+5804303;2026-11-22T13:00;Super League;FC Zürich;St. Gallen;;;;;;;;;;;;;league_draw<27%(0.247)
+6140271;2026-11-22T13:00;Super League 2;Olympiacos B;Kalamaria;;;;;;;;;;;;;league_draw<27%(0.243)
+6089739;2026-11-22T13:00;Super Liga;FC Bălți;Dacia Buiucani;;;;;;;;;;;;;no_table
+5739553;2026-11-22T13:00;Superligaen;AC Horsens;Silkeborg;;;;;;;;;;;;;league_draw<27%(0.266)
+5739550;2026-11-22T13:00;Superligaen;Viborg;Randers FC;;;;;;;;;;;;;league_draw<27%(0.266)
+5908709;2026-11-22T13:00;1. Lig;Esenler Erokspor;Antalyaspor;;;;;;;;;;;;;league_draw<27%(0.241)
+5908710;2026-11-22T13:00;1. Lig;Manisa Futbol Kulübü;Pendikspor;;;;;;;;;;;;;league_draw<27%(0.241)
+5107665;2026-11-22T13:00;Allsvenskan;Häcken;Elfsborg;;;;;;;;;;;;;league_draw<27%(0.233)
+5107668;2026-11-22T13:00;Allsvenskan;Sirius;Djurgården;;;;;;;;;;;;;league_draw<27%(0.233)
+5868552;2026-11-22T13:00;LaLiga2;Córdoba;Real Oviedo;;;;;;;;;;;;;league_draw<27%(0.233)
+5904804;2026-11-22T13:00;Süper Lig;Kasımpaşa;Alanyaspor;;;;;;;;;;;;;league_draw<27%(0.249)
+5904808;2026-11-22T13:00;Süper Lig;Konyaspor;Beşiktaş;;;;;;;;;;;;;league_draw<27%(0.249)
+1000022406;2026-11-22T13:00;SWF Scottish Cup - 3rd Round;Boroughmuir Thistle (W);Partick Thistle (W);;;;;;;;;;;;;no_table
+1000022413;2026-11-22T13:00;SWF Scottish Cup - 3rd Round;FC Kilmarnock Ladies (W);Hibernian LFC (W);;;;;;;;;;;;;no_table
+1000022411;2026-11-22T13:00;SWF Scottish Cup - 3rd Round;Glasgow City (W);Cambusdoon (W);;;;;;;;;;;;;no_table
+1000022412;2026-11-22T13:00;SWF Scottish Cup - 3rd Round;Inverurie Loco Works (W);Bishopton (W);;;;;;;;;;;;;no_table
+1000022418;2026-11-22T13:00;SWF Scottish Cup - 3rd Round;Spartans FC (W);Bonnyrigg Rose (W);;;;;;;;;;;;;no_table
+6139081;2026-11-22T13:00;World Cup U17 - B;Ecuador U17;Uganda U17;;;;;;;;;;;;;no_table
+5846023;2026-11-22T13:30;Bundesliga;Altach;Sturm Graz;;;;;;;;;;;;;league_draw<27%(0.254)
+5846028;2026-11-22T13:30;Bundesliga;Wolfsberger AC;Ried;;;;;;;;;;;;;league_draw<27%(0.254)
+5781804;2026-11-22T13:30;Eredivisie;Ajax;ADO Den Haag;0.283;0.283;0.333;0.250;0.250;ЛІДЕР;АУТСАЙД;1.01;0;;0;;OK
+5781810;2026-11-22T13:30;Eredivisie;Sparta Rotterdam;AZ Alkmaar;0.282;0.283;0.250;0.167;0.167;НАД АУТ;ПІДЛІД;0.34;0;0.00;2;;OK
+5760537;2026-11-22T13:30;First Professional League;Levski Sofia;PFC Lokomotiv Sofia 1929;0.208;0.267;0.167;0.417;0.167;ЛІДЕР;НАД АУТ;1.18;0;0.00;3;;OK
+5861987;2026-11-22T13:30;I Liga;Lechia Gdańsk;Odra Opole;;;;;;;;;;;;;league_draw<27%(0.270)
+6050550;2026-11-22T13:30;Ligue I;Club Africain;Espérance;0.272;0.273;0.250;0.250;0.250;ЛІДЕР;ЛІДЕР;0.12;0;0.50;2;;OK
+6050557;2026-11-22T13:30;Ligue I;Zarzis;Ben Guerdane;0.268;0.273;0.000;0.250;0.000;НАД АУТ;ПІДЛІД;0.42;0;1.00;2;;OK
+5847233;2026-11-22T13:30;Premier League;Dynamo Makhachkala;Spartak Moscow;;;;;;;;;;;;;no_table
+1000023201;2026-11-22T13:30;League Cup;Mamelodi Sundowns FC;Kaizer Chiefs;;;;;;;;;;;;;no_table
+5990557;2026-11-22T13:30;Serie C - Girone A;Alcione Milano;Ospitaletto;;;;;;;;;;;;;no_table
+5991524;2026-11-22T13:30;Serie C - Girone C;Team Altamura;Casarano;;;;;;;;;;;;;no_table
+5990951;2026-11-22T13:30;Serie C - Girone B;Livorno;Ravenna;;;;;;;;;;;;;no_table
+5990953;2026-11-22T13:30;Serie C - Girone B;Pianese;Gubbio;;;;;;;;;;;;;no_table
+5990956;2026-11-22T13:30;Serie C - Girone B;Torres;Spezia;;;;;;;;;;;;;no_table
+6139104;2026-11-22T13:30;World Cup U17 - D;France U17;Saudi Arabia U17;;;;;;;;;;;;;no_table
+5804041;2026-11-22T13:45;Ekstraklasa;GKS Katowice;Lech Poznań;;;;;;;;;;;;;league_draw<27%(0.257)
+5795520;2026-11-22T14:00;Premier League;Hull City;Brighton & Hove Albion;0.284;0.289;0.500;0.083;0.083;НАД АУТ;ЛІДЕР;0.48;0;;0;;OK
+5749752;2026-11-22T14:00;Serie A;Bologna;Udinese;;;;;;;;;;;;;league_draw<27%(0.210)
+5749759;2026-11-22T14:00;Serie A;Sassuolo;Genoa;;;;;;;;;;;;;league_draw<27%(0.210)
+5831227;2026-11-22T14:00;1. Liga;Slovácko;Hradec Králové;;;;;;;;;;;;;league_draw<27%(0.211)
+6663829;2026-11-22T14:00;Damallsvenskan Qualification;FC Rosengård (W);KIF Örebro (W);;;;;;;;;;;;;no_table
+5888115;2026-11-22T14:00;Liga Portugal 2;Vizela;Feirense;;;;;;;;;;;;;no_table
+5215577;2026-11-22T14:00;Premier League;Dinamo Minsk;FC Minsk;;;;;;;;;;;;;no_table
+5215581;2026-11-22T14:00;Premier League;Isloch;Torpedo Zhodino;;;;;;;;;;;;;no_table
+5215582;2026-11-22T14:00;Premier League;ML Vitebsk;Slavia Mozyr;;;;;;;;;;;;;no_table
+6141014;2026-11-22T14:00;Premier League;Čelik Zenica;Sloga Doboj;;;;;;;;;;;;;league_draw<27%(0.268)
+5901204;2026-11-22T14:00;Premiere Ligue;OL Lyonnes (W);Strasbourg (W);;;;;;;;;;;;;no_table
+5901205;2026-11-22T14:00;Premiere Ligue;Paris FC (W);Fleury Merogis U.S (W);;;;;;;;;;;;;no_table
+5833609;2026-11-22T14:00;Prva Liga;Maribor;Nafta;;;;;;;;;;;;;league_draw<27%(0.242)
+5911905;2026-11-22T14:00;Regionalliga North;Hamburger SV II;Werder Bremen II;;;;;;;;;;;;;no_table
+5977809;2026-11-22T14:00;Serie A Femminile;Fiorentina (W);Calcio Como 1907 (W);;;;;;;;;;;;;league_draw<27%(0.268)
+5943297;2026-11-22T14:00;Super League;Levadiakos;Atromitos;;;;;;;;;;;;;no_table
+6506252;2026-11-22T14:00;Taca de Portugal;Gil Vicente;Olhanense;;;;;;;;;;;;;no_table
+6506258;2026-11-22T14:00;Taca de Portugal;Vianense;Rio Ave;;;;;;;;;;;;;no_table
+6506262;2026-11-22T14:00;Taca de Portugal;Vitória de Sernache;Lusitânia Lourosa;;;;;;;;;;;;;no_table
+6006697;2026-11-22T14:00;Women's League Cup;Ipswich Town WFC (W);Southampton (W);;;;;;;;;;;;;no_table
+6006698;2026-11-22T14:00;Women's League Cup;Newcastle United (W);Nottingham Forest WFC (W);;;;;;;;;;;;;no_table
+6006699;2026-11-22T14:00;Women's League Cup;Sheffield United (W);Durham Women FC (W);;;;;;;;;;;;;no_table
+6006700;2026-11-22T14:00;Women's League Cup;Sunderland (W);Burnley FC Women (W);;;;;;;;;;;;;no_table
+5981699;2026-11-22T14:00;WSL;Charlton (W);Aston Villa (W);;;;;;;;;;;;;league_draw<27%(0.195)
+5981700;2026-11-22T14:00;WSL;Everton (W);Brighton (W);;;;;;;;;;;;;league_draw<27%(0.195)
+5802997;2026-11-22T14:00;Ligue 1;Paris FC;Angers;;;;;;;;;;;;;league_draw<27%(0.242)
+5765959;2026-11-22T14:00;HNL;Dinamo Zagreb;NK Istra 1961;;;;;;;;;;;;;league_draw<27%(0.227)
+6362022;2026-11-22T14:00;Indian Super League;Churchill Brothers;Mohun Bagan SG;;;;;;;;;;;;;no_table
+5967151;2026-11-22T14:00;Serie B;Avellino;Mantova;0.302;0.296;0.333;0.333;0.333;СЕРЕДН;ПІДЛІД;0.17;0;0.50;2;;OK
+5991527;2026-11-22T14:00;Serie C - Girone C;Catania;Bari;;;;;;;;;;;;;no_table
+1000015036;2026-11-22T14:00;Super Liga;FK IMT Beograd;Partizan Beograd;0.288;0.293;0.417;0.083;0.083;ПІДЛІД;ЛІДЕР;0.00;0;0.00;3;;OK
+1000022405;2026-11-22T14:00;SWF Scottish Cup - 3rd Round;Aberdeen (W);Dryburgh Athletic (W);;;;;;;;;;;;;no_table
+1000022407;2026-11-22T14:00;SWF Scottish Cup - 3rd Round;Celtic (W);Forfar Farmington (W);;;;;;;;;;;;;no_table
+1000022409;2026-11-22T14:00;SWF Scottish Cup - 3rd Round;Elgin City (W);Stirling University (W);;;;;;;;;;;;;no_table
+1000022416;2026-11-22T14:00;SWF Scottish Cup - 3rd Round;Rangers (W);Motherwell (W);;;;;;;;;;;;;no_table
+1000022419;2026-11-22T14:00;SWF Scottish Cup - 3rd Round;Stenhousemuir (W);Heart of Midlothian (W);;;;;;;;;;;;;no_table
+1000022417;2026-11-22T14:15;SWF Scottish Cup - 3rd Round;Rossvale FC (W);Gartcairn (W);;;;;;;;;;;;;no_table
+5772227;2026-11-22T14:30;1. Liga;FC Košice;Skalica;;;;;;;;;;;;;league_draw<27%(0.209)
+5981697;2026-11-22T14:30;WSL;Arsenal (W);West Ham United (W);;;;;;;;;;;;;league_draw<27%(0.195)
+5881224;2026-11-22T14:30;Bundesliga;Augsburg;Mainz 05;;;;;;;;;;;;;league_draw<27%(0.248)
+6139080;2026-11-22T14:30;World Cup U17 - B;South Korea U17;New Caledonia U17;;;;;;;;;;;;;no_table
+5811814;2026-11-22T15:00;Belgian Pro League;Kortrijk;Union St.Gilloise;;;;;;;;;;;;;no_table
+5975451;2026-11-22T15:00;Cyprus League;Karmiotissa;AEL Limassol;;;;;;;;;;;;;no_table
+5934575;2026-11-22T15:00;Frauen-Bundesliga;RB Leipzig (W);VfL Wolfsburg (W);;;;;;;;;;;;;league_draw<27%(0.159)
+5974751;2026-11-22T15:00;National Division;F91 Dudelange;FC Résidence Walferdange;;;;;;;;;;;;;no_table
+5974750;2026-11-22T15:00;National Division;FC Differdange 03;FC Progrès Niederkorn;;;;;;;;;;;;;no_table
+5974752;2026-11-22T15:00;National Division;FC Etzella Ettelbrück;Una Strassen;;;;;;;;;;;;;no_table
+5974757;2026-11-22T15:00;National Division;FC Victoria Rosport;AS Jeunesse Esch;;;;;;;;;;;;;no_table
+5974756;2026-11-22T15:00;National Division;Racing FC Union Luxembourg;FC Wiltz 71;;;;;;;;;;;;;no_table
+5974753;2026-11-22T15:00;National Division;Swift Hesperange;Atert Bissen;;;;;;;;;;;;;no_table
+5974755;2026-11-22T15:00;National Division;UN Käerjeng 97;US Mondorf les Bains;;;;;;;;;;;;;no_table
+5974754;2026-11-22T15:00;National Division;US Hostert;US Rumelange;;;;;;;;;;;;;no_table
+5865504;2026-11-22T15:00;NB I;Nyíregyháza Spartacus FC;Debrecen;;;;;;;;;;;;;no_table
+6103181;2026-11-22T15:00;NPFL;Abia Warriors;Enyimba;;;;;;;;;;;;;no_table
+6103182;2026-11-22T15:00;NPFL;Barau;Inter Lagos;;;;;;;;;;;;;no_table
+6103187;2026-11-22T15:00;NPFL;Enugu Rangers;Shooting Stars;;;;;;;;;;;;;no_table
+6103184;2026-11-22T15:00;NPFL;Kun Khalifat;Katsina United;;;;;;;;;;;;;no_table
+6103185;2026-11-22T15:00;NPFL;Nasarawa United;Warri Wolves FC;;;;;;;;;;;;;no_table
+6103188;2026-11-22T15:00;NPFL;Rivers United FC;Niger Tornadoes;;;;;;;;;;;;;no_table
+5975104;2026-11-22T15:00;Premier League;Bechem United;Asante Kotoko SC;;;;;;;;;;;;;league_draw<27%(0.244)
+5975105;2026-11-22T15:00;Premier League;Berekum Chelsea;Young Apostles;;;;;;;;;;;;;league_draw<27%(0.244)
+5975106;2026-11-22T15:00;Premier League;Bibiani Gold Stars;All Blacks;;;;;;;;;;;;;league_draw<27%(0.244)
+5975107;2026-11-22T15:00;Premier League;Dreams FC;Samartex;;;;;;;;;;;;;league_draw<27%(0.244)
+5975108;2026-11-22T15:00;Premier League;Hearts of Oak;Aduana Stars;;;;;;;;;;;;;league_draw<27%(0.244)
+5975109;2026-11-22T15:00;Premier League;Karela United;Holy Stars;;;;;;;;;;;;;league_draw<27%(0.244)
+5975110;2026-11-22T15:00;Premier League;Medeama SC;Ashanti Gold;;;;;;;;;;;;;league_draw<27%(0.244)
+5975111;2026-11-22T15:00;Premier League;Port City;Heart of Lions;;;;;;;;;;;;;league_draw<27%(0.244)
+5998366;2026-11-22T15:00;Premier League;Kagera Sugar;TRA United;;;;;;;;;;;;;league_draw<27%(0.250)
+5883354;2026-11-22T15:00;Primera Federacion - Group 1;Barakaldo;Unionistas de Salamanca;;;;;;;;;;;;;no_table
+5883357;2026-11-22T15:00;Primera Federacion - Group 1;RC Deportivo Fabril;CD Coria;;;;;;;;;;;;;no_table
+5883741;2026-11-22T15:00;Primera Federacion - Group 2;Cartagena;Real Jaén;;;;;;;;;;;;;no_table
+5885640;2026-11-22T15:00;Segunda Federacion - Group 5;Albacete B;CD Guadalajara;;;;;;;;;;;;;no_table
+5884272;2026-11-22T15:00;Segunda Federacion - Group 1;UD Llanera;Ourense;;;;;;;;;;;;;no_table
+5943300;2026-11-22T15:00;Super League;Panetolikos;NFC Volos;;;;;;;;;;;;;no_table
+5739548;2026-11-22T15:00;Superligaen;Sønderjyske;OB;;;;;;;;;;;;;league_draw<27%(0.266)
+6506257;2026-11-22T15:00;Taca de Portugal;Farense;Fátima;;;;;;;;;;;;;no_table
+6006702;2026-11-22T15:00;Women's League Cup;Leicester City (W);Wolverhampton WFC (W);;;;;;;;;;;;;no_table
+1000015513;2026-11-22T15:00;First Division B;Beerschot;Genk U23;;;;;;;;;;;;;league_draw<27%(0.211)
+1000024445;2026-11-22T15:00;Primera B - Promotion Play-offs - 1st Round;San Marcos;Magallanes;;;;;;;;;;;;;no_table
+1000013274;2026-11-22T15:00;Primera División;Huachipato;Deportes Concepción;;;;;;;;;;;;;no_table
+1000022410;2026-11-22T15:00;SWF Scottish Cup - 3rd Round;Falkirk (W);Renfrew Ladies FC (W);;;;;;;;;;;;;no_table
+1000022420;2026-11-22T15:00;SWF Scottish Cup - 3rd Round;Westdyke (W);St. Johnstone (W);;;;;;;;;;;;;no_table
+6139075;2026-11-22T15:00;World Cup U17 - A;Qatar U17;Egypt U17;;;;;;;;;;;;;no_table
+5868137;2026-11-22T15:15;LaLiga;Racing Santander;Real Sociedad;;;;;;;;;;;;;league_draw<27%(0.244)
+5868556;2026-11-22T15:15;LaLiga2;Sporting Gijón;Las Palmas;;;;;;;;;;;;;league_draw<27%(0.233)
+5905984;2026-11-22T15:30;3. Liga;Saarbrücken;Wehen Wiesbaden;;;;;;;;;;;;;league_draw<27%(0.223)
+5885604;2026-11-22T15:30;Segunda Federacion - Group 5;Navalcarnero;Gimnástica Segoviana;;;;;;;;;;;;;no_table
+5943299;2026-11-22T15:30;Super League;Panathinaikos;OFI Crete;;;;;;;;;;;;;no_table
+5804298;2026-11-22T15:30;Super League;Basel;Luzern;;;;;;;;;;;;;league_draw<27%(0.247)
+5804299;2026-11-22T15:30;Super League;Lausanne;FC Vaduz;;;;;;;;;;;;;league_draw<27%(0.247)
+5853559;2026-11-22T15:30;Superliga;UTA Arad;Universitatea Craiova;;;;;;;;;;;;;no_table
+5107667;2026-11-22T15:30;Allsvenskan;Brommapojkarna;Halmstads BK;;;;;;;;;;;;;league_draw<27%(0.233)
+6139097;2026-11-22T15:30;World Cup U17 - C;Argentina U17;Mozambique U17;;;;;;;;;;;;;no_table
+6139105;2026-11-22T15:30;World Cup U17 - D;Uruguay U17;Haiti U17;;;;;;;;;;;;;no_table
+5781809;2026-11-22T15:45;Eredivisie;Go Ahead Eagles;Fortuna Sittard;0.289;0.283;0.417;0.417;0.417;СЕРЕДН;СЕРЕДН;0.06;0;1.00;1;;OK
+5874543;2026-11-22T15:45;Eredivisie Vrouwen;De Graafschap (W);Ajax (W);;;;;;;;;;;;;no_table
+5874560;2026-11-22T15:45;Eredivisie Vrouwen;FC Utrecht (W);AZ Alkmaar (W);;;;;;;;;;;;;no_table
+5874552;2026-11-22T15:45;Eredivisie Vrouwen;Feyenoord (W);FC Twente (W);;;;;;;;;;;;;no_table
+5874559;2026-11-22T15:45;Eredivisie Vrouwen;PSV (W);PEC Zwolle (W);;;;;;;;;;;;;no_table
+5846024;2026-11-22T16:00;Bundesliga;Austria Wien;Salzburg;;;;;;;;;;;;;league_draw<27%(0.254)
+5105055;2026-11-22T16:00;Eliteserien;Aalesund;Rosenborg;;;;;;;;;;;;;league_draw<27%(0.182)
+5105053;2026-11-22T16:00;Eliteserien;KFUM;Brann;;;;;;;;;;;;;league_draw<27%(0.182)
+5105054;2026-11-22T16:00;Eliteserien;Kristiansund;Sandefjord;;;;;;;;;;;;;league_draw<27%(0.182)
+5760533;2026-11-22T16:00;First Professional League;Botev Plovdiv;CSKA Sofia;0.263;0.267;0.083;0.250;0.083;ПІДЛІД;ЛІДЕР;0.66;0;0.00;2;;OK
+5861997;2026-11-22T16:00;I Liga;Stal Rzeszów;Polonia Bytom;;;;;;;;;;;;;league_draw<27%(0.270)
+5882360;2026-11-22T16:00;Liga F;UD Tenerife (W);Madrid CFF (W);;;;;;;;;;;;;league_draw<27%(0.189)
+5922831;2026-11-22T16:00;NB II;Soroksár SC;Szeged-Csanád Grosics Akademia;;;;;;;;;;;;;league_draw<27%(0.211)
+5847237;2026-11-22T16:00;Premier League;Rodina;Lokomotiv Moscow;;;;;;;;;;;;;no_table
+5973005;2026-11-22T16:00;Premier League;Alashkert FC;FC Noah;;;;;;;;;;;;;league_draw<27%(0.216)
+5884915;2026-11-22T16:00;Segunda Federacion - Group 3;Orihuela;La Nucía;;;;;;;;;;;;;no_table
+5885608;2026-11-22T16:00;Segunda Federacion - Group 5;CF Talavera de la Reina;Atlético Tordesillas;;;;;;;;;;;;;no_table
+5885603;2026-11-22T16:00;Segunda Federacion - Group 5;Real Ávila;Conquense;;;;;;;;;;;;;no_table
+5885607;2026-11-22T16:00;Segunda Federacion - Group 5;Salamanca CF UDS;CS Puertollano;;;;;;;;;;;;;no_table
+5884275;2026-11-22T16:00;Segunda Federacion - Group 1;Arosa SC;Eibar B;;;;;;;;;;;;;no_table
+5884274;2026-11-22T16:00;Segunda Federacion - Group 1;Bergantiños CF;CD Basconia;;;;;;;;;;;;;no_table
+5884273;2026-11-22T16:00;Segunda Federacion - Group 1;SD Gernika;Rayo Cantabria;;;;;;;;;;;;;no_table
+5884584;2026-11-22T16:00;Segunda Federacion - Group 2;Tudelano;Peña Sport;;;;;;;;;;;;;no_table
+6006701;2026-11-22T16:00;Women's League Cup;Bristol City (W);Watford (W);;;;;;;;;;;;;no_table
+5908706;2026-11-22T16:00;1. Lig;Bursaspor;Sivasspor;;;;;;;;;;;;;league_draw<27%(0.241)
+5904803;2026-11-22T16:00;Süper Lig;Trabzonspor;Eyüpspor;;;;;;;;;;;;;league_draw<27%(0.249)
+1000015039;2026-11-22T16:00;Super Liga;Mačva Šabac;Vojvodina;0.227;0.293;0.333;0.167;0.167;АУТСАЙД;ЛІДЕР;1.24;0;0.00;1;;OK
+1000022414;2026-11-22T16:00;SWF Scottish Cup - 3rd Round;Livingston (W);Hamilton Academical (W);;;;;;;;;;;;;no_table
+1000022415;2026-11-22T16:00;SWF Scottish Cup - 3rd Round;Queen's Park (W);Dundee United (W);;;;;;;;;;;;;no_table
+5802993;2026-11-22T16:15;Ligue 1;Lorient;Rennes;;;;;;;;;;;;;league_draw<27%(0.242)
+5967149;2026-11-22T16:15;Serie B;Arezzo;Padova;0.295;0.296;0.182;0.250;0.182;АУТСАЙД;СЕРЕДН;0.27;0;;0;;OK
+5795521;2026-11-22T16:30;Premier League;Liverpool;Manchester United;0.295;0.289;0.333;0.417;0.333;ПІДЛІД;ЛІДЕР;0.07;0;0.00;2;;OK
+5804047;2026-11-22T16:30;Ekstraklasa;Wisła Płock;Legia Warszawa;;;;;;;;;;;;;league_draw<27%(0.257)
+6141015;2026-11-22T16:30;Premier League;FK Sarajevo;Široki Brijeg;;;;;;;;;;;;;league_draw<27%(0.268)
+5833608;2026-11-22T16:30;Prva Liga;NK Celje;Nk Brinje Grosuplje;;;;;;;;;;;;;league_draw<27%(0.242)
+5884268;2026-11-22T16:30;Segunda Federacion - Group 1;Sestao;SD Amorebieta;;;;;;;;;;;;;no_table
+5884582;2026-11-22T16:30;Segunda Federacion - Group 2;SD Logroñés;Arnedo;;;;;;;;;;;;;no_table
+5885302;2026-11-22T16:30;Segunda Federacion - Group 4;Ciudad Lucena;Betis Deportivo Balompie;;;;;;;;;;;;;no_table
+5885294;2026-11-22T16:30;Segunda Federacion - Group 4;Recreativo Huelva;CD Badajoz;;;;;;;;;;;;;no_table
+5881232;2026-11-22T16:30;Bundesliga;Werder Bremen;Hamburger SV;;;;;;;;;;;;;league_draw<27%(0.248)
+1000022082;2026-11-22T16:30;Serie A - Relegation Round;Manta;Delfín;;;;;;;;;;;;;no_table
+5990559;2026-11-22T16:30;Serie C - Girone A;Desenzano;AlbinoLeffe;;;;;;;;;;;;;no_table
+5990560;2026-11-22T16:30;Serie C - Girone A;Dolomiti Bellunesi;Carpi;;;;;;;;;;;;;no_table
+5991531;2026-11-22T16:30;Serie C - Girone C;AZ Picerno;Giugliano;;;;;;;;;;;;;no_table
+5990949;2026-11-22T16:30;Serie C - Girone B;Forlì;Reggiana;;;;;;;;;;;;;no_table
+5990955;2026-11-22T16:30;Serie C - Girone B;Sambenedettese;Perugia;;;;;;;;;;;;;no_table
+5749750;2026-11-22T17:00;Serie A;Milan;Frosinone;;;;;;;;;;;;;league_draw<27%(0.210)
+5831228;2026-11-22T17:00;1. Liga;Sparta Prague;Slovan Liberec;;;;;;;;;;;;;league_draw<27%(0.211)
+5772223;2026-11-22T17:00;1. Liga;DAC 1904 Dunajska Streda;Komárno;;;;;;;;;;;;;league_draw<27%(0.209)
+5975449;2026-11-22T17:00;Cyprus League;Apollon Limassol;Omonia 29 Maiou;;;;;;;;;;;;;no_table
+5910939;2026-11-22T17:00;Regionalliga Northeast;BFC Dynamo;Hallescher FC;;;;;;;;;;;;;no_table
+5911265;2026-11-22T17:00;Regionalliga West;FC Gütersloh;Oberhausen;;;;;;;;;;;;;no_table
+5884919;2026-11-22T17:00;Segunda Federacion - Group 3;Valencia B;Alcoyano;;;;;;;;;;;;;no_table
+5885602;2026-11-22T17:00;Segunda Federacion - Group 5;Atletico Madrid C;San Sebastian de los Reyes;;;;;;;;;;;;;no_table
+5884583;2026-11-22T17:00;Segunda Federacion - Group 2;Terrassa;CE Manresa;;;;;;;;;;;;;no_table
+5943298;2026-11-22T17:00;Super League;Olympiacos;Iraklis;;;;;;;;;;;;;no_table
+5739552;2026-11-22T17:00;Superligaen;Nordsjælland;FC København;;;;;;;;;;;;;league_draw<27%(0.266)
+5765961;2026-11-22T17:00;HNL;Rijeka;HNK Gorica;;;;;;;;;;;;;league_draw<27%(0.227)
+5883356;2026-11-22T17:15;Primera Federacion - Group 1;Cultural Leonesa;Zamora;;;;;;;;;;;;;no_table
+5883352;2026-11-22T17:15;Primera Federacion - Group 1;Mérida;Real Unión;;;;;;;;;;;;;no_table
+5868136;2026-11-22T17:30;LaLiga;Osasuna;Málaga;;;;;;;;;;;;;league_draw<27%(0.244)
+5811809;2026-11-22T17:30;Belgian Pro League;Anderlecht;OH Leuven;;;;;;;;;;;;;no_table
+5934574;2026-11-22T17:30;Frauen-Bundesliga;Mainz 05 (W);Nürnberg (W);;;;;;;;;;;;;league_draw<27%(0.159)
+5865501;2026-11-22T17:30;NB I;Kispest Honvéd;Paksi SE;;;;;;;;;;;;;no_table
+5998367;2026-11-22T17:30;Premier League;Geita Gold FC;Mashujaa;;;;;;;;;;;;;league_draw<27%(0.250)
+5943301;2026-11-22T17:30;Super League;PAOK Thessaloniki;Kifisia FC;;;;;;;;;;;;;no_table
+5868550;2026-11-22T17:30;LaLiga2;Celta Fortuna;Real Valladolid;;;;;;;;;;;;;league_draw<27%(0.233)
+5868553;2026-11-22T17:30;LaLiga2;Girona;Eibar;;;;;;;;;;;;;league_draw<27%(0.233)
+5882355;2026-11-22T18:00;Liga F;Barcelona (W);Athletic Club (W);;;;;;;;;;;;;league_draw<27%(0.189)
+6506250;2026-11-22T18:00;Taca de Portugal;Estrela da Amadora;Portimonense;;;;;;;;;;;;;no_table
+5811816;2026-11-22T18:15;Belgian Pro League;Lommel;Standard Liège;;;;;;;;;;;;;no_table
+5105056;2026-11-22T18:15;Eliteserien;Sarpsborg 08;Lillestrøm;;;;;;;;;;;;;league_draw<27%(0.182)
+1000015508;2026-11-22T18:15;First Division B;Gent U23;Francs Borains;;;;;;;;;;;;;league_draw<27%(0.211)
+5905979;2026-11-22T18:30;3. Liga;MSV Duisburg;Hansa Rostock;;;;;;;;;;;;;league_draw<27%(0.223)
+5862767;2026-11-22T18:30;II Liga;Zawisza Bydgoszcz;Podhale Nowy Targ;;;;;;;;;;;;;league_draw<27%(0.259)
+5853556;2026-11-22T18:30;Superliga;FC Argeș Pitesti;FCSB;;;;;;;;;;;;;no_table
+1000023195;2026-11-22T19:00;Liga Profesional - Clausura - 8th Finals;Rosario Central;Gimnasia Mendoza;;;;;;;;;;;;;no_table
+1000022382;2026-11-22T19:00;Primera División;Real Potosí;Bolívar;;;;;;;;;;;;;league_draw<27%(0.206)
+5103721;2026-11-22T19:00;Série A;Athletico Paranaense;Remo;;;;;;;;;;;;;league_draw<27%(0.261)
+1000022080;2026-11-22T19:00;Serie A - Relegation Round;Orense;Mushuc Runa;;;;;;;;;;;;;no_table
+1000022607;2026-11-22T19:00;Série B - Promotion Play-offs;Criciúma;Fortaleza;;;;;;;;;;;;;no_table
+5883355;2026-11-22T19:30;Primera Federacion - Group 1;Cacereño;Logroñés;;;;;;;;;;;;;no_table
+5977810;2026-11-22T19:30;Serie A Femminile;Lazio (W);Juventus (W);;;;;;;;;;;;;league_draw<27%(0.268)
+6506253;2026-11-22T19:30;Taca de Portugal;União de Leiria;Leça;;;;;;;;;;;;;no_table
+5749751;2026-11-22T19:45;Serie A;Atalanta;Inter;;;;;;;;;;;;;league_draw<27%(0.210)
+5802994;2026-11-22T19:45;Ligue 1;Marseille;Le Mans;;;;;;;;;;;;;league_draw<27%(0.242)
+5868134;2026-11-22T20:00;LaLiga;Getafe;Atlético Madrid;;;;;;;;;;;;;league_draw<27%(0.244)
+6683956;2026-11-22T20:00;Federal A Promotion Playoff;Douglas Haig;Olimpo;;;;;;;;;;;;;no_table
+5868548;2026-11-22T20:00;LaLiga2;Burgos CF;Albacete;;;;;;;;;;;;;league_draw<27%(0.233)
+1000017305;2026-11-22T20:00;Liga 1;Sport Huancayo;Universitario de Deportes;;;;;;;;;;;;;league_draw<27%(0.252)
+1000017302;2026-11-22T20:00;Liga 1;Sporting Cristal;Cienciano;;;;;;;;;;;;;league_draw<27%(0.252)
+6506260;2026-11-22T20:45;Taca de Portugal;Torreense;Benfica;;;;;;;;;;;;;no_table
+6665006;2026-11-22T21:00;Major League Soccer Playoff;Nashville SC;FC Cincinnati;;;;;;;;;;;;;no_table
+6365918;2026-11-22T21:00;Liga Nacional - Apertura;Platense FC;CD Choloma;;;;;;;;;;;;;no_table
+5861328;2026-11-22T21:00;Liga Nacional Apertura;Coban Imperial;San Pedro;;;;;;;;;;;;;no_table
+5962494;2026-11-22T21:00;Primera Division - Apertura;Fuerte San Francisco;Inca Aruba;;;;;;;;;;;;;no_table
+1000017469;2026-11-22T21:00;Division Profesional;Olimpia;Sportivo Trinidense;;;;;;;;;;;;;league_draw<27%(0.261)
+1000017466;2026-11-22T21:00;Division Profesional;Rubio Ñú;Libertad;;;;;;;;;;;;;league_draw<27%(0.261)
+1000013268;2026-11-22T21:00;Primera División;Colo Colo;Universidad Católica;;;;;;;;;;;;;no_table
+1000022586;2026-11-22T21:00;Primera División;Metropolitanos FC;Deportivo La Guaira;;;;;;;;;;;;;league_draw<27%(0.235)
+1000022383;2026-11-22T21:15;Primera División;The Strongest;Blooming;;;;;;;;;;;;;league_draw<27%(0.206)
+5103714;2026-11-22T21:30;Série A;Fluminense;Mirassol;;;;;;;;;;;;;league_draw<27%(0.261)
+1000022039;2026-11-22T21:30;Serie A - Championship Round;LDU de Quito;Aucas;;;;;;;;;;;;;no_table
+1000022606;2026-11-22T21:30;Série B - Promotion Play-offs;Atlético-GO;Vila Nova;;;;;;;;;;;;;no_table
+5833834;2026-11-22T22:00;Primera Division Apertura;Inter San Carlos;Sporting FC;;;;;;;;;;;;;no_table
+1000023193;2026-11-22T22:00;Liga Profesional - Clausura - 8th Finals;River Plate;Lanús;;;;;;;;;;;;;no_table
+6683957;2026-11-22T22:30;Federal A Promotion Playoff;Sarmiento de La Banda;Club Cipolletti;;;;;;;;;;;;;no_table
+5103718;2026-11-22T22:30;Série A;RB Bragantino;Vasco da Gama;;;;;;;;;;;;;league_draw<27%(0.261)
+5861332;2026-11-22T23:05;Liga Nacional Apertura;CSD Municipal;Antigua Guatemala;;;;;;;;;;;;;no_table
+1000014650;2026-11-22T23:07;Liga MX;Chivas;Cruz Azul;0.287;0.273;0.417;0.167;0.167;ЛІДЕР;ЛІДЕР;0.18;0;0.33;3;H2H X 33%(3)+;OK
+6365923;2026-11-22T23:15;Liga Nacional - Apertura;FC Motagua;CD Olimpia;;;;;;;;;;;;;no_table
+6690249;2026-11-22T23:15;LPF Apertura;Tauro FC;CD Plaza Amador;;;;;;;;;;;;;no_table
+6580835;2026-11-22T23:30;Major League Soccer Playoff;Chicago Fire FC;Charlotte FC;;;;;;;;;;;;;no_table
+1000013271;2026-11-22T23:30;Primera División;Deportes Limache;La Serena;;;;;;;;;;;;;no_table
+1000022384;2026-11-22T23:30;Primera División;San Antonio Bulo Bulo;Always Ready;;;;;;;;;;;;;league_draw<27%(0.206)

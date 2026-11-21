@@ -47,6 +47,11 @@ NAMES = ['ЛІДЕР', 'ПІДЛІД', 'СЕРЕДН', 'НАД АУТ', 'АУТ�
 # min(dsh_h, dsh_a) -> фактична частка нічий у наступному матчі, %
 BUCK = [(0.15, 22.2), (0.20, 24.2), (0.25, 24.5), (0.30, 25.8), (9.9, 28.2)]
 BUCKLBL = ['<15%', '15-20%', '20-25%', '25-30%', '>=30%']
+# ЛІГА-ЦЕНТРИЧНИЙ режим (рішення 21.11): не втягувати нічийну лігу вниз до глобальної.
+# DRAW_LC=1 -> база = ліга (з мінімальним shrinkage при малому n), бакети масштабуються до ліги.
+LC = os.environ.get("DRAW_LC", "1") != "0"   # стандарт УВІМКНЕНО; вимкнути: DRAW_LC=0
+N0_LC = float(os.environ.get("DRAW_N0", "0"))  # 0 = глобальної середньої НЕМАЄ (рішення 21.11: дані ліги > глобальні агрегати)   # shrinkage бази: nb/(nb+20); 0 = без глобальної зовсім
+GLOB_DRAW = 0.249     # глобальний базон для масштабування бакетів
 
 
 def cl(rank, n):
@@ -193,12 +198,22 @@ class DrawModel:
         if ch is None or ca is None:
             return None, "cluster"
 
-        # 1) база ліги, стягнута до глобальної
-        p_base = 0.7 * base_lg + 0.3 * self.glob
-        # 2) схил команд: bucket min(dsh), стягнутий 50% до бази ліги
         mn = min(ph, pa)
-        rate = next(r for thr, r in BUCK if mn <= thr) / 100.0
-        p_team = 0.5 * base_lg + 0.5 * rate
+        if LC:
+            # 1) база = ліга; глобальна лише підстраховка при малому n (shrinkage nb/(nb+N0))
+            w = nb / (nb + N0_LC)
+            p_base = w * base_lg + (1 - w) * self.glob
+            # 2) бакет min(dsh) масштабується до рівня ліги (пропорція, а не абсолютні %)
+            rate = next(r for thr, r in BUCK if mn <= thr) / 100.0
+            rate = min(0.45, rate * base_lg / GLOB_DRAW)
+            p_team = 0.5 * base_lg + 0.5 * rate
+        else:
+            # 1) база ліги, стягнута до глобальної
+            p_base = 0.7 * base_lg + 0.3 * self.glob
+            # 2) схил команд: bucket min(dsh), стягнутий 50% до бази ліги
+            mn = min(ph, pa)
+            rate = next(r for thr, r in BUCK if mn <= thr) / 100.0
+            p_team = 0.5 * base_lg + 0.5 * rate
         # 3) кластер-пара (shrinkage до бази ліги)
         p_clus, n_clus = self.cell_rate(ch, ca, base_lg)
         p = 0.5 * p_base + 0.3 * p_team + 0.2 * p_clus
