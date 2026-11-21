@@ -69,7 +69,42 @@ def calibrate_duel(lh, la):
     for lim, val in EMPIRICAL_CAL:
         if r >= lim:
             p = val
-    return p, r  # конференции проєкту: без даних — чесна відмова
+    return p, r
+
+
+def h2h_deep(lid, cc, home, away, seasons_back=2, days_back=1150):
+    """Глибокий H2H по парі самостійно: поточний сезон + 2 попередні, кутові з md.
+    Це рутинна механічна робота агента (рішення 21.11): навіть 3 реальні матчі
+    цінніші за віртуальні гіпотези. Повертає список рядків, новіші перші."""
+    try:
+        pages = [S.league_history(lid, cc)]
+        sel = (pages[0].get("details", {}) or {}).get("selectedSeason", "")
+        pv = S._prev_season_labels(sel)
+        if seasons_back >= 2 and pv:
+            pv2 = S._prev_season_labels(pv[0])[0]
+            jp = S._fetch_league_page(lid, cc, pv2)
+            if (jp.get("details", {}) or {}).get("selectedSeason", "") != sel:
+                pages.append(jp)
+    except Exception:
+        pages = []
+    cut = datetime.now(timezone.utc) - timedelta(days=days_back)
+    matched = {}
+    for j in pages:
+        for m in S._played_from_history(j):
+            if m["ts"] < cut:
+                continue
+            if {m["home"], m["away"]} == {home, away}:
+                matched[m["id"]] = m
+    out = []
+    for mid, m in sorted(matched.items(), key=lambda kv: -kv[1]["ts"].timestamp()):
+        try:
+            md = S.fetch_md(str(mid))
+            ex = S.md_extract(md) if md else None
+        except Exception:
+            ex = None
+        if ex and ex.get("corh") is not None:
+            out.append({**m, "corh": ex["corh"], "cora": ex["cora"]})
+    return out  # конференции проєкту: без даних — чесна відмова
 
 
 def pois_pois(l, k):
@@ -304,12 +339,23 @@ def cmd_model(a):
             w(f"  ДУЕЛЬ (ум.): дом {w1*100:.0f}% / нічия {t1*100:.0f}% / гість {l1*100:.0f}%")
             # H2H по кутових: матчі пари у вікні (урок 21.11: кейс Alianza-Cajamarca, Spartak-Cherno)
             _h_, _a_ = res["home"], res["away"]
-            pair = [r for r in rows if ((r["home"] == _h_ and r["away"] == _a_) or
-                                        (r["home"] == _a_ and r["away"] == _h_))
-                    and r.get("corh") is not None and r.get("cora") is not None][-5:]
+            # глибокий H2H: рядки з вікна + 2 попередні сезони (механіка агента)
+            deep = []
+            try:
+                deep = h2h_deep(lid, cc, _h_, _a_)
+            except Exception:
+                deep = []
+            merged = {}
+            for r in rows:
+                if ((r["home"] == _h_ and r["away"] == _a_) or (r["home"] == _a_ and r["away"] == _h_))                         and r.get("corh") is not None and r.get("cora") is not None:
+                    merged[r["id"]] = r
+            for d in deep:
+                merged.setdefault(d["id"], d)
+            pair = sorted(merged.values(), key=lambda r: r["ts"])[-8:]
             if pair:
                 def _h(r): return (r["corh"], r["cora"]) if r["home"] == _h_ else (r["cora"], r["corh"])
-                cells = [f"{str(r['ts'])[:10]}: {hh}:{aa}" for r, (hh, aa) in zip(pair, map(_h, pair))]
+                cells = [f"{str(r['ts'])[:10]} {'Д' if r['home'] == _h_ else 'Г'} {hh}:{aa}"
+                         for r, (hh, aa) in zip(pair, map(_h, pair))]
                 hw = sum(1 for (hh, aa) in map(_h, pair) if hh > aa)
                 hw2 = sum(1 for (hh, aa) in map(_h, pair) if hh - aa >= 2)
                 hw2a = sum(1 for (hh, aa) in map(_h, pair) if aa - hh >= 2)
