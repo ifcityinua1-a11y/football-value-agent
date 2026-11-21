@@ -311,7 +311,11 @@ def cmd_model(a):
                 def _h(r): return (r["corh"], r["cora"]) if r["home"] == _h_ else (r["cora"], r["corh"])
                 cells = [f"{str(r['ts'])[:10]}: {hh}:{aa}" for r, (hh, aa) in zip(pair, map(_h, pair))]
                 hw = sum(1 for (hh, aa) in map(_h, pair) if hh > aa)
-                w(f"  H2H кутові ({len(pair)} матчів): " + " | ".join(cells))
+                hw2 = sum(1 for (hh, aa) in map(_h, pair) if hh - aa >= 2)
+                hw2a = sum(1 for (hh, aa) in map(_h, pair) if aa - hh >= 2)
+                w(f"  H2H кутові ({len(pair)} матчів): " + " | ".join(cells)
+                  + f" | дужі перемоги (≥2 кут/різниця): дом {hw2}, гість {hw2a}"
+                  + "  (різниця в 1 кутовий = шум, див. урок Кілмарнок)")
                 if (w1 >= l1 and hw == 0) or (l1 > w1 and hw == len(pair)):
                     w("  > ⚠ H2H СУПЕРЕЧИТЬ: прогнозований переможець дуелі НЕ виграв жодного H2H — сигнал знецінено, звір руками")
                 elif max(w1, l1) >= 0.90:
