@@ -1,0 +1,3 @@
+Знайдено 16 матчів у вікні 12г
+
+ЗВІТ: /workspace/football-value-agent/data/fotmob/reports/scan_20261121_0912.txt
