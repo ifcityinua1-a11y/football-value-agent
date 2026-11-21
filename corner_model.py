@@ -1,0 +1,311 @@
+# -*- coding: utf-8 -*-
+"""
+corner_model.py — ПІДМОДЕЛЬ №3: кутові, умовна (state-dependent), v1 (21.11.2026)
+
+Чому окрема підмодель (рішення користувача):
+  Кутові — НЕ стаціонарна статистика, а функція сценарію матчу:
+  хто веде/наздоганяє, хто забиває перший, насколько швидко сильніша
+  команда відіграється. Ефект стану рахунку ~+1 кут/тайм — більший за
+  більшість venue-патернів (empirика: 17 571 матч таблиць + 2258 матчів md-кешу,
+  reports/corners_gamestate_20261121.txt).
+
+Дані-опора (17 571 матч, кутові за весь матч, умовно по стану на перерву):
+  дом відставав у ПТ (наздоганяв):  дом 5.65 vs гість 4.22  → дім дуель 58%
+  нічноия у ПТ:                     дом 5.33 vs гість 4.43  → дім дуель 53%
+  дом вів у ПТ (фаворит-лідер):     дом 4.92 vs гість 4.68  → дім дуель 48%
+
+Модель v1 (чесно: евристика з каліброваними шiftами, не регресія):
+  1) статична частина: λ_кут по майданчику (команда×ліга×норми) — як у сканера;
+  2) сценарна частина: стан на перерві з 1Т-голів (Пуассон на gf1/ga1);
+  3) умовні λ = статичні λ × мультиплікатор стану (відкалібровані на 17.5k);
+  4) дуель: P(win/tie/lose) по незалежних Пуассонах на умовних λ,
+     з попередженням про систематичний зсув "фаворит-лідер" (дуель 48%!).
+
+CLI:
+  python3 corner_model.py backtest --leagues 268,270   # walk-forward статичної частини
+  python3 corner_model.py model --leagues all --hours 12  # прогноз по майбутніх матчах
+"""
+import argparse
+import json
+import math
+import os
+import sys
+from datetime import datetime, timezone, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scout_fotmob import (load_rows, league_norms, team_venue_rows, team_tbl,
+                          collect_upcoming, catalog_map, mean, sd)
+import scout_fotmob as S
+
+P_TBL = S.P_TBL
+P_REP = S.P_REP
+
+# мультиплікатори кутових по стану на перерві (17 571 матч, повний матч):
+# ключ: ПТ-стан → (mult кор домашніх, mult кор гостей)
+STATE_MULT = {
+    "A": (1.14, 0.95),   # дом відставав: наздоганяє
+    "D": (1.07, 1.00),   # ничия: рівна боротьба
+    "H": (0.99, 1.05),   # дом вів: гасить гру, гість дотискує
+}
+# дуель дом (%) по стану (для сценарного попередження)
+STATE_DUEL_H = {"A": 0.58, "D": 0.53, "H": 0.48}
+# частка 1Т у голах (норма ліг); для P(стан) масштабуємо λ голів
+GOALS_1H_SHARE = 0.44
+
+MIN_TEAM_MATCHES = 8  # конференции проєкту: без даних — чесна відмова
+
+
+def pois_pois(l, k):
+    return pow(l, k) * math.exp(-l) / math.factorial(k)
+
+
+def state_probs(lh1, la1, maxg=6):
+    """P(стан на перерві) з 1Т Пуассон.
+    lh1/la1 — очікувані 1Т-голи домашніх/гостей."""
+    ph = [pois_pois(lh1, k) for k in range(maxg + 1)]
+    pa = [pois_pois(la1, k) for k in range(maxg + 1)]
+    pH = pD = pA = 0.0
+    for i in range(maxg + 1):
+        for j in range(maxg + 1):
+            p = ph[i] * pa[j]
+            if i > j:
+                pH += p
+            elif i == j:
+                pD += p
+            else:
+                pA += p
+    return {"H": pH, "D": pD, "A": pA}
+
+
+def poisson_duel(lh, la, maxc=18):
+    """P(дом виграє дуель кутових) / нічия / програш по Пуассонах."""
+    ph = [pois_pois(lh, k) for k in range(maxc + 1)]
+    pa = [pois_pois(la, k) for k in range(maxc + 1)]
+    w = t = l = 0.0
+    for i in range(maxc + 1):
+        for j in range(maxc + 1):
+            p = ph[i] * pa[j]
+            if i > j:
+                w += p
+            elif i == j:
+                t += p
+            else:
+                l += p
+    return w, t, l
+
+
+def corner_expect(ths, tas, norms):
+    """Статичні λ кутових: сила подачі × слабкість пропуску суперника, нормовано лігою."""
+    ch_n = norms["h"]["cor_f"]["mean"]
+    ca_n = norms["a"]["cor_f"]["mean"]
+    if not ch_n or not ca_n:
+        return None
+    if ths is None or tas is None:
+        return None
+    if ths.get("cor_f_m") is None or tas.get("cor_f_m") is None \
+            or ths.get("cor_a_m") is None or tas.get("cor_a_m") is None:
+        return None
+    lh = ths["cor_f_m"] * (tas["cor_a_m"] / ca_n)
+    la = tas["cor_f_m"] * (ths["cor_a_m"] / ch_n)
+    return {"l_home": lh, "l_away": la}
+
+
+def goal_1h_expect(ths, tas):
+    """Очікувані 1Т-голи: середнє (свої 1Т + чужі 1Т пропущені суперником)/2."""
+    if ths is None or tas is None:
+        return None
+    if ths.get("gf1_m") is None or ths.get("ga1_m") is None \
+            or tas.get("gf1_m") is None or tas.get("ga1_m") is None:
+        return None
+    lh = 0.5 * (S.mean(ths["gf1"]) + S.mean(tas["ga1"]))
+    la = 0.5 * (S.mean(tas["gf1"]) + S.mean(ths["ga1"]))
+    return lh, la
+
+
+def predict_match(rows, norms, home, away):
+    """Повний прогноз кутових по матчу. Чесна відмова при недобрі даних."""
+    th = team_tbl(team_venue_rows(rows, home, "home"), "home")
+    ta = team_tbl(team_venue_rows(rows, away, "away"), "away")
+    if not th or not ta:
+        return None
+    if th["n"] < MIN_TEAM_MATCHES or ta["n"] < MIN_TEAM_MATCHES:
+        return {"refuse": f"{home} n={th['n']}, {away} n={ta['n']} (мін. {MIN_TEAM_MATCHES})"}
+    ce = corner_expect(th, ta, norms)
+    if not ce:
+        return {"refuse": "немає кутових у даних"}
+    g1 = goal_1h_expect(th, ta)
+    if not g1:
+        sp = {"H": 1 / 3, "D": 1 / 3, "A": 1 / 3}
+    else:
+        sp = state_probs(g1[0], g1[1])
+    # gf1/ga1 — це вже 1Т-голи за тайм, окремого масштабування не треба
+    # умовні λ: усереднюємо мультиплікатори по P(стан)
+    lh_acc = la_acc = 0.0
+    duel_acc = 0.0
+    for stt, pr in sp.items():
+        mh, ma = STATE_MULT[stt]
+        lh_acc += pr * ce["l_home"] * mh
+        la_acc += pr * ce["l_away"] * ma
+        duel_acc += pr * STATE_DUEL_H[stt]
+    w, t, l = poisson_duel(lh_acc, la_acc)
+    # статична (без стану) для порівняння
+    w0, t0, l0 = poisson_duel(ce["l_home"], ce["l_away"])
+    return {
+        "home": home, "away": away,
+        "n": (th["n"], ta["n"]),
+        "l_static": (ce["l_home"], ce["l_away"]),
+        "state_p": sp,
+        "l_cond": (lh_acc, la_acc),
+        "duel_cond": (w, t, l),
+        "duel_static": (w0, t0, l0),
+        "duel_state_tbl": duel_acc,
+        "exp_total_cond": lh_acc + la_acc,
+    }
+
+
+# ---------------------------------------------------------------- backtest
+def cmd_backtest(a):
+    """Walk-forward статичної частини + перевірка правила 'фаворит-лідер'.
+    1 рядок = 1 матч; дані лише ДО матчу."""
+    cat = catalog_map()
+    for s in a.leagues.split(","):
+        lid = int(s)
+        nm, cc, hid = S._lg_meta(lid, cat)
+        try:
+            rows = load_rows(hid, cc, a.days, 12, log=lambda *_: None)
+        except Exception as e:
+            print(f"ЛІГА {lid} {nm}: ПОМИЛКА {e}", flush=True)
+            continue
+        rows.sort(key=lambda r: r["ts"])
+        # біжучі агрегати по командах (окремо дім/гість)
+        agg = {}
+        corr_n = {"H": 0, "D": 0, "A": 0}
+        duel_h = {"H": [], "D": [], "A": []}
+        n_pred = n_hit = 0
+        n_fav_lead = n_fav_lead_duel = 0
+        for r in rows:
+            h, aw = r["home"], r["away"]
+            th, ta = agg.get(("h", h)), agg.get(("a", aw))
+            ch, ca = r.get("corh"), r.get("cora")
+            hg1, ag1 = r.get("hg1"), r.get("ag1")
+            # прогноз до матчу
+            if ch is None or ca is None:
+                _update(agg, r)
+                continue
+            th, ta = agg.get(("h", h)), agg.get(("a", aw))
+            if th and ta and th["n"] >= MIN_TEAM_MATCHES and ta["n"] >= MIN_TEAM_MATCHES:
+                lh = th["cor_f_sum"] / th["n"]
+                la = ta["cor_f_sum"] / ta["n"]
+                # фаворит-лідер: дом сильніший (більше голів дома) та веде у ПТ
+                if hg1 is not None and ag1 is not None and hg1 > ag1:
+                    n_fav_lead += 1
+                    if ch > ca:
+                        n_fav_lead_duel += 1
+                if lh > la:
+                    n_pred += 1
+                    if ch > ca:
+                        n_hit += 1
+            _update(agg, r)
+        # дуель по стану
+        for r in rows:
+            hg1, ag1 = r.get("hg1"), r.get("ag1")
+            ch, ca = r.get("corh"), r.get("cora")
+            if None in (hg1, ag1, ch, ca):
+                continue
+            stt = "H" if hg1 > ag1 else ("A" if ag1 > hg1 else "D")
+            corr_n[stt] += 1
+            duel_h[stt].append(1 if ch > ca else 0)
+        print(f"\n=== ЛІГА {lid} {nm}: {len(rows)} матчів ===")
+        print(f"  статичний вибір дом-дуелі: {n_hit}/{n_pred} = {100*n_hit/max(1,n_pred):.1f}%")
+        for stt, lbl in (("H", "дом вів у ПТ"), ("D", "нічия у ПТ"), ("A", "дом відставав")):
+            if duel_h[stt]:
+                print(f"  дім-дуель | {lbl}: {100*mean(duel_h[stt]):.0f}% (n={corr_n[stt]})")
+        print(f"  ПРАВИЛО-КОНТРОЛЬ: при веденні дому в ПТ дом виграв дуель "
+              f"{n_fav_lead_duel}/{n_fav_lead} = {100*n_fav_lead_duel/max(1,n_fav_lead):.0f}% "
+              "(якщо < 50% — ставки на 'фаворит за кутовими' мінусові)")
+
+
+def _update(agg, r):
+    for side, tm, cf, ca in (("h", r["home"], r.get("corh"), r.get("cora")),
+                             ("a", r["away"], r.get("cora"), r.get("corh"))):
+        t = agg.setdefault((side, tm), {"n": 0, "cor_f_sum": 0.0, "cor_a_sum": 0.0})
+        t["n"] += 1
+        if cf is not None:
+            t["cor_f_sum"] += cf
+        if ca is not None:
+            t["cor_a_sum"] += ca
+
+
+# ---------------------------------------------------------------- прогноз
+def cmd_model(a):
+    ids = None if a.leagues == "all" else [int(s) for s in a.leagues.split(",")]
+    up = collect_upcoming(a.hours, ids)
+    print(f"Знайдено {len(up)} матчів у вікні {a.hours}г", flush=True)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M")
+    out = os.path.join(P_REP, f"corners_{ts}.txt")
+    cat = catalog_map()
+    cache = {}
+    with open(out, "w") as f:
+        def w(s=""):
+            f.write(str(s) + "\n")
+            print(s, flush=True)
+        for u in up:
+            lid = u["lg_pid"]
+            if lid not in cache:
+                nm, cc = cat.get(lid, (u["lg_name"], u["cc"]))
+                try:
+                    rows = load_rows(lid, cc, a.days, 12, log=lambda *_: None)
+                    cache[lid] = (rows, league_norms(rows))
+                except Exception as e:
+                    w(f"=== ЛІГА {lid}: ПОМИЛКА {e} ===")
+                    cache[lid] = None
+                    continue
+            if cache[lid] is None:
+                continue
+            rows, norms = cache[lid]
+            res = predict_match(rows, norms, u["home"], u["away"])
+            w(f"=== {u['lg_name']} ({u['cc']}) | {u['ts'].astimezone().strftime('%d.%m %H:%M')} | "
+              f"{u['home']} - {u['away']} ===")
+            if not res or res.get("refuse"):
+                w(f"  [ВІДМОВА] {res.get('refuse') if res else 'немає даних'}")
+                w("")
+                continue
+            lh0, la0 = res["l_static"]
+            lh, la = res["l_cond"]
+            w0, t0, l0 = res["duel_static"]
+            w1, t1, l1 = res["duel_cond"]
+            sp = res["state_p"]
+            w(f"  статичні λ: {lh0:.1f}-{la0:.1f} (n={res['n'][0]}/{res['n'][1]})")
+            w(f"  P(стан ПТ): дом-лідер {sp['H']*100:.0f}% | нічия {sp['D']*100:.0f}% | гість-лідер {sp['A']*100:.0f}%")
+            w(f"  УМОВНІ λ (стан-калібровані): {lh:.1f}-{la:.1f} | очік. тотал {lh+la:.1f}")
+            w(f"  ДУЕЛЬ (ум.): дом {w1*100:.0f}% / нічия {t1*100:.0f}% / гість {l1*100:.0f}%")
+            dd = w1 - w0
+            if abs(dd) >= 0.05:
+                d_ = "НА КОРИСТЬ дом-дуелі" if dd > 0 else "НА КОРИСТЬ гостя-дуелі"
+                w(f"  > ЗСУВ ВІД СЦЕНАРІЮ: {dd*100:+.0f} п.п. {d_}")
+            if sp["H"] >= 0.45 and w0 > 0.55:
+                w("  > ⚠ НЕБЕЗПЕКА: дом — імовірний лідер, а лідер у ПТ виграє кутову дуель лише ~48% "
+                  "(ставка на фаворита за кутовими має систематичний мінус)")
+            w("")
+    print(f"\nЗВІТ: {out}", flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("backtest")
+    b.add_argument("--leagues", required=True)
+    b.add_argument("--days", type=int, default=S.SEASON_DAYS)
+    m = sub.add_parser("model")
+    m.add_argument("--leagues", default="all")
+    m.add_argument("--hours", type=int, default=12)
+    m.add_argument("--days", type=int, default=S.SEASON_DAYS)
+    a = ap.parse_args()
+    if a.cmd == "backtest":
+        cmd_backtest(a)
+    else:
+        cmd_model(a)
+
+
+if __name__ == "__main__":
+    main()

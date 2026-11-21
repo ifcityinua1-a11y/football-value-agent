@@ -53,6 +53,7 @@ CUP_KEYWORDS = ["cup", "copa", "coppa", "coupe", "kupa", "pokal", "puchar", "poh
                 "qualification", "playoff", "play-offs", "friendly", "club friendly",
                 "taca de portugal", "taça de portugal", "finals", "championship round"]
 CUP_IDS = {949116}     # Australian Championship — кубкова структура
+CARDS_HYP = False  # ЖК-гіпотези вимкнено: шум, психологія, рефері — непрогнозоване (рішення 21.11.2026)
 BLOCK_CC = {"RUS", "BLR", "IRN"}
 
 
@@ -661,17 +662,17 @@ def scan_match(u, rows, norms, elo):
             d_ = "домінація гостя" if za > 0 else "асиметрія проти гостя (гість подає МЕНШЕ, ніж суперники господаря зазвичай беруть — confound розкладу, звір H2H!)"
             hyp.append(f"КУТОВІ ({d_}): {an} подає {mean(ta['cor_f']):.1f}, суперники {hn} вдома беруть {mean(th['cor_a']):.1f} (z={za:+.2f})")
             L.append(f"  ГІПОТЕЗА кутові {an}: z={za:+.2f} [{'ПАТЕРН' if za > 0 else 'СУМНІВНО — confound розкладу'}]")
-    if th["yel_f"] and ta["yel_f"]:
+    if th["yel_f"] and ta["yel_f"] and CARDS_HYP:
         zd = welch(th["yel_f"], ta["yel_f"])
         if zd is not None and abs(zd) >= 1.5:
             hyp.append(f"ЖК: {hn} {mean(th['yel_f']):.2f}/м vs {an} {mean(ta['yel_f']):.2f}/м (z={zd:+.2f})")
             L.append(f"  ГІПОТЕЗА ЖК-порівняння: z={zd:+.2f} [ПАТЕРН]")
-    if th["yel_f"] and ta["yel_a"]:
+    if th["yel_f"] and ta["yel_a"] and CARDS_HYP:
         zd = welch(th["yel_f"], ta["yel_a"])
         if zd is not None and abs(zd) >= 1.5:
             hyp.append(f"ЖК-домінація: {hn} {mean(th['yel_f']):.2f}, {an} отримує {mean(ta['yel_a']):.2f} (z={zd:+.2f})")
             L.append(f"  ГІПОТЕЗА ЖК {hn} тисне: z={zd:+.2f} [ПАТЕРН]")
-    if ta["yel_f"] and th["yel_a"]:
+    if ta["yel_f"] and th["yel_a"] and CARDS_HYP:
         za = welch(ta["yel_f"], th["yel_a"])
         if za is not None and abs(za) >= 1.5:
             hyp.append(f"ЖК-домінація (гість): {an} {mean(ta['yel_f']):.2f}, {hn} отримує {mean(th['yel_a']):.2f} (z={za:+.2f})")
