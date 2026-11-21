@@ -393,6 +393,56 @@ def md_extract(j):
             v = find("All", key)
             if v and v[0] is not None and v[1] is not None:
                 r[nm + "h"], r[nm + "a"] = int(v[0]), int(v[1])
+
+        # проксі тиску (додано 21.11 за пропозицією користувача):
+        # кроси (uspіх/усього), володіння, паси (усього + пів супротивника),
+        # блоковані удари — прямий постачальник кутових, дотики до штрафної, виноси
+        def find_block(key):
+            res = []
+
+            def walk2(o):
+                if isinstance(o, dict):
+                    if o.get("key") == key and isinstance(o.get("rawStats"), list) and len(o["rawStats"]) == 2:
+                        res.append(o["rawStats"])
+                    for v in o.values():
+                        walk2(v)
+                elif isinstance(o, list):
+                    for v in o:
+                        walk2(v)
+            walk2(per.get("All", []) or [])
+            # деякі ключі (passes, shots...) мають 2 блоки: перший — заголовок [null,null],
+            # другий — з реальними числами. Беремо перший БЛОК З ЧИСЛАМИ, а не перший взагалі.
+            for b in res:
+                if not (isinstance(b, list) and len(b) == 2 and isinstance(b[0], dict) and isinstance(b[1], dict)):
+                    continue
+                if (isinstance(b[0].get("value"), (int, float)) and isinstance(b[1].get("value"), (int, float))):
+                    return b
+                if (isinstance(b[0].get("total"), (int, float)) and isinstance(b[1].get("total"), (int, float))):
+                    return b
+            return None
+
+        def extract(raw, want_value=True, want_total=False):
+            if not isinstance(raw, list) or len(raw) != 2 or not isinstance(raw[0], dict):
+                return None
+            if want_total:
+                tv = raw[0].get("total")
+                return tv if isinstance(tv, (int, float)) else None
+            v = raw[0].get("value") if want_value else raw[0].get("total")
+            return v if isinstance(v, (int, float)) else None
+
+        for key, nm in (("BallPossesion", "poss"), ("passes", "pas"),
+                        ("opposition_half_passes", "pasopp"), ("blocked_shots", "blk"),
+                        ("touches_opp_box", "tob"), ("clearances", "clr")):
+            b = find_block(key)
+            if b is not None and isinstance(b[0], dict) and isinstance(b[1], dict):
+                v0, v1 = b[0].get("value"), b[1].get("value")
+                if isinstance(v0, (int, float)) and isinstance(v1, (int, float)):
+                    r[nm + "h"], r[nm + "a"] = int(v0), int(v1)
+        bc = find_block("accurate_crosses")   # uspіх/усього → беремо УСЬОГО (total)
+        if bc is not None and isinstance(bc[0], dict) and isinstance(bc[1], dict):
+            t0, t1 = bc[0].get("total"), bc[1].get("total")
+            if isinstance(t0, (int, float)) and isinstance(t1, (int, float)):
+                r["croh"], r["croa"] = int(t0), int(t1)
         return r
     except Exception:
         return None
@@ -453,7 +503,10 @@ def load_rows(lid, ccode, days, md_max, log=print):
     _jsave(p, [{"id": r["id"], "ts": r["ts"].isoformat(), "home": r["home"], "away": r["away"],
                 "hg": r.get("hg"), "ag": r.get("ag"),
                 **{k: r.get(k) for k in ("hg1", "ag1", "hg2", "ag2", "corh", "cora", "yelh", "yela",
-                                          "foulh", "foula", "shh", "sha", "soth", "sota")}} for r in rows])
+                                          "foulh", "foula", "shh", "sha", "soth", "sota",
+                                          "possh", "possa", "pash", "pasa", "pasopph", "pasoppa",
+                                          "croh", "croa", "blkh", "blka", "tobh", "toba",
+                                          "clrh", "clra")}} for r in rows])
     return rows
 
 
