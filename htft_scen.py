@@ -154,11 +154,24 @@ def md_halves(mid):
 
 def cmd_predict(hours=24):
     ms = upcoming(hours)
+    # індекс: (команда, lid) -> lid у таблицях; day-JSON ліг часто дає ЧУЖИЙ id
+    # (uniqueTournament замість league), тож таблицю шукаємо за СПРАВЖНІМИ командами
     have = set()
+    _team_lids = {}
     for f in os.listdir("data/fotmob/tables"):
         if f.endswith("_rows.json"):
-            try: have.add(int(f.split("_")[0]))
+            try:
+                _lid = int(f.split("_")[0]); have.add(_lid)
+                _rr = json.load(open(os.path.join("data/fotmob/tables", f)))
+                for _r in _rr:
+                    _team_lids.setdefault(_r["home"], set()).add(_lid)
+                    _team_lids.setdefault(_r["away"], set()).add(_lid)
             except Exception: pass
+    def _resolve_lid(h, a, lid):
+        if lid in have: return lid
+        both = _team_lids.get(h, set()) & _team_lids.get(a, set())
+        if len(both) >= 1: return both.pop()
+        return None
     ts = dt2.datetime.now(TZ).strftime("%Y%m%d_%H%M")
     out_csv = f"data/fotmob/reports/htft_open_{ts}.csv"
     n_ok = 0
@@ -169,11 +182,20 @@ def cmd_predict(hours=24):
     hdr += ["p_"+c for c in CELLS] + ["base_"+c for c in CELLS] + ["q_"+c for c in CELLS] + ["refusal"]
     w.writerow(hdr)
     for m in ms:
-        lid = m["lid"]
-        if lid not in have: continue
+        lid = _resolve_lid(m["h"], m["a"], m["lid"])
+        kyiv = (dt2.datetime.fromisoformat(m["utc"] + "+00:00") + dt2.timedelta(hours=2)).strftime("%d.%m %H:%M")
+        if lid is None:
+            # чесна відмова: немає таблиці сезону для цієї ліги (раніше скіпалась мовчки!)
+            w.writerow([m["mid"], m["utc"], kyiv, m["lg"], m["h"], m["a"], "", "", ""] + [""]*27 + ["no_table"])
+            print(f"[ВІДМОВА] {m['lg']} | {kyiv} | {m['h']} - {m['a']} (no_table)")
+            continue
         try: rows = load_rows(lid)
-        except Exception: continue
-        if len(rows) < 30: continue
+        except Exception:
+            w.writerow([m["mid"], m["utc"], kyiv, m["lg"], m["h"], m["a"], "", "", ""] + [""]*27 + ["no_table"])
+            continue
+        if len(rows) < 30:
+            w.writerow([m["mid"], m["utc"], kyiv, m["lg"], m["h"], m["a"], "", "", len(rows)] + [""]*27 + [f"league_n={len(rows)}"])
+            continue
         rows.sort(key=lambda r: r["ts"])
         ref = ""
         def find(nm):
