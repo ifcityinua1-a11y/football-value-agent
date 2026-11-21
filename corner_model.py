@@ -174,6 +174,96 @@ def goal_1h_expect(ths, tas):
     return lh, la
 
 
+# ---------------------------------------------------------------- тиск-проксі (v1.5)
+# Ідея користувача 21.11: кутові приходять з фінальних дій (кроси, удари, дотики до шф),
+# а не з перекатів (володіння 49.5% = монета). Калібрування: 16 304 md-матчів,
+# валідація: reports/pressure_indicators_20261121.txt
+CROSS_MARGINS = [(10, "10+", 0.88), (6, "6–9", 0.69), (3, "3–5", 0.56)]
+
+
+def pressure_side(rows, team, venue):
+    """Клубний профіль тиску на своєму майданчику: кроси/удари/дотики/володіння/фланг-індекс."""
+    sel = team_venue_rows(rows, team, venue)
+    if not sel:
+        return None
+    hf, ha = ("croh", "croa") if venue == "home" else ("croa", "croh")
+    shf, sha = ("shh", "sha") if venue == "home" else ("sha", "shh")
+    tbf, tba = ("tobh", "toba") if venue == "home" else ("toba", "tobh")
+    pf, pa = ("possh", "possa") if venue == "home" else ("possa", "possh")
+    cro = [r[hf] for r in sel if isinstance(r.get(hf), (int, float))]
+    sh = [r[shf] for r in sel if isinstance(r.get(shf), (int, float))]
+    tob = [r[tbf] for r in sel if isinstance(r.get(tbf), (int, float))]
+    poss = [r[pf] for r in sel if isinstance(r.get(pf), (int, float))]
+    n = min(len(cro), len(poss)) if poss else len(cro)
+    d = {"n": n, "cro": mean(cro), "sh": mean(sh), "tob": mean(tob), "poss": mean(poss)}
+    if d["cro"] is not None and d["poss"]:
+        d["flank"] = d["cro"] / d["poss"]
+    else:
+        d["flank"] = None
+    return d
+
+
+def pressure_norm(rows):
+    """Лігові норми тиску (дім/гість) для контексту."""
+    def side(fld):
+        v = [r[fld] for r in rows if isinstance(r.get(fld), (int, float))]
+        return mean(v)
+    crh, cra = side("croh"), side("croa")
+    ph, pa = side("possh"), side("possa")
+    return {"h": {"cro": crh, "poss": ph, "flank": (crh / ph if crh is not None and ph else None)},
+            "a": {"cro": cra, "poss": pa, "flank": (cra / pa if cra is not None and pa else None)}}
+
+
+def pressure_line(pref, pside, pnorm, w):
+    """Один рядок профілю тиску по стороні."""
+    if not pside or pside.get("n", 0) == 0:
+        return
+    nc = pnorm["h"] if pref == "дім" else pnorm["a"]
+    def fmt(v, nd=1):
+        return ("%.1f" % v) if isinstance(v, (int, float)) else "?"
+    s = f"    {pref} ({pside['n']}): кроси {fmt(pside['cro'])} (ліга {fmt(nc['cro'])})"
+    if pside.get("sh") is not None:
+        s += f" | удари {fmt(pside['sh'])}"
+    if pside.get("tob") is not None:
+        s += f" | дотики-шф {fmt(pside['tob'])}"
+    if pside.get("flank") is not None and nc.get("flank"):
+        s += f" | фланг-інд {pside['flank']:.3f} ({nc['flank']:.3f})"
+    w(s)
+
+
+def pressure_duel_block(ph, pa, pnorm, w):
+    """Порівняння тиску пари + класифікація крос-маржі з чесними порогами."""
+    if not ph or not pa or ph.get("n", 0) < MIN_TEAM_MATCHES or pa.get("n", 0) < MIN_TEAM_MATCHES:
+        w("  ТИСК-ПРОКСІ: чесна відмова — немає нових полів (n<8; рядки ліги старої схеми — потрібна перебудова таблиць)")
+        return
+    m = ph["cro"] - pa["cro"]
+    _sd = "дім" if m > 0 else "гість"
+    if abs(m) < 3:
+        w(f"  ТИСК: крос-маржа {m:+.1f} — НЕ СИГНАЛ (маржа 1–2 = шум, точність 48%, ~урок Кілмарнока)")
+    else:
+        lab, acc = next(((lb, ac) for lim, lb, ac in CROSS_MARGINS if abs(m) >= lim), (None, None))
+        w(f"  ТИСК: історична крос-маржа {_sd} {m:+.1f} → зона {lab} → орієнтир duel ~{acc*100:.0f}%"
+          "  (внутріматчеві бенчмарки 16 304 матчів, не точна ймовірність)")
+    # тай-брейкер при шумі: удари (61%) / дотики (59%); володіння = монета
+    if abs(m) < 3:
+        for fld, nam, acc in (("sh", "удари", 0.61), ("tob", "дотики-шф", 0.59)):
+            if ph.get(fld) is None or pa.get(fld) is None:
+                continue
+            dm = ph[fld] - pa[fld]
+            if abs(dm) >= 2:
+                w(f"  ТИСК тай-брейк: {_sd if dm > 0 else 'гість'} + по {nam} ({ph[fld]:.1f} vs {pa[fld]:.1f}"
+                  f", істор. точність ~{acc*100:.0f}%) — кандидат, не сигнал")
+            break
+    # фланг-індекс: підсилювач/послаблювач
+    fh, fa = ph.get("flank"), pa.get("flank")
+    if fh is not None and fa is not None:
+        if abs(fh - fa) >= 0.02:
+            s2 = "дім" if fh > fa else "гість"
+            w(f"  ФЛАНГИ: {s2} √ (фланг-інд {max(fh,fa):.3f} vs {min(fh,fa):.3f}) — фланкова команада конвертує тиск частіше (75.5% vs 64.6%)")
+        else:
+            w("  ФЛАНГИ: ≈рівні — тиск без флангової переваги, сигналу тиску слабший")
+
+
 def predict_match(rows, norms, home, away):
     """Повний прогноз кутових по матчу. Чесна відмова при недобрі даних."""
     th = team_tbl(team_venue_rows(rows, home, "home"), "home")
@@ -366,6 +456,13 @@ def cmd_model(a):
                     w("  > ⚠ H2H СУПЕРЕЧИТЬ: прогнозований переможець дуелі НЕ виграв жодного H2H — сигнал знецінено, звір руками")
                 elif max(w1, l1) >= 0.90:
                     w("  > ⓘ 90%+ дуель — екстрим на малому n: реальний діапазон ±8 п.п.; дуель ≠ фора")
+            # тиск-проксі v1.5: кроси/удари/дотики/фланги по клубах (теза користувача 21.11)
+            pn = league_pressure_norms(rows)
+            ph = pressure_side(rows, _h_, "home")
+            pa_ = pressure_side(rows, _a_, "away")
+            pressure_line("дім", ph, pn, w)
+            pressure_line("гість", pa_, pn, w)
+            pressure_duel_block(ph, pa_, pn, w)
             dd = w1 - w0
             if abs(dd) >= 0.05:
                 d_ = "НА КОРИСТЬ дом-дуелі" if dd > 0 else "НА КОРИСТЬ гостя-дуелі"
@@ -375,6 +472,17 @@ def cmd_model(a):
                   "(ставка на фаворита за кутовими має систематичний мінус)")
             w("")
     print(f"\nЗВІТ: {out}", flush=True)
+
+
+_PNCACHE = {}
+
+
+def league_pressure_norms(rows):
+    """Норми тиску ліги з кешем по id-рядків (щоб не перераховувати щоразу)."""
+    key = id(rows)
+    if key not in _PNCACHE:
+        _PNCACHE[key] = pressure_norm(rows)
+    return _PNCACHE[key]
 
 
 def main():
