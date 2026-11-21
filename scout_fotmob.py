@@ -652,13 +652,15 @@ def scan_match(u, rows, norms, elo):
     if th["cor_f"] and ta["cor_a"]:
         zd = welch(th["cor_f"], ta["cor_a"])
         if zd is not None and abs(zd) >= 1.5:
-            hyp.append(f"КУТОВІ-домінація: {hn} подає {mean(th['cor_f']):.1f}, {an} отримує {mean(ta['cor_a']):.1f} (z={zd:+.2f})")
-            L.append(f"  ГІПОТЕЗА кутові {hn}: z={zd:+.2f} [ПАТЕРН]")
+            d_ = "домінація господаря" if zd > 0 else "асиметрія проти господаря (гісти подають менше, ніж суперники господаря зазвичай беруть — confound розкладу, звір H2H!)"
+            hyp.append(f"КУТОВІ ({d_}): {hn} подає {mean(th['cor_f']):.1f}, суперники {an} у гостях беруть {mean(ta['cor_a']):.1f} (z={zd:+.2f})")
+            L.append(f"  ГІПОТЕЗА кутові {hn}: z={zd:+.2f} [{'ПАТЕРН' if zd > 0 else 'СУМНІВНО — confound розкладу'}]")
     if ta["cor_f"] and th["cor_a"]:
         za = welch(ta["cor_f"], th["cor_a"])
         if za is not None and abs(za) >= 1.5:
-            hyp.append(f"КУТОВІ-домінація (гість): {an} подає {mean(ta['cor_f']):.1f}, {hn} отримує {mean(th['cor_a']):.1f} (z={za:+.2f})")
-            L.append(f"  ГІПОТЕЗА кутові {an}: z={za:+.2f} [ПАТЕРН]")
+            d_ = "домінація гостя" if za > 0 else "асиметрія проти гостя (гість подає МЕНШЕ, ніж суперники господаря зазвичай беруть — confound розкладу, звір H2H!)"
+            hyp.append(f"КУТОВІ ({d_}): {an} подає {mean(ta['cor_f']):.1f}, суперники {hn} вдома беруть {mean(th['cor_a']):.1f} (z={za:+.2f})")
+            L.append(f"  ГІПОТЕЗА кутові {an}: z={za:+.2f} [{'ПАТЕРН' if za > 0 else 'СУМНІВНО — confound розкладу'}]")
     if th["yel_f"] and ta["yel_f"]:
         zd = welch(th["yel_f"], ta["yel_f"])
         if zd is not None and abs(zd) >= 1.5:
