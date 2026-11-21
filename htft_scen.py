@@ -164,8 +164,9 @@ def cmd_predict(hours=24):
     n_ok = 0
     f = open(out_csv, "w", newline="", encoding="utf-8")
     w = csv.writer(f)
+    # p_* — ТЗМ v1 (незалежні тайми); q_* — ТЗМ v2 (50/50 з переходами ліги); base_* — лига
     hdr = ["mid","kickoff_utc","kickoff_kyiv","league","home","away","n_h","n_a","n_rows"]
-    hdr += ["p_"+c for c in CELLS] + ["base_"+c for c in CELLS] + ["refusal"]
+    hdr += ["p_"+c for c in CELLS] + ["base_"+c for c in CELLS] + ["q_"+c for c in CELLS] + ["refusal"]
     w.writerow(hdr)
     for m in ms:
         lid = m["lid"]
@@ -173,6 +174,7 @@ def cmd_predict(hours=24):
         try: rows = load_rows(lid)
         except Exception: continue
         if len(rows) < 30: continue
+        rows.sort(key=lambda r: r["ts"])
         ref = ""
         def find(nm):
             best = None
@@ -187,20 +189,22 @@ def cmd_predict(hours=24):
         if not H or not A: ref = "nomatch"
         elif len(hs) < 8 or len(aw) < 8: ref = f"n={len(hs)}/{len(aw)}"
         else:
-            pr = predict_match(rows, m["h"], m["a"])
+            # ТЗМ v2: 50/50 (v1 незалежні тайми; Пуассон 1Т x реальні переходи ліги)
+            pr = predict_v2_from_sorted(rows, len(rows), hs, aw)
         kyiv = (dt2.datetime.fromisoformat(m["utc"] + "+00:00") + dt2.timedelta(hours=2)).strftime("%d.%m %H:%M")
         if pr is None:
-            w.writerow([m["mid"], m["utc"], kyiv, m["lg"], m["h"], m["a"], len(hs), len(aw), len(rows)] + [""]*18 + [ref])
+            w.writerow([m["mid"], m["utc"], kyiv, m["lg"], m["h"], m["a"], len(hs), len(aw), len(rows)] + [""]*27 + [ref])
             print(f"[ВІДМОВА] {m['lg']} | {kyiv} | {m['h']} - {m['a']} ({ref})")
             continue
         row = [m["mid"], m["utc"], kyiv, m["lg"], m["h"], m["a"], len(hs), len(aw), len(rows)]
-        row += [f"{pr['P'][c]:.4f}" for c in CELLS]
+        row += [f"{pr['P_v1'][c]:.4f}" for c in CELLS]
         row += [f"{pr['base'][c]:.4f}" for c in CELLS]
+        row += [f"{pr['P'][c]:.4f}" for c in CELLS]
         row += [""]
         w.writerow(row)
         n_ok += 1
         t1 = pr["top"][0]
-        print(f"{m['lg']} | {kyiv} | {m['h']} - {m['a']} => {t1} {pr['P'][t1]*100:.0f}% (ліга {pr['base'][t1]*100:.0f}%)")
+        print(f"{m['lg']} | {kyiv} | {m['h']} - {m['a']} => v2 {t1} {pr['P'][t1]*100:.0f}% (v1 {pr['P_v1'][t1]*100:.0f}%, ліга {pr['base'][t1]*100:.0f}%)")
     f.close()
     print(f"\nЗбережено: {out_csv} ({n_ok} прогнозів + відмови)")
 
@@ -213,7 +217,7 @@ def cmd_backfill(minn=8):
     total = 0
     f = open(out_csv, "w", newline="", encoding="utf-8")
     w = csv.writer(f)
-    hdr = ["league","lid","mid","ts","home","away","n_h","n_a","n_rows","true_cell"] + ["p_"+c for c in CELLS] + ["base_"+c for c in CELLS]
+    hdr = ["league","lid","mid","ts","home","away","n_h","n_a","n_rows","true_cell"] + ["p_"+c for c in CELLS] + ["base_"+c for c in CELLS] + ["q_"+c for c in CELLS]
     w.writerow(hdr)
     for lname, lid in LEAGUES_FULL:
         try: rows = json.load(open(f"data/fotmob/tables/{lid}_rows.json"))
@@ -232,11 +236,12 @@ def cmd_backfill(minn=8):
             hs = [rows[j] for j in idx_h[r["home"]] if j < k]
             aw = [rows[j] for j in idx_a[r["away"]] if j < k]
             if len(hs) < minn or len(aw) < minn: continue
-            pr = predict_match_from_sorted(rows, k, hs, aw)
+            pr = predict_v2_from_sorted(rows, k, hs, aw)
             if pr is None: continue
             row = [lname, lid, r["id"], r["ts"][:16], r["home"], r["away"], len(hs), len(aw), len(rows), pr["true"]]
-            row += [f"{pr['P'][c]:.4f}" for c in CELLS]
+            row += [f"{pr['P_v1'][c]:.4f}" for c in CELLS]
             row += [f"{pr['base'][c]:.4f}" for c in CELLS]
+            row += [f"{pr['P'][c]:.4f}" for c in CELLS]
             w.writerow(row); nlg += 1
         print(f"{lname}: записано {nlg}")
         total += nlg
@@ -266,6 +271,83 @@ def predict_match_from_sorted(rows, k, hs, aw):
     for rr in prior: basec[cell_of(rr)] += 1
     nb = len(prior)
     return {"P": Pb, "base": {c: basec[c] / nb for c in CELLS}, "true": cell_of(rows[k])}
+
+# ===================== ТЗМ v2 (21.11.2026) =====================
+# Користувач: "опирайся поки на показники ліги". Чесний walk-forward бектест
+# на 1752 матчах 28 ліг (ліга >=300 рядків, prior гравців >=8, LOO):
+#   V0 база ліги              топ-1 27.7% | топ-3 60.8% | ср. p факту 0.165
+#   v1 незалежні тайми (V1)   топ-1 28.8% | топ-3 57.9% | 0.187
+#   P(1Т)пуассон x T ліги(V2) топ-1 28.3% | топ-3 60.3% | 0.176
+#   V3 = 50/50 (ось v2)       топ-1 28.8% | топ-3 61.0% | 0.181  <- найкращий
+# Переходи T фіксують головну ваду v1 (незалежні тайми): топ-3 57.9% -> 61.0%.
+# H2H у v2 НЕ входить: H2H-патерн сам по собі гірший за лігу (бектест 597 матчів:
+# топ-1 20.9% vs 29.5% за лігою; 3-5 матчів пари не описують 9 клітинок).
+# GLOBAL_T - виміряно на 27 621 реальному матчі (behavior_scan, 21.11.2026).
+GLOBAL_T = {"1": {"1": 0.768, "X": 0.152, "2": 0.079},
+            "X": {"1": 0.438, "X": 0.231, "2": 0.331},
+            "2": {"1": 0.127, "X": 0.194, "2": 0.679}}
+WGLOB = 150.0  # вага "заліза" (глобальної матриці) при згладжуванні переходів малої ліги
+
+
+def _dir(x, y):
+    return "1" if x > y else ("2" if x < y else "X")
+
+
+def transitions_from(rows):
+    """Реальні переходи 1Т -> фінал по лігі, згладжені глобальним залізом."""
+    T = {}
+    for d in "12X":
+        cnt = {"1": 0.0, "X": 0.0, "2": 0.0}
+        for r in rows:
+            if _dir(r["hg1"], r["ag1"]) == d:
+                cnt[_dir(r["hg1"] + r["hg2"], r["ag1"] + r["ag2"])] += 1
+        s = sum(cnt.values())
+        T[d] = {f: (cnt[f] + WGLOB * GLOBAL_T[d][f]) / (s + WGLOB) for f in "12X"}
+    return T
+
+
+def predict_v2_from_sorted(rows, k, hs, aw):
+    """ТЗМ v2 = 50/50 (v1 незалежні тайми; Пуассон 1Т по командах x переходи ліги)."""
+    prior = rows[:k]
+    if not prior:
+        return None
+
+    def rate2(l, c):
+        n = len(l)
+        return (sum(r2[c] for r2 in l) + 0.5) / (n + 1)
+
+    na1, nh1 = rate2(prior, "hg1"), rate2(prior, "ag1")
+    na2, nh2 = rate2(prior, "hg2"), rate2(prior, "ag2")
+    l1h = rate2(hs, "hg1") * (rate2(aw, "hg1") / na1)
+    l1a = rate2(aw, "ag1") * (rate2(hs, "ag1") / nh1)
+    l2h = rate2(hs, "hg2") * (rate2(aw, "hg2") / na2)
+    l2a = rate2(aw, "ag2") * (rate2(hs, "ag2") / nh2)
+    # V1: незалежні тайми (стара v1-компонента)
+    Pc = pois_cells(l1h, l1a, l2h, l2a)
+    V1 = {c: max(Pc.get(c, 0), 1e-4) for c in CELLS}
+    s = sum(V1.values())
+    V1 = {c: V1[c] / s for c in CELLS}
+    # V2-компонента: P(1Т) Пуассоном по командах x РЕАЛЬНІ переходи ліги
+    p1h, p1a = pmf(l1h, 7), pmf(l1a, 7)
+    P1T = {"1": 0.0, "X": 0.0, "2": 0.0}
+    for i in range(8):
+        for j in range(8):
+            P1T[_dir(i, j)] += p1h[i] * p1a[j]
+    T = transitions_from(prior)
+    V2 = {d + "/" + f: P1T[d] * T[d][f] for d in "12X" for f in "12X"}
+    # база ліги (контроль)
+    basec = {c: 0 for c in CELLS}
+    for rr in prior:
+        basec[cell_of(rr)] += 1
+    nb = len(prior)
+    Pmix = {c: 0.5 * V1[c] + 0.5 * V2[c] for c in CELLS}
+    s = sum(Pmix.values())
+    Pmix = {c: Pmix[c] / s for c in CELLS}
+    top = sorted(CELLS, key=lambda c: -Pmix[c])
+    return {"P": Pmix, "P_v1": V1, "P_v2": V2, "base": {c: basec[c] / nb for c in CELLS},
+            "top": top[:3], "true": cell_of(rows[k]) if k < len(rows) else None,
+            "n_home": len(hs), "n_away": len(aw), "n_rows": nb}
+
 
 def cmd_verify(path=None):
     path = path or sorted(glob.glob("data/fotmob/reports/htft_open_*.csv"))[-1]
