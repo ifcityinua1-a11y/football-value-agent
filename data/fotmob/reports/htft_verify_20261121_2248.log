@@ -1,0 +1,190 @@
+ЗАВЕРШЕНО: 187 | з walk-forward розрахунком: 187 | база (walk-fwd): 187 | pending: 0 | nodata: 0
+ТОП-1: v1 51/187 | v2 51/187 | база(body) 43/187 | база(body, saved) 42/187
+ТОП-3: v1 111/187 | v2 115/187 | база(body) 111/187 | база(body, saved) 111/187
+20.11 22:00 | LaLiga       | Athletic Club 0:1(0:0) Espanyol | акт X/2 | v1 1/1   - | v2 X/1   - | база 1/1
+21.11 07:00 | J. League 3  | Ehime FC 1:2(0:1) FC Gifu | акт 2/2 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 07:00 | J. League 3  | Gainare Tottori 1:3(1:1) Nagano Parceiro | акт X/2 | v1 2/2   - | v2 2/2   - | база 1/1
+21.11 07:00 | J. League 3  | Kochi United SC 3:3(0:1) Fukushima United | акт 2/X | v1 2/2   - | v2 2/2   - | база 1/1
+21.11 07:00 | J. League 3  | Matsumoto Yamaga 1:5(0:1) FC Ryūkyū | акт 2/2 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 07:00 | J. League 3  | Nara Club 0:4(0:2) SC Sagamihara | акт 2/2 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 07:00 | J. League 3  | Thespa Gunma 0:2(0:1) Tochigi SC | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+21.11 07:00 | J. League 3  | Zweigen Kanazawa 0:0(0:0) Kagoshima United | акт X/X | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 10:30 | Super League | Persebaya Surabaya 1:1(1:1) Java United F.C. | акт X/X | v1 1/1   т-3 | v2 1/1   - | база 1/1
+21.11 10:30 | Super League | Persik 2:2(0:0) PSIM Yogyakarta | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 12:00 | Erovnuli Lig | FC Samgurali Tskhaltubo 0:1(0:1) Iberia 1999 | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+21.11 12:30 | Premier Leag | Shamakhi FK 0:2(0:1) Turan Tovuz | акт 2/2 | v1 X/2   т-3 | v2 X/2   - | база 1/1
+21.11 13:00 | Frauen-Bunde | Eintracht Frankfurt (W) 2:0(0:0) Hamburger SV (W) | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 13:00 | II Liga      | Rekord Bielsko-Biała 2:1(1:0) Śląsk Wrocław ll | акт 1/1 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+21.11 13:00 | V-League     | Nam Định 2:1(1:0) Hải Phòng | акт 1/1 | v1 X/1   т-3 | v2 X/1   т-3 | база 1/1
+21.11 14:00 | 1. CFL       | OFK Mladost Donja Gorica 6:0(2:0) FK Arsenal Tivat | акт 1/1 | v1 X/1   т-3 | v2 X/1   - | база 1/1
+21.11 14:00 | 2. Bundeslig | Hannover 96 2:1(0:1) Greuther Fürth | акт 2/1 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 14:00 | 2. Bundeslig | 1. FC Nürnberg 1:2(1:0) Eintracht Braunschweig | акт 1/2 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 14:00 | Prva Liga    | FK Vardar Skopje 0:3(0:2) GFK Tikves Kavadarci | акт 2/2 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 14:00 | Super League | Bhayangkara Presisi Lampung FC 1:0(1:0) Persijap Jepara | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+21.11 14:00 | Super League | PSM Makassar 1:1(0:0) Persija Jakarta | акт X/X | v1 2/2   - | v2 2/2   т-3 | база 1/1
+21.11 14:00 | Superliga    | Kokand 1912 0:1(0:0) Sogdiana | акт X/2 | v1 X/2   ВЛУЧАВ | v2 X/2   ВЛУЧАВ | база X/2
+21.11 14:00 | Superliga    | Nasaf Qarshi 2:0(0:0) Mashal Muborak | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база X/2
+21.11 14:30 | Liga Super   | Melaka FC 2:2(1:0) Star City | акт 1/X | v1 2/2   - | v2 2/2   - | база 1/1
+21.11 15:00 | 3. Liga      | SC Verl 0:3(0:1) RW Essen | акт 2/2 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 15:00 | Eliteserien  | Tromsø 3:2(1:0) Viking | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+21.11 15:00 | Frauen-Bunde | FC Köln (W) 2:2(1:0) Werder Bremen (W) | акт 1/X | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 15:00 | Ligue 2      | Laval 1:0(1:0) Montpellier | акт 1/1 | v1 2/2   - | v2 2/2   - | база 1/1
+21.11 15:00 | Premier Leag | Pamba Jiji 3:2(2:1) Coastal Union | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+21.11 15:00 | Superliga    | Xorazm 0:0(0:0) Buxoro | акт X/X | v1 X/2   т-3 | v2 X/2   - | база X/2
+21.11 16:30 | I Liga       | Polonia Warszawa 1:1(1:1) Stal Mielec | акт X/X | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 16:30 | I Liga       | Ruch Chorzów 1:2(1:1) Warta Poznań | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 17:00 | Eliteserien  | Hamarkameratene 0:0(0:0) Fredrikstad | акт X/X | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 17:00 | Erovnuli Lig | Dinamo Batumi 2:1(0:0) FC Rustavi | акт X/1 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+21.11 17:00 | Premier Leag | Ararat 1:1(1:0) BKMA | акт 1/X | v1 2/2   - | v2 2/2   - | база 1/1
+21.11 17:15 | LaLiga       | Rayo Vallecano 0:1(0:1) Valencia | акт 2/2 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 17:30 | 3. Liga      | Alemannia Aachen 3:0(0:0) Waldhof Mannheim | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 17:30 | Eerste Divis | FC Eindhoven 3:2(1:1) RKC Waalwijk | акт X/1 | v1 2/2   - | v2 2/2   - | база 1/1
+21.11 17:30 | Premier Leag | JKT Tanzania 1:2(1:2) Simba SC | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+21.11 19:00 | 1. CFL       | Petrovac 0:0(0:0) Dečić Tuzi | акт X/X | v1 X/1   - | v2 X/1   т-3 | база 1/1
+21.11 19:00 | Eliteserien  | Vålerenga 1:2(1:0) Start | акт 1/2 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 19:30 | LaLiga       | Sevilla 1:1(0:0) Real Betis | акт X/X | v1 2/2   - | v2 2/2   - | база 1/1
+21.11 19:30 | Kategoria Su | Partizani 0:1(0:0) Vllaznia | акт X/2 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 20:00 | Premier Leag | Dodoma Jiji FC 0:0(0:0) Fountain Gate FC | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 21:00 | Ligue 2      | Reims 0:1(0:0) Saint-Étienne | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 21:30 | Super League | Sion 2:0(0:0) Servette | акт X/1 | v1 1/1   - | v2 1/1   т-3 | база 1/1
+21.11 21:30 | Série A      | Palmeiras 1:1(1:0) Flamengo | акт 1/X | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 21:45 | Serie A      | Napoli 1:0(0:0) Torino | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 21:45 | Ligue 1      | Lens 1:1(0:1) Toulouse | акт 2/X | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 21:45 | Ligue 1      | Lille 0:1(0:1) Lyon | акт 2/2 | v1 X/X   - | v2 X/1   - | база 1/1
+21.11 21:45 | Ligue 1      | Monaco 1:1(0:1) Auxerre | акт 2/X | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 21:45 | Ligue 1      | Strasbourg 0:1(0:1) Brest | акт 2/2 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 22:00 | LaLiga       | Real Madrid 2:1(0:1) Celta Vigo | акт 2/1 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 22:00 | Eredivisie   | FC Groningen 1:3(0:1) SC Heerenveen | акт 2/2 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+21.11 22:00 | Eredivisie   | Telstar 1:3(1:2) PEC Zwolle | акт 2/2 | v1 1/1   - | v2 1/1   т-3 | база 1/1
+21.11 22:00 | Premiership  | Motherwell 1:2(1:1) Rangers | акт X/2 | v1 2/2   - | v2 2/2   - | база 1/1
+21.11 22:00 | Premier Leag | Cavalry FC 3:2(1:0) Atlético Ottawa | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+21.11 22:30 | Liga 1       | Alianza Lima 5:0(1:0) FC Cajamarca | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+21.11 22:30 | Série A      | Bahia 0:1(0:0) Coritiba | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+21.11 23:15 | Primera Divi | ABB 1:2(1:1) Aurora | акт X/2 | v1 1/1   т-3 | v2 1/1   - | база 1/1
+22.11 00:50 | Liga MX      | Pachuca 2:0(0:0) Toluca | акт X/1 | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 01:00 | Liga MX      | Santos Laguna 1:2(0:1) León | акт 2/2 | v1 X/1   - | v2 X/1   - | база 1/1
+22.11 01:30 | Primera Divi | Oriente Petrolero 2:2(1:1) Independiente Petrolero | акт X/X | v1 1/1   т-3 | v2 1/1   - | база 1/1
+22.11 02:00 | Série A      | Chapecoense 1:2(0:0) Cruzeiro | акт X/2 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 03:00 | Liga MX      | Pumas 0:2(0:0) Monterrey | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 03:15 | Primera A    | Once Caldas 0:0(0:0) Atlético Nacional | акт X/X | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 04:00 | A-League     | Wellington Phoenix 1:2(0:2) Macarthur FC | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 05:00 | Liga MX      | Tigres 1:0(0:0) CF América | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 06:00 | J. League 3  | Roasso Kumamoto 1:0(0:0) Giravanz Kitakyushu | акт X/1 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 06:00 | A-League Wom | Melbourne Victory (W) 0:0(0:0) Perth Glory (W) | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 07:00 | J. League 2  | Tokushima Vortis 1:2(0:2) Shonan Bellmare | акт 2/2 | v1 X/X   - | v2 X/X   - | база 1/1
+22.11 07:00 | K League 2   | Daegu FC 3:0(1:0) Gimhae FC 2008 | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 07:00 | K League 2   | Jeonnam Dragons 1:2(1:0) Ansan Greeners | акт 1/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 08:00 | J. League 3  | FC Osaka 3:0(2:0) Kamatamare Sanuki | акт 1/1 | v1 X/1   т-3 | v2 X/1   т-3 | база 1/1
+22.11 09:30 | K League 2   | Paju Frontier 1:2(0:0) Cheonan City | акт X/2 | v1 1/1   т-3 | v2 1/1   - | база 1/1
+22.11 09:30 | K League 2   | Seoul E-Land FC 1:1(0:0) Chungnam Asan FC | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 11:15 | FNL          | Žižkov 2:1(1:1) Opava | акт X/1 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 11:30 | Liga Super   | Kuala Lumpur City 0:1(0:1) Penang | акт 2/2 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 12:30 | Premier Leag | Araz PFK 1:3(0:1) FK Neftchi | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 12:30 | Super League | Anagennisi Karditsas 0:0(0:0) Athens Kallithea FC | акт X/X | v1 X/X   ВЛУЧАВ | v2 X/X   ВЛУЧАВ | база 1/1
+22.11 13:00 | First Profes | Botev Vratsa 1:1(1:1) CSKA 1948 | акт X/X | v1 X/X   ВЛУЧАВ | v2 X/2   т-3 | база 1/1
+22.11 13:00 | II Liga      | Hutnik Kraków 1:1(0:1) Resovia | акт 2/X | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 13:00 | Liga F       | Granada (W) 1:5(1:2) Real Madrid (W) | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 13:00 | Liga F       | Real Sociedad (W) 1:0(0:0) Sevilla (W) | акт X/1 | v1 1/1   - | v2 1/1   т-3 | база 1/1
+22.11 13:00 | Premier Leag | Dynamo Kyiv 4:2(3:1) Obolon Kyiv | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 2/2
+22.11 13:00 | Superliga    | Dinamo Samarkand 0:1(0:0) Bunyodkor Tashkent | акт X/2 | v1 1/1   т-3 | v2 1/1   т-3 | база X/2
+22.11 13:00 | V-League     | Da Nẵng 0:1(0:1) Ninh Bình Club | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 13:00 | V-League     | Hong Linh Ha Tinh 2:1(0:0) Cong An Ho Chí Minh City | акт X/1 | v1 X/X   - | v2 X/X   т-3 | база 1/1
+22.11 13:00 | Thai League  | Bangkok United 2:1(1:1) Ayutthaya United FC | акт X/1 | v1 2/2   - | v2 2/2   т-3 | база 1/1
+22.11 13:15 | Ekstraklasa  | Raków Częstochowa 3:1(1:0) Widzew Łódź | акт 1/1 | v1 X/1   т-3 | v2 X/1   - | база 1/1
+22.11 13:30 | II Liga      | Olimpia Grudziądz 4:2(1:2) Górnik Łęczna | акт 2/1 | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 13:30 | Premier Leag | Hougang United FC 0:5(0:1) Tampines Rovers FC | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 2/2
+22.11 13:30 | Premier Leag | Lion City Sailors FC 5:0(1:0) Geylang International FC | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 2/2
+22.11 13:30 | Serie A Femm | Como Women (W) 0:2(0:1) Roma (W) | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 13:30 | Serie A Femm | Ternana Femminile (W) 0:4(0:2) Inter (W) | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 13:30 | Thai League  | Chiangrai United 5:0(5:0) Lamphun Warrior | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 14:00 | A-Liga       | FC Midtjylland (W) 1:5(1:2) HB Køge (W) | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 14:00 | NB II        | Szentlőrinc 1:0(0:0) Kecskeméti TE | акт X/1 | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 14:00 | Super League | Persib Bandung 2:1(0:0) Bali United FC | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 14:00 | WSL          | Manchester City (W) 1:3(1:1) Tottenham Hotspur (W) | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 14:00 | Super Liga   | FK Radnički 1923 1:3(1:1) Čukarički | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 14:00 | Thai League  | Phrae United 2:1(1:0) Nong Bua Pitchaya FC | акт 1/1 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 14:30 | 2. Bundeslig | Kaiserslautern 2:2(1:2) Dynamo Dresden | акт 2/X | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 14:30 | 3. Liga      | VfB Stuttgart II 5:0(1:0) Ingolstadt | акт 1/1 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 14:30 | Kategoria Su | Vora 0:0(0:0) KF Tirana | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 14:30 | FNL          | FC Vlašim 0:1(0:0) SK Prostějov | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 15:00 | LaLiga       | Barcelona 3:2(0:2) Villarreal | акт 2/1 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 15:00 | Premier Leag | FC Kapaz 0:0(0:0) Qarabağ FK | акт X/X | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 15:00 | Super League | FC Zürich 2:2(1:0) St. Gallen | акт 1/X | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 15:00 | Superligaen  | Viborg 0:0(0:0) Randers FC | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 15:00 | 1. Lig       | Manisa Futbol Kulübü 2:0(0:0) Pendikspor | акт X/1 | v1 1/1   - | v2 1/1   т-3 | база 1/1
+22.11 15:00 | Allsvenskan  | Häcken 2:1(1:1) Elfsborg | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 15:00 | Allsvenskan  | Sirius 1:0(1:0) Djurgården | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 15:00 | Süper Lig    | Kasımpaşa 2:1(1:1) Alanyaspor | акт X/1 | v1 X/X   т-3 | v2 X/1   ВЛУЧАВ | база 1/1
+22.11 15:00 | Süper Lig    | Konyaspor 2:4(1:2) Beşiktaş | акт 2/2 | v1 X/X   т-3 | v2 X/X   т-3 | база 1/1
+22.11 15:30 | Bundesliga   | Altach 1:0(0:0) Sturm Graz | акт X/1 | v1 2/2   - | v2 2/2   т-3 | база 1/1
+22.11 15:30 | Bundesliga   | Wolfsberger AC 1:2(0:0) Ried | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 15:30 | Eredivisie   | Sparta Rotterdam 1:5(1:1) AZ Alkmaar | акт X/2 | v1 1/1   - | v2 1/1   т-3 | база 1/1
+22.11 15:30 | First Profes | Levski Sofia 4:1(2:0) PFC Lokomotiv Sofia 1929 | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 15:30 | Ligue I      | Club Africain 0:0(0:0) Espérance | акт X/X | v1 X/X   ВЛУЧАВ | v2 X/X   ВЛУЧАВ | база 1/1
+22.11 15:30 | Ligue I      | Zarzis 1:0(1:0) Ben Guerdane | акт 1/1 | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 15:45 | Ekstraklasa  | GKS Katowice 0:1(0:0) Lech Poznań | акт X/2 | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 16:00 | Serie A      | Bologna 1:1(1:0) Udinese | акт 1/X | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 16:00 | Serie A      | Sassuolo 0:2(0:2) Genoa | акт 2/2 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 16:00 | 1. Liga      | Slovácko 4:2(1:2) Hradec Králové | акт 2/1 | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 16:00 | WSL          | Everton (W) 0:1(0:1) Brighton (W) | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 16:00 | Ligue 1      | Paris FC 4:0(0:0) Angers | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 16:00 | HNL          | Dinamo Zagreb 3:2(2:0) NK Istra 1961 | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 16:00 | Serie B      | Avellino 4:1(2:1) Mantova | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 16:00 | Super Liga   | FK IMT Beograd 2:1(1:0) Partizan Beograd | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 16:30 | 1. Liga      | FC Košice 1:1(1:0) Skalica | акт 1/X | v1 1/1   - | v2 1/1   т-3 | база 1/1
+22.11 16:30 | WSL          | Arsenal (W) 0:0(0:0) West Ham United (W) | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 16:30 | Bundesliga   | Augsburg 3:1(2:0) Mainz 05 | акт 1/1 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 17:00 | Frauen-Bunde | RB Leipzig (W) 1:2(0:0) VfL Wolfsburg (W) | акт X/2 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 17:00 | Premier Leag | Bechem United 1:0(0:0) Asante Kotoko SC | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 17:00 | Premier Leag | Berekum Chelsea 2:1(1:0) Young Apostles | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 17:00 | Premier Leag | Bibiani Gold Stars 0:0(0:0) All Blacks | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 17:00 | Premier Leag | Dreams FC 2:0(1:0) Samartex | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 17:00 | Premier Leag | Hearts of Oak 2:2(1:0) Aduana Stars | акт 1/X | v1 X/X   - | v2 X/X   - | база 1/1
+22.11 17:00 | Premier Leag | Karela United 0:0(0:0) Holy Stars | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 17:00 | Superligaen  | Sønderjyske 1:2(0:0) OB | акт X/2 | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 17:00 | First Divisi | Beerschot 5:1(2:0) Genk U23 | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 17:15 | LaLiga2      | Sporting Gijón 0:2(0:1) Las Palmas | акт 2/2 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 17:30 | 3. Liga      | Saarbrücken 2:1(1:0) Wehen Wiesbaden | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 17:30 | Super League | Basel 0:2(0:1) Luzern | акт 2/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 17:30 | Allsvenskan  | Brommapojkarna 0:3(0:3) Halmstads BK | акт 2/2 | v1 1/1   - | v2 X/1   - | база 1/1
+22.11 17:45 | Eredivisie   | Go Ahead Eagles 0:1(0:0) Fortuna Sittard | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 18:00 | Bundesliga   | Austria Wien 1:0(0:0) Salzburg | акт X/1 | v1 2/2   - | v2 2/2   - | база 1/1
+22.11 18:00 | Eliteserien  | Aalesund 2:2(1:1) Rosenborg | акт X/X | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 18:00 | Eliteserien  | KFUM 3:4(1:2) Brann | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 18:00 | Eliteserien  | Kristiansund 2:2(2:1) Sandefjord | акт 1/X | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 18:00 | First Profes | Botev Plovdiv 3:3(2:0) CSKA Sofia | акт 1/X | v1 X/2   - | v2 X/X   - | база 1/1
+22.11 18:00 | I Liga       | Stal Rzeszów 4:0(1:0) Polonia Bytom | акт 1/1 | v1 X/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 18:00 | Liga F       | UD Tenerife (W) 0:3(0:2) Madrid CFF (W) | акт 2/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 18:00 | NB II        | Soroksár SC 0:0(0:0) Szeged-Csanád Grosics Akademia | акт X/X | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 18:00 | Premier Leag | Alashkert FC 0:1(0:0) FC Noah | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 18:00 | Süper Lig    | Trabzonspor 1:0(1:0) Eyüpspor | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 18:15 | Ligue 1      | Lorient 1:1(1:1) Rennes | акт X/X | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 18:30 | Premier Leag | Liverpool 4:0(2:0) Manchester United | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 18:30 | Ekstraklasa  | Wisła Płock 0:1(0:1) Legia Warszawa | акт 2/2 | v1 X/X   т-3 | v2 1/1   т-3 | база 1/1
+22.11 18:30 | Premier Leag | FK Sarajevo 2:1(1:0) Široki Brijeg | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 18:30 | Bundesliga   | Werder Bremen 4:0(0:0) Hamburger SV | акт X/1 | v1 X/1   ВЛУЧАВ | v2 X/1   ВЛУЧАВ | база 1/1
+22.11 19:00 | 1. Liga      | Sparta Prague 1:3(1:1) Slovan Liberec | акт X/2 | v1 1/1   - | v2 1/1   - | база 1/1
+22.11 19:00 | 1. Liga      | DAC 1904 Dunajska Streda 3:0(2:0) Komárno | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 19:00 | Superligaen  | Nordsjælland 5:0(1:0) FC København | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 19:00 | HNL          | Rijeka 2:0(1:0) HNK Gorica | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 19:30 | LaLiga2      | Girona 2:1(1:1) Eibar | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 20:00 | Liga F       | Barcelona (W) 6:0(2:0) Athletic Club (W) | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 20:15 | Eliteserien  | Sarpsborg 08 0:2(0:0) Lillestrøm | акт X/2 | v1 2/2   т-3 | v2 2/2   - | база 1/1
+22.11 20:15 | First Divisi | Gent U23 2:0(0:0) Francs Borains | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 20:30 | 3. Liga      | MSV Duisburg 2:0(0:0) Hansa Rostock | акт X/1 | v1 1/1   - | v2 1/1   т-3 | база 1/1
+22.11 20:30 | II Liga      | Zawisza Bydgoszcz 3:2(1:0) Podhale Nowy Targ | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 21:00 | Primera Divi | Real Potosí 1:0(0:0) Bolívar | акт X/1 | v1 X/X   - | v2 X/X   т-3 | база 1/1
+22.11 21:00 | Série A      | Athletico Paranaense 4:2(2:0) Remo | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 21:30 | Serie A Femm | Lazio (W) 1:5(1:3) Juventus (W) | акт 2/2 | v1 X/X   - | v2 X/2   - | база 1/1
+22.11 21:45 | Serie A      | Atalanta 4:4(1:2) Inter | акт 2/X | v1 2/2   - | v2 1/1   - | база 1/1
+22.11 22:00 | LaLiga       | Getafe 0:3(0:2) Atlético Madrid | акт 2/2 | v1 X/X   т-3 | v2 X/X   т-3 | база 1/1
+22.11 22:00 | LaLiga2      | Burgos CF 1:0(0:0) Albacete | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+22.11 22:00 | Liga 1       | Sport Huancayo 4:1(3:0) Universitario de Deportes | акт 1/1 | v1 2/2   т-3 | v2 2/2   т-3 | база 1/1
+22.11 22:00 | Liga 1       | Sporting Cristal 4:1(2:1) Cienciano | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 23:00 | Division Pro | Olimpia 2:1(0:0) Sportivo Trinidense | акт X/1 | v1 X/1   ВЛУЧАВ | v2 X/1   ВЛУЧАВ | база 1/1
+22.11 23:00 | Division Pro | Rubio Ñú 1:2(0:1) Libertad | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1
+22.11 23:15 | Primera Divi | The Strongest 4:0(3:0) Blooming | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+22.11 23:30 | Série A      | Fluminense 1:0(0:0) Mirassol | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+23.11 00:30 | Série A      | RB Bragantino 1:0(0:0) Vasco da Gama | акт X/1 | v1 1/1   т-3 | v2 1/1   т-3 | база 1/1
+23.11 01:07 | Liga MX      | Chivas 1:0(1:0) Cruz Azul | акт 1/1 | v1 1/1   ВЛУЧАВ | v2 1/1   ВЛУЧАВ | база 1/1
+23.11 01:30 | Primera Divi | San Antonio Bulo Bulo 0:3(0:1) Always Ready | акт 2/2 | v1 2/2   ВЛУЧАВ | v2 2/2   ВЛУЧАВ | база 1/1

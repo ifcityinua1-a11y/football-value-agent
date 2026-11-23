@@ -19,16 +19,18 @@ def load_csv(path):
             out[r["mid"]] = r
     return out
 
-recsA = load_csv(os.path.join(R, "htft_open_20261120_2147.csv"))
-recsB = load_csv(os.path.join(R, "htft_open_20261120_2145.csv"))
-recsN = load_csv(os.path.join(R, "htft_open_20261121_2111.csv"))
+# CSV у пріоритеті (свіжіший прогноз виграє): 2248 > 2134 > 2133 > 2147 > 2145 > 2111
+CSV_FILES = ["htft_open_20261121_2248.csv", "htft_open_20261121_2134.csv",
+             "htft_open_20261121_2133.csv", "htft_open_20261120_2147.csv",
+             "htft_open_20261120_2145.csv", "htft_open_20261121_2111.csv"]
+recs_list = [load_csv(os.path.join(R, fn)) for fn in CSV_FILES]
 
-# дедуплікація: пріоритет 2147 > 2145, новий додаємо лише якщо мід відсутній
-merged = dict(recsB)
-merged.update(recsA)
-for m, r in recsN.items():
-    if m not in merged or (merged[m].get("refusal") or "").strip():
-        merged[m] = r
+# дедуплікація за mid: свіжіший прогноз виграє; відмову перезаписує чесний прогноз
+merged = {}
+for recs in recs_list:
+    for m, r in recs.items():
+        if m not in merged or (merged[m].get("refusal") or "").strip():
+            merged[m] = r
 
 _rows_cache, _lid_map = {}, None
 def lid_rows_all(lid):
