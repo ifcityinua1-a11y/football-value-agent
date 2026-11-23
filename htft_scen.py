@@ -69,6 +69,12 @@ def upcoming(hours):
                 try: du = dt2.datetime.fromisoformat(u.replace("Z", "+00:00"))
                 except Exception: continue
                 if st.get("finished") or st.get("cancelled"): continue
+                # кубкові турніри виключені за каталогом (уелф/cup/copa/... )
+                try:
+                    from scout_fotmob import is_cup
+                    if is_cup(lg.get("name") or "", lg.get("id")): continue
+                except Exception:
+                    pass
                 if du.timestamp() < NOW - 0.25 * 3600 or du.timestamp() > NOW + hours * 3600: continue
                 out.append({"mid": m["id"], "utc": st["utcTime"][:16], "lg": lg["name"],
                             "lid": lg.get("id"), "h": m["home"]["name"], "a": m["away"]["name"],
