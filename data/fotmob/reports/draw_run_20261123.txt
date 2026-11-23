@@ -73,3 +73,39 @@ The Odds API (free-ключ 500 зап./міс — реєстрація разо
 - Обмеження free: 12 зап./хв, книги DraftKings+FanDuel (покриття
   дрібних європейських ліг під питанням -> перевіримо першим запитом).
 - Якщо покриття є: автоматичний запис кф в odds_X перед кожним прогоном.
+
+
+## KOЕФІЦІЄНТИ: SharpAPI.io, один запит (23.11, ~21:42 UTC)
+
+Джерело: https://api.sharpapi.io/api/v1/odds (free tier: DraftKings+FanDuel, затримка 60с, 12 зап/хв).
+Дизайн одного запиту: GET /odds?sport=soccer&league=serie_b,england_-_league_1,england_-_league_2,thailand_-_thai_league_2
+&market=moneyline&is_live=false&limit=200 -> 99 рядків -> локальне зіставлення по нормалізованих назвах команд.
+Реалізація: sharpodds.py (корінь). Колонки в обох CSV: odds_1/odds_X/odds_2 (найкращі книги),
+odds_X_dk/odds_X_fd, odds_book, odds_ts.
+
+Покриття (ЧЕСНО): 10/13 матчів v2 + 5/5 простої схеми.
+БЕЗ кефів: Chanthaburi-Pattaya Dolphins Utd і Nakhon Pathom-Chainat FC (Thai L2 - DK/FD не дають),
+Stevenage-Sheffield Wednesday (немає в лінії).
+
+Знято ДО матчів; лінія - момент знімання, маржа 1X2 ~5-7%.
+
+no-vig X (з де-маржованої лінії 1X2) vs модель:
+v2:
+  Juve Stabia-Catanzaro   X=3.50 | мод 29.5% | ринок 27.0% | no-vig VALUE +9.4%
+  Benevento-Empoli        X=4.30 | мод 30.2% | ринок 22.0% | no-vig VALUE +37.3%
+  Cesena-Ascoli           X=3.35 | мод 30.2% | ринок 28.3% | no-vig VALUE +6.6%
+  Palermo-Südtirol        X=4.70 | мод 29.5% | ринок 20.2% | no-vig VALUE +46.1%
+  Vicenza-Carrarese       X=3.05 | мод 29.1% | ринок 31.3% | no-vig VALUE -6.9%
+  Virtus Entella-Verona   X=3.20 | мод 30.2% | ринок 29.5% | no-vig VALUE +2.4%
+  Blackpool-Leicester     X=4.30 | мод 27.3% | ринок 21.8% | no-vig VALUE +25.1%
+  Bradford City-Barnsley  X=4.30 | мод 27.3% | ринок 21.9% | no-vig VALUE +24.4%
+  Bromley-Wycombe         X=3.85 | мод 27.3% | ринок 24.6% | no-vig VALUE +11.2%
+  Port Vale-Northampton   X=3.30 | мод 26.9% | ринок 28.8% | no-vig VALUE -6.5%
+проста (X ті самі):
+  Juve Stabia-Catanzaro   +14.2% | Benevento-Empoli +35.9% | Cesena-Ascoli +7.6% |
+  Palermo-Südtirol +46.6% | Virtus Entella-Verona +1.4%
+
+КОНТРОЛЬ, не реклама: VALUE тут = наша модель проти US-книг (DK/FD), які цінують
+Serie B/EFL грубо. Рішення про ставки лише по однаковій процедурі odds-compare/de-margin;
+завтра заміряємо факт по тоталам (постфактум) - верифікація схем, не рекомендації.
+
