@@ -1,0 +1,44 @@
+name: Daily Football Value Picks
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-picks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run value_enhancer.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          FOOTBALLDATA_KEY: ${{ secrets.FOOTBALLDATA_KEY }}
+        run: |
+          python value_enhancer.py --sport upcoming --export daily_picks.json
+
+      - name: Commit updated daily_picks.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add daily_picks.json data/clv_log.csv || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update daily_picks.json"
+            git push
+          else
+            echo "No changes to commit"
+          fi
+Створити
+Напишіть Юрій Михайлович
