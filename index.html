@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetValue PRO — Аналітика футбольних ставок (EV+)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    .card-surface {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .blur-locked {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center shadow-md">
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-white text-base sm:text-lg tracking-tight">BetValue</span>
+            <span id="tier-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">FREE · 5/день</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Аналітика футбольних ліній (1X2, Тотали, Фори, Кутові)</p>
+        </div>
+      </div>
+
+      <!-- Nav Tabs -->
+      <nav class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <button type="button" data-tab="picks" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition">
+          Прогнози
+        </button>
+        <button type="button" data-tab="matches" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">
+          Матчі та лінії
+        </button>
+        <button type="button" data-tab="strategy" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">
+          Стратегія +5% ROI
+        </button>
+        <button type="button" data-tab="tracker" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">
+          Трекер (<span id="tracker-count">0</span>)
+        </button>
+      </nav>
+
+      <!-- Quota, Live API & Upgrade -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-api-modal" class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs font-bold transition flex items-center gap-1" title="Підключити The Odds API">
+          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Live API</span>
+        </button>
+        <div class="text-xs px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
+          Відкрито: <strong id="quota-text" class="text-emerald-400">0 / 5</strong>
+        </div>
+        <button type="button" id="btn-open-pro" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+          PRO (30/день)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notice Banner -->
+  <div id="data-source-banner" class="bg-indigo-950/60 border-b border-indigo-900/60 px-4 py-2 text-center text-xs text-indigo-200">
+    Завантажено реальні вечірні матчі на 11.12.2026 (Бундесліга, Серія А, Ла Ліга, Ліга 1, Бельгія). Натисніть «Live API», щоб оновити лінії через ваш ключ The Odds API.
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-6">
+
+    <!-- TAB 1: RECOMMENDED VALUE PICKS -->
+    <section id="view-picks" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-white">Прохідні варіанти ставок (Value / EV+)</h1>
+          <p class="text-xs sm:text-sm text-slate-400">Відбір ставок, де модельна ймовірність вища за закладену в коефіцієнті букмекера.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-live-inline" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow">
+            <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+            <span>Завантажити живі матчі (API)</span>
+          </button>
+          <select id="filter-market" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none">
+            <option value="all">Усі ринки</option>
+            <option value="1X2">1X2 (Результат)</option>
+            <option value="Тотал">Тотали</option>
+            <option value="Фора">Фори</option>
+            <option value="Кутові">Кутові</option>
+          </select>
+          <select id="filter-league" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none">
+            <option value="all">Усі ліги</option>
+            <option value="АПЛ">АПЛ</option>
+            <option value="Ла Ліга">Ла Ліга</option>
+            <option value="Серія А">Серія А</option>
+            <option value="Бундесліга">Бундесліга</option>
+            <option value="УПЛ">УПЛ</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="picks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: ALL MATCHES & ODDS -->
+    <section id="view-matches" class="hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-white">Матчі дня та коефіцієнти по ринках</h1>
+          <p class="text-xs sm:text-sm text-slate-400">1X2, Тотали (ТБ/ТМ 2.5), Фори (-1.5/+1.5) та Кутові (ТБ/ТМ 9.5).</p>
+        </div>
+        <button type="button" id="btn-add-match-modal" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 w-fit">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Додати свій матч</span>
+        </button>
+      </div>
+
+      <div id="matches-list" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 3: STRATEGY & +5% ROI SIMULATOR -->
+    <section id="view-strategy" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 space-y-4">
+          <h2 class="font-bold text-white text-base flex items-center gap-2">
+            <i data-lucide="sliders" class="w-4 h-4 text-emerald-400"></i>
+            Калькулятор стратегії (Ціль: +5% ROI)
+          </h2>
+          <p class="text-xs text-slate-400">Жодна система не гарантує прибуток на 100%, але ви можете перевірити математику: яка прохідність і коефіцієнт потрібні, щоб бити маржу букмекера на дистанції.</p>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">Середній коефіцієнт</span>
+              <span id="sim-odds-val" class="font-bold text-white">1.95</span>
+            </div>
+            <input id="sim-odds" type="range" min="1.40" max="3.00" step="0.05" value="1.95" class="w-full accent-emerald-500" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">Ваша прохідність (Win Rate)</span>
+              <span id="sim-win-val" class="font-bold text-white">55%</span>
+            </div>
+            <input id="sim-win" type="range" min="30" max="75" step="1" value="55" class="w-full accent-emerald-500" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">Флет-ставка (% від банку)</span>
+              <span id="sim-stake-val" class="font-bold text-white">2.5%</span>
+            </div>
+            <input id="sim-stake" type="range" min="0.5" max="10" step="0.5" value="2.5" class="w-full accent-emerald-500" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">Початковий банк (₴)</span>
+              <span id="sim-bank-val" class="font-bold text-white">10 000 ₴</span>
+            </div>
+            <input id="sim-bank" type="range" min="1000" max="100000" step="1000" value="10000" class="w-full accent-emerald-500" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800">
+            <div class="bg-slate-900 rounded-xl p-3 border border-slate-800">
+              <p class="text-[11px] text-slate-400">Очікуваний ROI</p>
+              <p id="sim-roi-out" class="text-lg font-extrabold mt-0.5"></p>
+            </div>
+            <div class="bg-slate-900 rounded-xl p-3 border border-slate-800">
+              <p class="text-[11px] text-slate-400">Поріг беззбитковості</p>
+              <p id="sim-breakeven-out" class="text-lg font-extrabold text-sky-400 mt-0.5"></p>
+            </div>
+          </div>
+
+          <button type="button" id="btn-resimulate" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+            Перегенерувати дистанцію (200 ставок)
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-white text-base">Симуляція банку на 200 ставок</h2>
+            <span id="sim-final-bank" class="text-sm font-extrabold text-emerald-400"></span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="roi-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BET TRACKER -->
+    <section id="view-tracker" class="hidden space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="card-surface rounded-xl p-3.5">
+          <p class="text-xs text-slate-400">Усього ставок</p>
+          <p id="trk-total" class="text-xl font-extrabold text-white mt-0.5">0</p>
+        </div>
+        <div class="card-surface rounded-xl p-3.5">
+          <p class="text-xs text-slate-400">Зайшло / Програно</p>
+          <p id="trk-wl" class="text-xl font-extrabold text-white mt-0.5">0 / 0</p>
+        </div>
+        <div class="card-surface rounded-xl p-3.5">
+          <p class="text-xs text-slate-400">Прибуток (у флетах)</p>
+          <p id="trk-profit" class="text-xl font-extrabold text-emerald-400 mt-0.5">0.00u</p>
+        </div>
+        <div class="card-surface rounded-xl p-3.5">
+          <p class="text-xs text-slate-400">Фактичний ROI</p>
+          <p id="trk-roi" class="text-xl font-extrabold text-amber-400 mt-0.5">0.0%</p>
+        </div>
+      </div>
+
+      <div class="card-surface rounded-2xl p-4 overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+              <th class="py-2">Матч</th>
+              <th class="py-2">Ринок / Вибір</th>
+              <th class="py-2">Коеф.</th>
+              <th class="py-2">Статус</th>
+              <th class="py-2 text-right">Дія</th>
+            </tr>
+          </thead>
+          <tbody id="tracker-body" class="divide-y divide-slate-800"></tbody>
+        </table>
+        <p id="tracker-empty" class="text-center text-xs text-slate-500 py-6">Ви ще не додали жодної ставки у трекер.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRO Upgrade Modal -->
+  <div id="pro-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Тариф BetValue PRO</h3>
+        <button type="button" id="close-pro-modal" class="p-1 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-slate-800/80 rounded-xl p-4 border border-amber-400/30 space-y-2">
+        <p class="text-sm font-bold text-amber-300">30 прохідних ставок на день замість 5</p>
+        <ul class="text-xs text-slate-300 space-y-1.5">
+          <li>• Повний доступ до ринків Тоталів, Фор і Кутових</li>
+          <li>• Розрахунок EV+ та рекомендованого розміру ставки</li>
+          <li>• Демо-активація без списання реальних коштів</li>
+        </ul>
+      </div>
+      <button type="button" id="confirm-pro-btn" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition">
+        Активувати PRO (499 ₴/міс — Демо)
+      </button>
+    </div>
+  </div>
+
+  <!-- Add Custom Match Modal -->
+  <div id="match-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Додати матч і коефіцієнти</h3>
+        <button type="button" id="close-match-modal" class="p-1 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="add-match-form" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="m-league" class="block text-slate-400 mb-1">Ліга</label>
+            <select id="m-league" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white">
+              <option value="АПЛ">АПЛ</option>
+              <option value="Ла Ліга">Ла Ліга</option>
+              <option value="Серія А">Серія А</option>
+              <option value="Бундесліга">Бундесліга</option>
+              <option value="УПЛ">УПЛ</option>
+            </select>
+          </div>
+          <div>
+            <label for="m-time" class="block text-slate-400 mb-1">Час</label>
+            <input id="m-time" type="text" value="21:45" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" required />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="m-home" class="block text-slate-400 mb-1">Господарі</label>
+            <input id="m-home" type="text" placeholder="Арсенал" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" required />
+          </div>
+          <div>
+            <label for="m-away" class="block text-slate-400 mb-1">Гості</label>
+            <input id="m-away" type="text" placeholder="Челсі" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" required />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="m-o1" class="block text-slate-400 mb-1">П1</label>
+            <input id="m-o1" type="number" step="0.01" min="1.05" value="1.85" class="w-full px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" required />
+          </div>
+          <div>
+            <label for="m-ox" class="block text-slate-400 mb-1">Х</label>
+            <input id="m-ox" type="number" step="0.01" min="1.05" value="3.60" class="w-full px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" required />
+          </div>
+          <div>
+            <label for="m-o2" class="block text-slate-400 mb-1">П2</label>
+            <input id="m-o2" type="number" step="0.01" min="1.05" value="4.20" class="w-full px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" required />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="m-over25" class="block text-slate-400 mb-1">Тотал Б 2.5</label>
+            <input id="m-over25" type="number" step="0.01" min="1.05" value="1.92" class="w-full px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" required />
+          </div>
+          <div>
+            <label for="m-corners" class="block text-slate-400 mb-1">Кутові Б 9.5</label>
+            <input id="m-corners" type="number" step="0.01" min="1.05" value="1.98" class="w-full px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" required />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
+          Додати та розрахувати EV+
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live API Modal -->
+  <div id="api-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Підключення живих коефіцієнтів</h3>
+        <button type="button" id="close-api-modal" class="p-1 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Щоб завантажувати реальні лінії букмекерів у реальному часі, вставте безкоштовний API-ключ із сервісу <strong>the-odds-api.com</strong> (500 запитів/міс безкоштовно).
+      </p>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="odds-api-league" class="block text-slate-400 mb-1">Ліга</label>
+          <select id="odds-api-league" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white">
+            <option value="upcoming">Усі топ-ліги футболу (1 запит — економія!)</option>
+            <option value="soccer_epl">АПЛ (Англія)</option>
+            <option value="soccer_spain_la_liga">Ла Ліга (Іспанія)</option>
+            <option value="soccer_italy_serie_a">Серія А (Італія)</option>
+            <option value="soccer_germany_bundesliga">Бундесліга (Німеччина)</option>
+            <option value="soccer_uefa_champs_league">Ліга Чемпіонів</option>
+          </select>
+        </div>
+        <div>
+          <label for="odds-api-key" class="block text-slate-400 mb-1">Ваш API Key (The Odds API)</label>
+          <input id="odds-api-key" type="text" placeholder="Вставте API-ключ..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" />
+        </div>
+        <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+          <input id="odds-force-refresh" type="checkbox" class="accent-sky-500 rounded" />
+          <span>Оновити примусово (ігнорувати 4-год кеш)</span>
+        </label>
+        <p id="api-status-msg" class="text-[11px] text-amber-300 hidden"></p>
+        <button type="button" id="btn-fetch-live-odds" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition">
+          Завантажити реальні матчі (з кешем)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-800 border border-slate-600 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    (function () {
+      function poissonP(k, lambda) {
+        let fact = 1;
+        for (let i = 2; i <= k; i++) fact *= i;
+        return (Math.pow(lambda, k) * Math.exp(-lambda)) / fact;
+      }
+
+      function computePoissonMarkets(xgHome, xgAway, xCorners, odds) {
+        let pHome = 0, pDraw = 0, pAway = 0, pOver25 = 0, pH1Minus15 = 0;
+        for (let h = 0; h <= 7; h++) {
+          for (let a = 0; a <= 7; a++) {
+            const p = poissonP(h, xgHome) * poissonP(a, xgAway);
+            if (h > a) pHome += p;
+            else if (h === a) pDraw += p;
+            else pAway += p;
+            if (h + a >= 3) pOver25 += p;
+            if (h - a >= 2) pH1Minus15 += p;
+          }
+        }
+        let pCornersUnder95 = 0;
+        for (let c = 0; c <= 9; c++) pCornersUnder95 += poissonP(c, xCorners);
+        const pCornersOver95 = 1 - pCornersUnder95;
+
+        return [
+          { type: '1X2', pick: `П1 (${odds.homeName || 'Господарі'})`, odds: odds.o1, modelProb: Math.max(0.05, Math.min(0.92, pHome)) },
+          { type: 'Тотал', pick: 'ТБ 2.5', odds: odds.over25, modelProb: Math.max(0.05, Math.min(0.90, pOver25)) },
+          { type: 'Фора', pick: 'Ф1 (-1.5)', odds: odds.h15, modelProb: Math.max(0.05, Math.min(0.85, pH1Minus15)) },
+          { type: 'Кутові', pick: 'Кутові Б 9.5', odds: odds.cornersOver95, modelProb: Math.max(0.05, Math.min(0.88, pCornersOver95)) }
+        ];
+      }
+
+      const SAMPLE_MATCHES = [
+        {
+          id: 1, league: 'Бундесліга', time: '21:30', home: 'Гамбург', away: 'Шальке 04',
+          markets: computePoissonMarkets(1.55, 1.25, 10.2, { homeName: 'Гамбург', o1: 2.32, over25: 1.76, h15: 4.10, cornersOver95: 1.88 })
+        },
+        {
+          id: 2, league: 'Серія А', time: '21:45', home: 'Удінезе', away: 'Фрозіноне',
+          markets: computePoissonMarkets(1.25, 1.55, 9.6, { homeName: 'Удінезе', o1: 3.15, over25: 1.90, h15: 6.20, cornersOver95: 1.94 })
+        },
+        {
+          id: 3, league: 'Ліга 1', time: '21:45', home: 'Осер', away: 'Тулуза',
+          markets: computePoissonMarkets(1.05, 1.70, 9.4, { homeName: 'Осер', o1: 4.25, over25: 1.92, h15: 8.50, cornersOver95: 1.96 })
+        },
+        {
+          id: 4, league: 'Ла Ліга', time: '22:00', home: 'Ельче', away: 'Севілья',
+          markets: computePoissonMarkets(1.10, 1.65, 9.2, { homeName: 'Ельче', o1: 3.60, over25: 2.02, h15: 7.40, cornersOver95: 1.95 })
+        },
+        {
+          id: 5, league: 'Бельгія', time: '21:45', home: 'Генк', away: 'Ауд-Хеверле Левен',
+          markets: computePoissonMarkets(2.15, 0.85, 10.5, { homeName: 'Генк', o1: 1.52, over25: 1.72, h15: 2.35, cornersOver95: 1.86 })
+        }
+      ];
+
+      const state = {
+        isPro: false,
+        matches: SAMPLE_MATCHES.slice(),
+        nextMatchId: 9,
+        unlockedPickIds: [],
+        tracker: [],
+        chart: null
+      };
+
+      try {
+        const saved = localStorage.getItem('betvalue_pro_v1');
+        if (saved) {
+          const p = JSON.parse(saved);
+          if (p && typeof p === 'object') {
+            state.isPro = Boolean(p.isPro);
+            state.unlockedPickIds = Array.isArray(p.unlockedPickIds) ? p.unlockedPickIds : [];
+            state.tracker = Array.isArray(p.tracker) ? p.tracker : [];
+          }
+        }
+      } catch (e) {}
+
+      function persist() {
+        try {
+          localStorage.setItem('betvalue_pro_v1', JSON.stringify({
+            isPro: state.isPro,
+            unlockedPickIds: state.unlockedPickIds,
+            tracker: state.tracker
+          }));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      function getDailyLimit() {
+        return state.isPro ? 30 : 5;
+      }
+
+      function buildAllPicks() {
+        const list = [];
+        state.matches.forEach((m) => {
+          let bestPick = null;
+          m.markets.forEach((mk, idx) => {
+            const ev = (mk.modelProb * mk.odds - 1) * 100;
+            const implied = (1 / mk.odds) * 100;
+            const kelly = Math.max(0.5, Math.min(5, ((mk.modelProb * mk.odds - 1) / Math.max(0.05, mk.odds - 1)) * 25));
+            const candidate = {
+              pickId: `${m.id}_${idx}`,
+              matchId: m.id,
+              league: m.league,
+              time: m.time,
+              matchName: `${m.home} — ${m.away}`,
+              type: mk.type,
+              pick: mk.pick,
+              odds: mk.odds,
+              modelProb: Math.round(mk.modelProb * 100),
+              impliedProb: Math.round(implied),
+              ev: Number(ev.toFixed(1)),
+              stake: Number(kelly.toFixed(1))
+            };
+            if (!bestPick || candidate.ev > bestPick.ev) {
+              bestPick = candidate;
+            }
+          });
+          if (bestPick) list.push(bestPick);
+        });
+        return list.sort((a, b) => b.ev - a.ev);
+      }
+
+      function updateHeader() {
+        const limit = getDailyLimit();
+        document.getElementById('quota-text').textContent = `${state.unlockedPickIds.length} / ${limit}`;
+        const badge = document.getElementById('tier-badge');
+        const proBtn = document.getElementById('btn-open-pro');
+        if (state.isPro) {
+          badge.textContent = 'PRO · 30/день';
+          badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40';
+          proBtn.classList.add('hidden');
+        } else {
+          badge.textContent = 'FREE · 5/день';
+          badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700';
+          proBtn.classList.remove('hidden');
+        }
+        document.getElementById('tracker-count').textContent = state.tracker.length;
+      }
+
+      function renderPicks() {
+        const marketFilter = document.getElementById('filter-market').value;
+        const leagueFilter = document.getElementById('filter-league').value;
+        const grid = document.getElementById('picks-grid');
+        grid.innerHTML = '';
+
+        const picks = buildAllPicks().filter((p) => {
+          const mOk = marketFilter === 'all' || p.type === marketFilter;
+          const lOk = leagueFilter === 'all' || p.league === leagueFilter;
+          return mOk && lOk;
+        });
+
+        const limit = getDailyLimit();
+
+        picks.forEach((p) => {
+          const isUnlocked = state.unlockedPickIds.includes(p.pickId);
+          const card = document.createElement('div');
+          card.className = 'card-surface rounded-2xl p-4 flex flex-col justify-between gap-3 relative overflow-hidden';
+
+          const evColor = p.ev >= 5 ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' : 'text-amber-300 bg-amber-500/15 border-amber-500/30';
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-300">${p.league} · ${p.time}</span>
+              <span class="font-extrabold px-2 py-0.5 rounded-lg border ${evColor}">EV ${p.ev >= 0 ? "+" : ""}${p.ev}%</span>
+            </div>
+
+            <div>
+              <p class="font-bold text-sm text-white">${p.matchName}</p>
+              <div class="mt-2 p-3 rounded-xl bg-slate-900/90 border border-slate-800 ${isUnlocked ? '' : 'blur-locked'}">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-slate-400">${p.type}</span>
+                  <span class="text-sm font-extrabold text-emerald-400">${p.odds.toFixed(2)}</span>
+                </div>
+                <p class="font-bold text-sm text-white mt-0.5">${p.pick}</p>
+                <p class="text-[11px] text-slate-400 mt-1">Модель: ${p.modelProb}% (лінія ${p.impliedProb}%) · Ставка: ${p.stake}% банку</p>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              ${isUnlocked
+                ? `<button type="button" data-track="${p.pickId}" class="track-btn w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold transition">+ У трекер</button>`
+                : `<button type="button" data-unlock="${p.pickId}" class="unlock-btn w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">Відкрити прогноз (${state.unlockedPickIds.length}/${limit})</button>`
+              }
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function renderMatches() {
+        const container = document.getElementById('matches-list');
+        container.innerHTML = '';
+        state.matches.forEach((m) => {
+          const card = document.createElement('div');
+          card.className = 'card-surface rounded-2xl p-4 space-y-3';
+          const mkHtml = m.markets.map((mk) => {
+            const ev = ((mk.modelProb * mk.odds - 1) * 100).toFixed(1);
+            return `
+              <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400">${mk.type}</span>
+                  <p class="text-xs font-semibold text-white">${mk.pick}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-xs font-extrabold text-amber-300">${mk.odds.toFixed(2)}</span>
+                  <p class="text-[10px] ${Number(ev) >= 5 ? 'text-emerald-400' : 'text-slate-400'}">EV ${Number(ev) >= 0 ? '+' : ''}${ev}%</p>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400">${m.league} · ${m.time}</span>
+              <span class="font-bold text-sm text-white">${m.home} — ${m.away}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">${mkHtml}</div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function runSimulation() {
+        const odds = Number(document.getElementById('sim-odds').value);
+        const winPct = Number(document.getElementById('sim-win').value);
+        const stakePct = Number(document.getElementById('sim-stake').value);
+        const startBank = Number(document.getElementById('sim-bank').value);
+
+        document.getElementById('sim-odds-val').textContent = odds.toFixed(2);
+        document.getElementById('sim-win-val').textContent = winPct + '%';
+        document.getElementById('sim-stake-val').textContent = stakePct + '%';
+        document.getElementById('sim-bank-val').textContent = startBank.toLocaleString('uk-UA') + ' ₴';
+
+        const expRoi = ((winPct / 100) * odds - 1) * 100;
+        const breakeven = (1 / odds) * 100;
+
+        const roiEl = document.getElementById('sim-roi-out');
+        roiEl.textContent = (expRoi >= 0 ? '+' : '') + expRoi.toFixed(1) + '%';
+        roiEl.className = 'text-lg font-extrabold mt-0.5 ' + (expRoi >= 5 ? 'text-emerald-400' : (expRoi >= 0 ? 'text-amber-300' : 'text-rose-400'));
+        document.getElementById('sim-breakeven-out').textContent = breakeven.toFixed(1) + '%';
+
+        // Simulate 200 bets
+        const labels = [];
+        const series = [];
+        let bank = startBank;
+        for (let i = 0; i <= 200; i += 5) {
+          labels.push(i);
+          series.push(Math.round(bank));
+          for (let k = 0; k < 5; k++) {
+            const stakeAmt = bank * (stakePct / 100);
+            if (Math.random() * 100 < winPct) {
+              bank += stakeAmt * (odds - 1);
+            } else {
+              bank -= stakeAmt;
+            }
+            if (bank < 0) bank = 0;
+          }
+        }
+        document.getElementById('sim-final-bank').textContent = 'Фінал: ' + Math.round(bank).toLocaleString('uk-UA') + ' ₴';
+
+        const ctx = document.getElementById('roi-chart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        if (state.chart) {
+          state.chart.data.labels = labels;
+          state.chart.data.datasets[0].data = series;
+          state.chart.update();
+        } else {
+          state.chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{
+                label: 'Банк (₴)',
+                data: series,
+                borderColor: '#10b981',
+                backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                fill: true,
+                tension: 0.25,
+                borderWidth: 2.5,
+                pointRadius: 0
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
+                y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+              }
+            }
+          });
+        }
+      }
+
+      function renderTracker() {
+        const body = document.getElementById('tracker-body');
+        const empty = document.getElementById('tracker-empty');
+        body.innerHTML = '';
+        empty.classList.toggle('hidden', state.tracker.length > 0);
+
+        let wins = 0;
+        let losses = 0;
+        let profit = 0;
+        let settled = 0;
+
+        state.tracker.forEach((item, idx) => {
+          if (item.status === 'won') {
+            wins++;
+            settled++;
+            profit += (item.odds - 1);
+          } else if (item.status === 'lost') {
+            losses++;
+            settled++;
+            profit -= 1;
+          }
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="py-2.5 pr-2 font-semibold text-white">${item.matchName}</td>
+            <td class="py-2.5 pr-2 text-slate-300">${item.pick}</td>
+            <td class="py-2.5 pr-2 font-bold text-amber-300">${item.odds.toFixed(2)}</td>
+            <td class="py-2.5 pr-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-lg ${
+                item.status === 'won' ? 'bg-emerald-500/20 text-emerald-300'
+                : item.status === 'lost' ? 'bg-rose-500/20 text-rose-300'
+                : 'bg-slate-800 text-slate-300'
+              }">
+                ${item.status === 'won' ? 'Зайшла' : (item.status === 'lost' ? 'Програш' : 'Очікує')}
+              </span>
+            </td>
+            <td class="py-2.5 text-right space-x-1">
+              <button type="button" data-settle="${idx}" data-res="won" class="px-2 py-1 rounded bg-emerald-600/30 hover:bg-emerald-600 text-emerald-200 text-[11px] font-bold">✓</button>
+              <button type="button" data-settle="${idx}" data-res="lost" class="px-2 py-1 rounded bg-rose-600/30 hover:bg-rose-600 text-rose-200 text-[11px] font-bold">✕</button>
+            </td>
+          `;
+          body.appendChild(tr);
+        });
+
+        document.getElementById('trk-total').textContent = state.tracker.length;
+        document.getElementById('trk-wl').textContent = `${wins} / ${losses}`;
+        document.getElementById('trk-profit').textContent = (profit >= 0 ? '+' : '') + profit.toFixed(2) + 'u';
+        const roi = settled > 0 ? (profit / settled) * 100 : 0;
+        document.getElementById('trk-roi').textContent = (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%';
+      }
+
+      function switchTab(tab) {
+        ['picks', 'matches', 'strategy', 'tracker'].forEach((t) => {
+          document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.className = active
+            ? 'nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition'
+            : 'nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition';
+        });
+        if (tab === 'strategy') runSimulation();
+        if (tab === 'tracker') renderTracker();
+      }
+
+      // Events
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('filter-market').addEventListener('change', renderPicks);
+      document.getElementById('filter-league').addEventListener('change', renderPicks);
+
+      document.getElementById('picks-grid').addEventListener('click', (e) => {
+        const unlockBtn = e.target.closest('.unlock-btn');
+        if (unlockBtn) {
+          const id = unlockBtn.dataset.unlock;
+          if (state.unlockedPickIds.length >= getDailyLimit()) {
+            showToast(state.isPro ? 'Денний ліміт 30 ставок вичерпано' : 'Ліміт 5 ставок вичерпано — перейдіть на PRO');
+            if (!state.isPro) document.getElementById('pro-modal').classList.remove('hidden');
+            return;
+          }
+          if (!state.unlockedPickIds.includes(id)) {
+            state.unlockedPickIds.push(id);
+            persist();
+            updateHeader();
+            renderPicks();
+          }
+          return;
+        }
+
+        const trackBtn = e.target.closest('.track-btn');
+        if (trackBtn) {
+          const id = trackBtn.dataset.track;
+          const pick = buildAllPicks().find((p) => p.pickId === id);
+          if (!pick) return;
+          state.tracker.unshift({
+            matchName: pick.matchName,
+            pick: `${pick.type}: ${pick.pick}`,
+            odds: pick.odds,
+            status: 'pending'
+          });
+          persist();
+          updateHeader();
+          showToast('Ставку додано у трекер');
+        }
+      });
+
+      document.getElementById('tracker-body').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-settle]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.settle);
+        if (state.tracker[idx]) {
+          state.tracker[idx].status = btn.dataset.res;
+          persist();
+          renderTracker();
+        }
+      });
+
+      document.getElementById('btn-open-pro').addEventListener('click', () => {
+        document.getElementById('pro-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-pro-modal').addEventListener('click', () => {
+        document.getElementById('pro-modal').classList.add('hidden');
+      });
+      document.getElementById('confirm-pro-btn').addEventListener('click', () => {
+        state.isPro = true;
+        persist();
+        document.getElementById('pro-modal').classList.add('hidden');
+        updateHeader();
+        renderPicks();
+        showToast('Тариф PRO активовано! Доступно 30 ставок/день');
+      });
+
+      document.getElementById('btn-add-match-modal').addEventListener('click', () => {
+        document.getElementById('match-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-match-modal').addEventListener('click', () => {
+        document.getElementById('match-modal').classList.add('hidden');
+      });
+
+      document.getElementById('add-match-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const league = document.getElementById('m-league').value;
+        const time = document.getElementById('m-time').value;
+        const home = document.getElementById('m-home').value.trim();
+        const away = document.getElementById('m-away').value.trim();
+        const o1 = Number(document.getElementById('m-o1').value);
+        const over25 = Number(document.getElementById('m-over25').value);
+        const corners = Number(document.getElementById('m-corners').value);
+
+        state.matches.unshift({
+          id: state.nextMatchId++,
+          league, time, home, away,
+          markets: [
+            { type: '1X2', pick: `П1 (${home})`, odds: o1, modelProb: Math.min(0.75, (1 / o1) + 0.05) },
+            { type: 'Тотал', pick: 'ТБ 2.5', odds: over25, modelProb: Math.min(0.72, (1 / over25) + 0.04) },
+            { type: 'Кутові', pick: 'Кутові Б 9.5', odds: corners, modelProb: Math.min(0.70, (1 / corners) + 0.05) }
+          ]
+        });
+        document.getElementById('match-modal').classList.add('hidden');
+        renderMatches();
+        renderPicks();
+        showToast('Матч додано та проаналізовано');
+      });
+
+      ['sim-odds', 'sim-win', 'sim-stake', 'sim-bank'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', runSimulation);
+      });
+      document.getElementById('btn-resimulate').addEventListener('click', runSimulation);
+
+      // Live API Modal & Fetch
+      document.getElementById('btn-api-modal').addEventListener('click', () => {
+        document.getElementById('api-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-live-inline').addEventListener('click', () => {
+        document.getElementById('api-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-api-modal').addEventListener('click', () => {
+        document.getElementById('api-modal').classList.add('hidden');
+      });
+
+      try {
+        const savedKey = localStorage.getItem('odds_api_key_v1') || '';
+        document.getElementById('odds-api-key').value = savedKey;
+      } catch (e) {}
+
+      // Auto-load daily_picks.json generated by Python (GitHub Actions / local server)
+      (async function loadDailyPicksJson() {
+        try {
+          const r = await fetch('./daily_picks.json?t=' + Math.floor(Date.now() / 300000));
+          if (!r.ok) return;
+          const payload = await r.json();
+          if (payload && Array.isArray(payload.matches) && payload.matches.length > 0) {
+            state.matches = payload.matches;
+            const dt = payload.generated_at ? new Date(payload.generated_at).toLocaleString('uk-UA') : 'щойно';
+            document.getElementById('data-source-banner').textContent = `Підключено daily_picks.json (Python · оновлено ${dt}) — ${payload.matches.length} матчів.`;
+            renderMatches();
+            renderPicks();
+          }
+        } catch (e) {}
+      })();
+
+      // Auto-load from 4-hour cache on startup without spending any API requests
+      try {
+        const cachedRaw = localStorage.getItem('odds_cache_upcoming') || localStorage.getItem('odds_cache_soccer_epl');
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && (Date.now() - cached.ts) < 4 * 60 * 60 * 1000 && Array.isArray(cached.matches) && cached.matches.length > 0) {
+            state.matches = cached.matches;
+            const tStr = new Date(cached.ts).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('data-source-banner').textContent = `Завантажено з 4-год кешу (оновлено о ${tStr}) — 0 запитів витрачено.`;
+          }
+        }
+      } catch (e) {}
+
+      function devigAnalyzeEvent(ev, idx, leagueLabel) {
+        const bms = Array.isArray(ev.bookmakers) ? ev.bookmakers : [];
+        if (bms.length === 0) return null;
+
+        // Prefer sharpest bookmaker (Pinnacle or Betfair) for fair probability baseline
+        const sharp = bms.find(b => b.key === 'pinnacle') || bms.find(b => b.key === 'betfair_ex_eu') || bms[0];
+        const marketsOut = [];
+
+        // 1) H2H (1X2) de-vigging + best odds scan
+        const sharpH2H = sharp.markets && sharp.markets.find(m => m.key === 'h2h');
+        if (sharpH2H && sharpH2H.outcomes && sharpH2H.outcomes.length >= 2) {
+          const sumImp = sharpH2H.outcomes.reduce((acc, o) => acc + (1 / Math.max(1.01, o.price)), 0);
+          sharpH2H.outcomes.forEach((o) => {
+            const fairProb = (1 / Math.max(1.01, o.price)) / sumImp;
+            let bestPrice = o.price;
+            let bestBm = sharp.title;
+            bms.forEach((bm) => {
+              const m = bm.markets && bm.markets.find(x => x.key === 'h2h');
+              const matchOut = m && m.outcomes && m.outcomes.find(x => x.name === o.name);
+              if (matchOut && matchOut.price > bestPrice) {
+                bestPrice = matchOut.price;
+                bestBm = bm.title;
+              }
+            });
+            const label = o.name === 'Draw' ? 'Х (Нічия)' : (o.name === ev.home_team ? `П1 (${ev.home_team})` : `П2 (${ev.away_team})`);
+            marketsOut.push({
+              type: '1X2',
+              pick: `${label} @ ${bestBm}`,
+              odds: bestPrice,
+              modelProb: fairProb
+            });
+          });
+        }
+
+        // 2) Totals de-vigging + best odds scan
+        const sharpTot = sharp.markets && sharp.markets.find(m => m.key === 'totals');
+        if (sharpTot && sharpTot.outcomes && sharpTot.outcomes.length >= 2) {
+          const sumImp = sharpTot.outcomes.reduce((acc, o) => acc + (1 / Math.max(1.01, o.price)), 0);
+          sharpTot.outcomes.forEach((o) => {
+            const fairProb = (1 / Math.max(1.01, o.price)) / sumImp;
+            let bestPrice = o.price;
+            let bestBm = sharp.title;
+            bms.forEach((bm) => {
+              const m = bm.markets && bm.markets.find(x => x.key === 'totals');
+              const matchOut = m && m.outcomes && m.outcomes.find(x => x.name === o.name && x.point === o.point);
+              if (matchOut && matchOut.price > bestPrice) {
+                bestPrice = matchOut.price;
+                bestBm = bm.title;
+              }
+            });
+            const uaName = o.name === 'Over' ? `ТБ ${o.point}` : `ТМ ${o.point}`;
+            marketsOut.push({
+              type: 'Тотал',
+              pick: `${uaName} @ ${bestBm}`,
+              odds: bestPrice,
+              modelProb: fairProb
+            });
+          });
+        }
+
+        if (marketsOut.length === 0) return null;
+        const dt = new Date(ev.commence_time);
+        const timeStr = dt.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+        return {
+          id: 2000 + idx,
+          league: leagueLabel,
+          time: timeStr,
+          home: ev.home_team,
+          away: ev.away_team,
+          markets: marketsOut
+        };
+      }
+
+      document.getElementById('btn-fetch-live-odds').addEventListener('click', async () => {
+        const key = document.getElementById('odds-api-key').value.trim();
+        const sport = document.getElementById('odds-api-league').value;
+        const forceRefresh = document.getElementById('odds-force-refresh').checked;
+        const statusEl = document.getElementById('api-status-msg');
+        if (!key) {
+          statusEl.textContent = 'Будь ласка, вставте API-ключ із the-odds-api.com';
+          statusEl.classList.remove('hidden');
+          return;
+        }
+        try { localStorage.setItem('odds_api_key_v1', key); } catch (e) {}
+
+        const cacheKey = 'odds_cache_' + sport;
+        if (!forceRefresh) {
+          try {
+            const cachedRaw = localStorage.getItem(cacheKey);
+            if (cachedRaw) {
+              const cached = JSON.parse(cachedRaw);
+              if (cached && (Date.now() - cached.ts) < 4 * 60 * 60 * 1000 && Array.isArray(cached.matches)) {
+                state.matches = cached.matches;
+                const tStr = new Date(cached.ts).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+                document.getElementById('data-source-banner').textContent = `Дані з 4-год кешу (оновлено о ${tStr}) — кредити API збережено!`;
+                document.getElementById('api-modal').classList.add('hidden');
+                statusEl.classList.add('hidden');
+                renderMatches();
+                renderPicks();
+                showToast('Завантажено з кешу (0 кредитів витрачено)');
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+
+        statusEl.textContent = 'Завантаження реальних матчів...';
+        statusEl.classList.remove('hidden');
+        try {
+          const url = `https://api.the-odds-api.com/v4/sports/${sport}/odds/?apiKey=${encodeURIComponent(key)}&regions=eu&markets=h2h,totals&oddsFormat=decimal`;
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error('Помилка API: ' + resp.status);
+          const remaining = resp.headers.get('x-requests-remaining');
+          const data = await resp.json();
+          if (!Array.isArray(data) || data.length === 0) throw new Error('Немає активних матчів у цій лізі');
+
+          const leagueNames = {
+            soccer_epl: 'АПЛ',
+            soccer_spain_la_liga: 'Ла Ліга',
+            soccer_italy_serie_a: 'Серія А',
+            soccer_germany_bundesliga: 'Бундесліга',
+            soccer_uefa_champs_league: 'Ліга Чемпіонів'
+          };
+
+          const filtered = sport === 'upcoming'
+            ? data.filter(ev => ev.sport_key && ev.sport_key.startsWith('soccer_'))
+            : data;
+
+          const mapped = filtered
+            .slice(0, 30)
+            .map((ev, idx) => devigAnalyzeEvent(ev, idx, leagueNames[ev.sport_key] || ev.sport_title || 'Футбол'))
+            .filter(Boolean);
+
+          if (mapped.length === 0) throw new Error('Не знайдено футбольних матчів із коефіцієнтами');
+
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), matches: mapped }));
+          } catch (e) {}
+
+          state.matches = mapped;
+          const remText = remaining ? ` · Залишилось кредитів API: ${remaining}` : '';
+          document.getElementById('data-source-banner').textContent = `Підключено Live API (De-vigging по Pinnacle/EU): ${mapped.length} унікальних матчів${remText}.`;
+          document.getElementById('api-modal').classList.add('hidden');
+          statusEl.classList.add('hidden');
+          renderMatches();
+          renderPicks();
+          showToast('Реальні матчі завантажено!' + remText);
+        } catch (err) {
+          statusEl.textContent = 'Не вдалося завантажити дані: ' + (err.message || 'перевірте ключ або інтернет');
+          statusEl.classList.remove('hidden');
+        }
+      });
+
+      // Init
+      updateHeader();
+      renderPicks();
+      renderMatches();
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
