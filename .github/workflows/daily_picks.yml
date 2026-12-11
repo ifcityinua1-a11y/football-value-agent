@@ -24,4 +24,4 @@ jobs:
           FOOTBALLDATA_KEY: ${{ secrets.FOOTBALLDATA_KEY }}
         run: python value_enhancer.py --sport upcoming --export daily_picks.json
       - name: Commit daily_picks.json
-        run: git config user.name "github-actions[bot]" && git config user.email "github-actions[bot]@users.noreply.github.com" && git add daily_picks.json data/clv_log.csv && (git diff --staged --quiet || (git commit -m "Update daily picks" && git push))
+        run: git config user.name "github-actions[bot]" && git config user.email "github-actions[bot]@users.noreply.github.com" && git add daily_picks.json && (git diff --staged --quiet || (git commit -m "Update daily picks" && git push))
