@@ -1,0 +1,612 @@
+{
+  "generated_at": "2026-12-11T19:11:55+00:00",
+  "picks_count": 2,
+  "matches": [
+    {
+      "id": 3000,
+      "league": "Bundesliga 2 - Germany",
+      "time": "17:30",
+      "home": "Arminia Bielefeld",
+      "away": "1. FC Kaiserslautern",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (1. FC Kaiserslautern) @ Matchbook",
+          "odds": 70.0,
+          "modelProb": 0.0353
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Arminia Bielefeld) @ Pinnacle",
+          "odds": 1.23,
+          "modelProb": 0.7749
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Matchbook",
+          "odds": 7.2,
+          "modelProb": 0.1899
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 3.5 @ Matchbook",
+          "odds": 2.54,
+          "modelProb": 0.5078
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 3.5 @ Pinnacle",
+          "odds": 1.96,
+          "modelProb": 0.4922
+        }
+      ]
+    },
+    {
+      "id": 3001,
+      "league": "Bundesliga 2 - Germany",
+      "time": "17:30",
+      "home": "1. FC Magdeburg",
+      "away": "1. FC Nürnberg",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (1. FC Magdeburg) @ Matchbook",
+          "odds": 5.9,
+          "modelProb": 0.2773
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (1. FC Nürnberg) @ Matchbook",
+          "odds": 8.0,
+          "modelProb": 0.1928
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Pinnacle",
+          "odds": 1.79,
+          "modelProb": 0.5299
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 0.5 @ Matchbook",
+          "odds": 2.7,
+          "modelProb": 0.5245
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 0.5 @ Pinnacle",
+          "odds": 2.03,
+          "modelProb": 0.4755
+        }
+      ]
+    },
+    {
+      "id": 3002,
+      "league": "Frauen-Bundesliga",
+      "time": "17:30",
+      "home": "Bayern Munich",
+      "away": "1. FC Nürnberg",
+      "markets": [
+        {
+          "type": "Тотал",
+          "pick": "ТБ 4.0 @ Pinnacle",
+          "odds": 1.81,
+          "modelProb": 0.5134
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 4.0 @ Pinnacle",
+          "odds": 1.91,
+          "modelProb": 0.4866
+        }
+      ]
+    },
+    {
+      "id": 3003,
+      "league": "Saudi Pro League",
+      "time": "17:30",
+      "home": "Al-Ittihad",
+      "away": "Al-Ahli",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Al-Ahli) @ Winamax (DE)",
+          "odds": 2.7,
+          "modelProb": 0.6881
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Al-Ittihad) @ Unibet (FR)",
+          "odds": 14.5,
+          "modelProb": 0.0756
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Pinnacle",
+          "odds": 3.96,
+          "modelProb": 0.2363
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 1.75 @ Pinnacle",
+          "odds": 1.93,
+          "modelProb": 0.4974
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 1.75 @ Pinnacle",
+          "odds": 1.91,
+          "modelProb": 0.5026
+        }
+      ]
+    },
+    {
+      "id": 3004,
+      "league": "3. Liga - Germany",
+      "time": "17:59",
+      "home": "FC Viktoria Köln 1904",
+      "away": "Fortuna Düsseldorf",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (FC Viktoria Köln 1904) @ Betfair",
+          "odds": 2.66,
+          "modelProb": 0.3616
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Fortuna Düsseldorf) @ Tipico",
+          "odds": 4.3,
+          "modelProb": 0.2347
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Betfair",
+          "odds": 2.54,
+          "modelProb": 0.4037
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 1.25 @ Pinnacle",
+          "odds": 2.01,
+          "modelProb": 0.4766
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 1.25 @ Pinnacle",
+          "odds": 1.83,
+          "modelProb": 0.5234
+        }
+      ]
+    },
+    {
+      "id": 3005,
+      "league": "Austrian Football Bundesliga",
+      "time": "18:30",
+      "home": "Austria Lustenau",
+      "away": "Hartberg",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Austria Lustenau) @ Betfair",
+          "odds": 46.0,
+          "modelProb": 0.0943
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Hartberg) @ Pinnacle",
+          "odds": 1.32,
+          "modelProb": 0.715
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Matchbook",
+          "odds": 14.0,
+          "modelProb": 0.1907
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 3.25 @ Pinnacle",
+          "odds": 2.08,
+          "modelProb": 0.4625
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 3.25 @ Pinnacle",
+          "odds": 1.79,
+          "modelProb": 0.5375
+        }
+      ]
+    },
+    {
+      "id": 3006,
+      "league": "Ligue 2 - France",
+      "time": "19:00",
+      "home": "Nantes",
+      "away": "Annecy FC",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Annecy FC) @ Matchbook",
+          "odds": 6.0,
+          "modelProb": 0.1637
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Nantes) @ Betfair",
+          "odds": 1.72,
+          "modelProb": 0.5862
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Betfair",
+          "odds": 3.9,
+          "modelProb": 0.2501
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 2.5 @ Matchbook",
+          "odds": 2.26,
+          "modelProb": 0.5247
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 2.5 @ Pinnacle",
+          "odds": 2.02,
+          "modelProb": 0.4753
+        }
+      ]
+    },
+    {
+      "id": 3007,
+      "league": "Ligue 2 - France",
+      "time": "19:00",
+      "home": "Boulogne",
+      "away": "Rodez AF",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Boulogne) @ 1xBet",
+          "odds": 2.26,
+          "modelProb": 0.4171
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Rodez AF) @ Betfair",
+          "odds": 7.6,
+          "modelProb": 0.2942
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Betfair",
+          "odds": 4.9,
+          "modelProb": 0.2887
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 2.5 @ Pinnacle",
+          "odds": 1.98,
+          "modelProb": 0.4844
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 2.5 @ BetOnline.ag",
+          "odds": 1.96,
+          "modelProb": 0.5156
+        }
+      ]
+    },
+    {
+      "id": 3008,
+      "league": "Ligue 2 - France",
+      "time": "19:00",
+      "home": "Nancy",
+      "away": "Clermont",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Clermont) @ Pinnacle",
+          "odds": 9.23,
+          "modelProb": 0.1019
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Nancy) @ Matchbook",
+          "odds": 1.55,
+          "modelProb": 0.658
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ BetOnline.ag",
+          "odds": 4.35,
+          "modelProb": 0.24
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 2.25 @ Pinnacle",
+          "odds": 1.82,
+          "modelProb": 0.5273
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 2.25 @ Pinnacle",
+          "odds": 2.03,
+          "modelProb": 0.4727
+        }
+      ]
+    },
+    {
+      "id": 3009,
+      "league": "Ligue 2 - France",
+      "time": "19:00",
+      "home": "Guingamp",
+      "away": "Dijon",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Dijon) @ Matchbook",
+          "odds": 3.2,
+          "modelProb": 0.3214
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Guingamp) @ BetOnline.ag",
+          "odds": 2.47,
+          "modelProb": 0.401
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Betfair",
+          "odds": 3.5,
+          "modelProb": 0.2776
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 2.75 @ Pinnacle",
+          "odds": 1.86,
+          "modelProb": 0.5156
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 2.75 @ Pinnacle",
+          "odds": 1.98,
+          "modelProb": 0.4844
+        }
+      ]
+    },
+    {
+      "id": 3010,
+      "league": "Ligue 2 - France",
+      "time": "19:00",
+      "home": "Stade Lavallois",
+      "away": "USL Dunkerque",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Stade Lavallois) @ Pinnacle",
+          "odds": 2.46,
+          "modelProb": 0.3812
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (USL Dunkerque) @ Matchbook",
+          "odds": 7.2,
+          "modelProb": 0.3337
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Matchbook",
+          "odds": 4.8,
+          "modelProb": 0.285
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 2.5 @ 1xBet",
+          "odds": 1.97,
+          "modelProb": 0.5117
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 2.5 @ Pinnacle",
+          "odds": 1.97,
+          "modelProb": 0.4883
+        }
+      ]
+    },
+    {
+      "id": 3011,
+      "league": "La Liga 2 - Spain",
+      "time": "19:30",
+      "home": "Almería",
+      "away": "Albacete",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Albacete) @ BetAnything",
+          "odds": 4.45,
+          "modelProb": 0.2291
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Almería) @ Betfair",
+          "odds": 1.94,
+          "modelProb": 0.5144
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ BetAnything",
+          "odds": 4.01,
+          "modelProb": 0.2565
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 2.5 @ Pinnacle",
+          "odds": 1.85,
+          "modelProb": 0.5256
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 2.5 @ Unibet (SE)",
+          "odds": 2.08,
+          "modelProb": 0.4744
+        }
+      ]
+    },
+    {
+      "id": 3012,
+      "league": "Bundesliga - Germany",
+      "time": "19:30",
+      "home": "Hamburger SV",
+      "away": "FC Schalke 04",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (FC Schalke 04) @ 1xBet",
+          "odds": 3.42,
+          "modelProb": 0.2911
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Hamburger SV) @ Betfair",
+          "odds": 2.26,
+          "modelProb": 0.4373
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.71,
+          "modelProb": 0.2716
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 2.75 @ Pinnacle",
+          "odds": 1.91,
+          "modelProb": 0.5115
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 2.75 @ Pinnacle",
+          "odds": 2.0,
+          "modelProb": 0.4885
+        }
+      ]
+    },
+    {
+      "id": 3013,
+      "league": "Ekstraklasa - Poland",
+      "time": "19:30",
+      "home": "Legia Warszawa",
+      "away": "Pogoń Szczecin",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Legia Warszawa) @ Betfair",
+          "odds": 1.91,
+          "modelProb": 0.513
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Pogoń Szczecin) @ Betfair",
+          "odds": 4.7,
+          "modelProb": 0.2227
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Betfair",
+          "odds": 3.75,
+          "modelProb": 0.2642
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 2.5 @ Pinnacle",
+          "odds": 2.04,
+          "modelProb": 0.4729
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 2.5 @ BetOnline.ag",
+          "odds": 1.89,
+          "modelProb": 0.5271
+        }
+      ]
+    },
+    {
+      "id": 3014,
+      "league": "Ligue 1 - France",
+      "time": "19:45",
+      "home": "Auxerre",
+      "away": "Toulouse",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Auxerre) @ 1xBet",
+          "odds": 4.37,
+          "modelProb": 0.2299
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Toulouse) @ Betfair",
+          "odds": 1.99,
+          "modelProb": 0.5051
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.9,
+          "modelProb": 0.2649
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 2.75 @ Pinnacle",
+          "odds": 2.12,
+          "modelProb": 0.4606
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 2.75 @ Pinnacle",
+          "odds": 1.81,
+          "modelProb": 0.5394
+        }
+      ]
+    },
+    {
+      "id": 3015,
+      "league": "Serie A - Italy",
+      "time": "19:45",
+      "home": "Udinese",
+      "away": "Frosinone",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Frosinone) @ Betfair",
+          "odds": 2.52,
+          "modelProb": 0.3938
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Udinese) @ BetAnything",
+          "odds": 3.16,
+          "modelProb": 0.3356
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ BetAnything",
+          "odds": 3.9,
+          "modelProb": 0.2705
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТБ 3.0 @ Pinnacle",
+          "odds": 2.0,
+          "modelProb": 0.4885
+        },
+        {
+          "type": "Тотал",
+          "pick": "ТМ 3.0 @ BetAnything",
+          "odds": 2.08,
+          "modelProb": 0.5115
+        }
+      ]
+    }
+  ]
+}
