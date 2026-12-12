@@ -83,7 +83,6 @@ def fetch_odds_api_top15(force: bool = False) -> List[Dict[str, Any]]:
 
     all_events: List[Dict[str, Any]] = []
     for sport in TOP_15_LEAGUES:
-        # 1 кредит за лігу (тільки h2h)
         url = f"https://api.the-odds-api.com/v4/sports/{urllib.parse.quote(sport)}/odds/?apiKey={urllib.parse.quote(api_key)}&regions=eu&markets=h2h&oddsFormat=decimal"
         try:
             data, headers, from_cache = cached_get_json("odds_api", url, ttl_seconds=43200, force=force)
@@ -105,7 +104,7 @@ def fetch_sharpapi_all(force: bool = False) -> List[Dict[str, Any]]:
     try:
         data, _, from_cache = cached_get_json("sharpapi", url, headers=headers, ttl_seconds=21600, force=force)
         items = data.get("data", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
-        print(f"[SharpAPI] {'КЕШ' if from_cache else 'LIVE'} | Отримано подій: {len(items)}")
+        print(f"[SharpAPI] {'КЕШ' if from_cache else 'LIVE'} | Подій: {len(items)}")
         return items
     except Exception as exc:
         print(f"[SharpAPI] Попередження: {exc}")
@@ -121,7 +120,7 @@ def analyze_all(odds_events: List[Dict[str, Any]], sharp_events: List[Dict[str, 
         commence_raw = ev.get("commence_time", "")
         try:
             commence_dt = datetime.fromisoformat(commence_raw.replace("Z", "+00:00"))
-            if commence_dt <= now_utc + timedelta(minutes=10):
+            if commence_dt <= now_utc + timedelta(minutes=10) or commence_dt > now_utc + timedelta(hours=24):
                 continue
         except Exception:
             continue
@@ -181,12 +180,12 @@ def analyze_all(odds_events: List[Dict[str, Any]], sharp_events: List[Dict[str, 
                 "id": 3000 + idx,
                 "league": ev.get("sport_title", "Футбол"),
                 "time": kyiv_dt.strftime("%d.%m %H:%M"),
+                "sort_ts": commence_dt.timestamp(),
                 "home": home,
                 "away": away,
                 "markets": filtered_markets,
             })
 
-    # Додаємо решту ліг із SharpAPI, якщо вони не перетинаються з топ-15
     for s_idx, sev in enumerate(sharp_events):
         home = str(sev.get("home_team", "")).strip()
         away = str(sev.get("away_team", "")).strip()
@@ -214,11 +213,13 @@ def analyze_all(odds_events: List[Dict[str, Any]], sharp_events: List[Dict[str, 
                 "id": 6000 + s_idx,
                 "league": str(sev.get("league", "Інша ліга")),
                 "time": str(sev.get("start_time", "Сьогодні"))[:16],
+                "sort_ts": now_utc.timestamp() + 3600,
                 "home": home,
                 "away": away,
                 "markets": mkts,
             })
 
+    web_matches.sort(key=lambda m: m.get("sort_ts", 0))
     return web_matches[:30]
 
 
