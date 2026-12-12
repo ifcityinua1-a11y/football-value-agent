@@ -264,5 +264,5 @@ def main() -> None:
     print(f"[EXPORT] Збережено {len(web_matches)} прематч-матчів у {args.export}")
 
 
-if _name_ == "_main_":
-    main()
+
+main()
