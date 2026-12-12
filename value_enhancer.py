@@ -1,36 +1,27 @@
-"""
-value_enhancer.py — Модуль підвищення точності прогнозів для football-value-agent.
-
-Поєднує 3 джерела даних із жорстким дисковим кешуванням (економія лімітів):
-1. The Odds API (Pinnacle / EU лінії, de-vigging, пошук найкращого коефіцієнта)
-2. API-Football (розклад/травми на дату)
-3. FootballData.io (зовнішні ML-ймовірності для крос-перевірки)
-
-Експортує готові прогнози у daily_picks.json для веб-додатку (index.html)
-та веде журнал CLV у data/clv_log.csv.
-"""
-
-from __future__ import annotations
+from _future_ import annotations
 
 import argparse
 import csv
 import hashlib
 import json
 import os
+import statistics
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 CACHE_DIR = Path("data/api_cache")
 CLV_LOG_PATH = Path("data/clv_log.csv")
 
-EDGE_MIN = 0.05   # Мінімальна перевага +5%
-EDGE_MAX = 0.15   # Верхня межа +15% (вище — імовірна неврахована новина/травма)
-DISAGREE_MAX = 0.12
+EDGE_MIN = 0.01   # Мінімальна перевага +1%
+EDGE_MAX = 0.15   # Верхня межа +15% (відсікає помилки/спайки)
+MIN_ODDS = 1.25
+MAX_ODDS = 4.50
+EXCHANGE_KEYS = {"betfair_ex_eu", "matchbook", "smarkets", "betsson"}
 
 
 def load_env_file(env_path: Path = Path(".env")) -> None:
@@ -88,11 +79,11 @@ def cached_get_json(
 
 
 def devig_outcomes(outcomes: List[Dict[str, Any]]) -> Dict[str, float]:
-    inv = {o["name"]: 1.0 / max(1.01, float(o["price"])) for o in outcomes}
+    inv = {f"{o['name']}|{o.get('point', '')}": 1.0 / max(1.01, float(o["price"])) for o in outcomes}
     total = sum(inv.values())
     if total <= 0:
         return {}
-    return {name: p / total for name, p in inv.items()}
+    return {k: p / total for k, p in inv.items()}
 
 
 def fetch_odds_api(sport: str = "upcoming", force: bool = False) -> List[Dict[str, Any]]:
@@ -113,23 +104,6 @@ def fetch_odds_api(sport: str = "upcoming", force: bool = False) -> List[Dict[st
     return data if isinstance(data, list) else []
 
 
-def fetch_api_football_fixtures(date_str: str, force: bool = False) -> int:
-    api_key = os.getenv("API_FOOTBALL_KEY", "").strip()
-    if not api_key:
-        return 0
-    url = f"https://v3.football.api-sports.io/fixtures?date={urllib.parse.quote(date_str)}"
-    try:
-        data, _, from_cache = cached_get_json(
-            "api_football_fix", url, headers={"x-apisports-key": api_key}, ttl_seconds=21600, force=force
-        )
-        count = len(data.get("response", [])) if isinstance(data, dict) else 0
-        print(f"[API-Football] Розклад ({'КЕШ' if from_cache else 'LIVE'}): {count} матчів")
-        return count
-    except Exception as exc:
-        print(f"[API-Football] Попередження: {exc}")
-        return 0
-
-
 def fetch_footballdata_predictions(force: bool = False) -> Dict[str, Dict[str, float]]:
     token = os.getenv("FOOTBALLDATA_KEY", "").strip()
     if not token:
@@ -137,10 +111,8 @@ def fetch_footballdata_predictions(force: bool = False) -> Dict[str, Dict[str, f
     url = "https://footballdata.io/api/v2/predictions"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     try:
-        data, _, from_cache = cached_get_json("footballdata", url, headers=headers, ttl_seconds=43200, force=force)
-        print(f"[FootballData.io] Прогнози ({'КЕШ' if from_cache else 'LIVE'})")
-    except Exception as exc:
-        print(f"[FootballData.io] Попередження: {exc}")
+        data, _, _ = cached_get_json("footballdata", url, headers=headers, ttl_seconds=43200, force=force)
+    except Exception:
         return {}
 
     preds: Dict[str, Dict[str, float]] = {}
@@ -162,101 +134,108 @@ def analyze_matches(
     odds_events: List[Dict[str, Any]],
     fd_preds: Dict[str, Dict[str, float]],
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """Повертає (picks_summary, web_matches_json) — суворо 1 найкращий прогноз на 1 матч."""
     best_picks: List[Dict[str, Any]] = []
     web_matches: List[Dict[str, Any]] = []
+    now_utc = datetime.now(timezone.utc)
 
     for idx, ev in enumerate(odds_events):
+        commence_raw = ev.get("commence_time", "")
+        try:
+            commence_dt = datetime.fromisoformat(commence_raw.replace("Z", "+00:00"))
+            # Беремо лише майбутні матчі (до старту мінімум 10 хвилин)
+            if commence_dt <= now_utc + timedelta(minutes=10):
+                continue
+        except Exception:
+            continue
+
         bms = ev.get("bookmakers") or []
-        if not bms:
+        # Ігноруємо біржі ставок для чистоти прематч-ліній
+        classic_bms = [b for b in bms if b.get("key") not in EXCHANGE_KEYS]
+        if len(classic_bms) < 2:
+            classic_bms = bms
+        if not classic_bms:
             continue
 
         home = ev.get("home_team", "")
         away = ev.get("away_team", "")
-        match_key = f"{home.lower()} vs {away.lower()}"
-        sharp = (
-            next((b for b in bms if b.get("key") == "pinnacle"), None)
-            or next((b for b in bms if b.get("key") == "betfair_ex_eu"), None)
-            or bms[0]
-        )
-
-        ext_p = fd_preds.get(match_key)
-        all_markets_for_web: List[Dict[str, Any]] = []
+        ext_p = fd_preds.get(f"{home.lower()} vs {away.lower()}")
+        filtered_markets_for_web: List[Dict[str, Any]] = []
         best_for_match: Optional[Dict[str, Any]] = None
 
         for market_key, ua_type in (("h2h", "1X2"), ("totals", "Тотал")):
-            sharp_m = next((m for m in sharp.get("markets", []) if m.get("key") == market_key), None)
-            if not sharp_m:
-                continue
-            fair_map = devig_outcomes(sharp_m.get("outcomes", []))
-            for o in sharp_m.get("outcomes", []):
-                o_name = o["name"]
-                sharp_prob = fair_map.get(o_name, 0.0)
-                if sharp_prob <= 0:
+            # Збираємо de-vigged ймовірності по всіх класичних букмекерах і беремо медіану
+            prob_samples: Dict[str, List[float]] = {}
+            best_offer: Dict[str, Tuple[float, str, Dict[str, Any]]] = {}
+
+            for bm in classic_bms:
+                bm_m = next((m for m in bm.get("markets", []) if m.get("key") == market_key), None)
+                if not bm_m:
+                    continue
+                outcomes = bm_m.get("outcomes", [])
+                fair_map = devig_outcomes(outcomes)
+                for o in outcomes:
+                    k = f"{o['name']}|{o.get('point', '')}"
+                    price = float(o.get("price", 0))
+                    if k in fair_map:
+                        prob_samples.setdefault(k, []).append(fair_map[k])
+                    if k not in best_offer or price > best_offer[k][0]:
+                        best_offer[k] = (price, bm.get("title", ""), o)
+
+            for k, samples in prob_samples.items():
+                if len(samples) < 2 or k not in best_offer:
+                    continue
+                consensus_prob = statistics.median(samples)
+                best_odds, best_book, o_obj = best_offer[k]
+                if not (MIN_ODDS <= best_odds <= MAX_ODDS):
                     continue
 
+                o_name = o_obj["name"]
                 if market_key == "h2h":
                     code = "X" if o_name == "Draw" else ("1" if o_name == home else "2")
-                    weights = [(sharp_prob, 0.70)]
                     if ext_p and ext_p.get(code, 0) > 0:
-                        weights.append((ext_p[code], 0.30))
-                    w_sum = sum(w for _, w in weights)
-                    model_prob = sum(p * w for p, w in weights) / w_sum
+                        model_prob = 0.75 * consensus_prob + 0.25 * ext_p[code]
+                    else:
+                        model_prob = consensus_prob
                     label = "Х (Нічия)" if o_name == "Draw" else (f"П1 ({home})" if o_name == home else f"П2 ({away})")
                 else:
-                    model_prob = sharp_prob
-                    point = o.get("point", 2.5)
+                    model_prob = consensus_prob
+                    point = o_obj.get("point", 2.5)
                     label = f"ТБ {point}" if o_name == "Over" else f"ТМ {point}"
 
-                best_odds = float(o.get("price", 0))
-                best_book = sharp.get("title", "")
-                for bm in bms:
-                    bm_m = next((m for m in bm.get("markets", []) if m.get("key") == market_key), None)
-                    if not bm_m:
-                        continue
-                    for bo in bm_m.get("outcomes", []):
-                        if bo.get("name") == o_name and bo.get("point") == o.get("point"):
-                            if float(bo.get("price", 0)) > best_odds:
-                                best_odds = float(bo["price"])
-                                best_book = bm.get("title", "")
-
-                if best_odds <= 1.01:
+                edge = model_prob * best_odds - 1.0
+                if not (EDGE_MIN <= edge <= EDGE_MAX):
                     continue
 
-                all_markets_for_web.append({
+                filtered_markets_for_web.append({
                     "type": ua_type,
                     "pick": f"{label} @ {best_book}",
                     "odds": round(best_odds, 2),
                     "modelProb": round(model_prob, 4),
                 })
 
-                edge = model_prob * best_odds - 1.0
-                disagree = abs(model_prob - sharp_prob)
-                if EDGE_MIN <= edge <= EDGE_MAX and disagree <= DISAGREE_MAX:
-                    cand = {
-                        "commence_time": ev.get("commence_time"),
-                        "league": ev.get("sport_title", ""),
-                        "match": f"{home} — {away}",
-                        "pick": f"{ua_type}: {label}",
-                        "best_odds": round(best_odds, 2),
-                        "bookmaker": best_book,
-                        "model_prob": round(model_prob, 4),
-                        "sharp_prob": round(sharp_prob, 4),
-                        "edge_pct": round(edge * 100, 2),
-                    }
-                    if best_for_match is None or cand["edge_pct"] > best_for_match["edge_pct"]:
-                        best_for_match = cand
+                cand = {
+                    "commence_time": commence_raw,
+                    "league": ev.get("sport_title", ""),
+                    "match": f"{home} — {away}",
+                    "pick": f"{ua_type}: {label}",
+                    "best_odds": round(best_odds, 2),
+                    "bookmaker": best_book,
+                    "model_prob": round(model_prob, 4),
+                    "sharp_prob": round(consensus_prob, 4),
+                    "edge_pct": round(edge * 100, 2),
+                }
+                if best_for_match is None or cand["edge_pct"] > best_for_match["edge_pct"]:
+                    best_for_match = cand
 
-        if all_markets_for_web:
-            dt_raw = ev.get("commence_time", "")
-            time_str = dt_raw[11:16] if len(dt_raw) >= 16 else "20:00"
+        if filtered_markets_for_web:
+            kyiv_dt = commence_dt.astimezone(timezone(timedelta(hours=2)))
             web_matches.append({
                 "id": 3000 + idx,
                 "league": ev.get("sport_title", "Футбол"),
-                "time": time_str,
+                "time": kyiv_dt.strftime("%d.%m %H:%M"),
                 "home": home,
                 "away": away,
-                "markets": all_markets_for_web,
+                "markets": filtered_markets_for_web,
             })
 
         if best_for_match:
@@ -266,31 +245,15 @@ def analyze_matches(
     return best_picks[:30], web_matches[:30]
 
 
-def log_clv_snapshot(picks: List[Dict[str, Any]], phase: str = "open") -> None:
-    CLV_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    exists = CLV_LOG_PATH.exists()
-    with CLV_LOG_PATH.open("a", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        if not exists:
-            writer.writerow(["ts_utc", "phase", "match", "pick", "odds", "sharp_prob", "edge_pct"])
-        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        for p in picks:
-            writer.writerow([now, phase, p["match"], p["pick"], p["best_odds"], p["sharp_prob"], p["edge_pct"]])
-    print(f"[CLV] Записано {len(picks)} сигналів ({phase}) у {CLV_LOG_PATH}")
-
-
 def main() -> None:
     load_env_file()
     parser = argparse.ArgumentParser(description="Value Enhancer для football-value-agent")
-    parser.add_argument("--sport", default="upcoming", help="Ключ ліги The Odds API або 'upcoming'")
-    parser.add_argument("--force", action="store_true", help="Ігнорувати локальний кеш")
-    parser.add_argument("--phase", choices=["open", "close"], default="open", help="Зріз для CLV-журналу")
-    parser.add_argument("--export", default="daily_picks.json", help="Шлях для експорту JSON для веб-додатку")
+    parser.add_argument("--sport", default="upcoming")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--export", default="daily_picks.json")
     args = parser.parse_args()
 
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     odds_events = fetch_odds_api(sport=args.sport, force=args.force)
-    _ = fetch_api_football_fixtures(today_str, force=args.force)
     fd_preds = fetch_footballdata_predictions(force=args.force)
 
     picks, web_matches = analyze_matches(odds_events, fd_preds)
@@ -300,11 +263,8 @@ def main() -> None:
         "matches": web_matches,
     }
     Path(args.export).write_text(json.dumps(export_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[EXPORT] Збережено {len(web_matches)} матчів у {args.export}")
-
-    if picks:
-        log_clv_snapshot(picks, phase=args.phase)
+    print(f"[EXPORT] Збережено {len(web_matches)} прематч-матчів у {args.export}")
 
 
-if __name__ == "__main__":
+if _name_ == "_main_":
     main()
