@@ -1,11 +1,374 @@
 {
-  "generated_at": "2026-12-12T18:21:26+00:00",
+  "generated_at": "2026-12-12T18:29:32+00:00",
   "picks_count": 30,
   "matches": [
+    {
+      "id": 3051,
+      "league": "Serie A - Italy",
+      "time": "12.12 21:45",
+      "sort_ts": 1797104700.0,
+      "home": "Como",
+      "away": "Bologna",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Como) @ Coolbet",
+          "odds": 1.63,
+          "modelProb": 0.6029
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 4.21,
+          "modelProb": 0.2341
+        }
+      ]
+    },
+    {
+      "id": 3081,
+      "league": "Ligue 1 - France",
+      "time": "12.12 21:45",
+      "sort_ts": 1797104700.0,
+      "home": "Angers",
+      "away": "Strasbourg",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Angers) @ Pinnacle",
+          "odds": 4.05,
+          "modelProb": 0.2445
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Strasbourg) @ 1xBet",
+          "odds": 2.01,
+          "modelProb": 0.4901
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Coolbet",
+          "odds": 3.8,
+          "modelProb": 0.265
+        }
+      ]
+    },
+    {
+      "id": 3082,
+      "league": "Ligue 1 - France",
+      "time": "12.12 21:45",
+      "sort_ts": 1797104700.0,
+      "home": "Brest",
+      "away": "Troyes",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Brest) @ 1xBet",
+          "odds": 1.86,
+          "modelProb": 0.5325
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 4.03,
+          "modelProb": 0.2477
+        }
+      ]
+    },
+    {
+      "id": 3083,
+      "league": "Ligue 1 - France",
+      "time": "12.12 21:45",
+      "sort_ts": 1797104700.0,
+      "home": "Le Havre",
+      "away": "Le Mans FC",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Le Havre) @ Pinnacle",
+          "odds": 2.85,
+          "modelProb": 0.3498
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Le Mans FC) @ 1xBet",
+          "odds": 2.82,
+          "modelProb": 0.3645
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (SE)",
+          "odds": 3.5,
+          "modelProb": 0.2905
+        }
+      ]
+    },
+    {
+      "id": 3084,
+      "league": "Ligue 1 - France",
+      "time": "12.12 21:45",
+      "sort_ts": 1797104700.0,
+      "home": "Nice",
+      "away": "RC Lens",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Nice) @ GTbets",
+          "odds": 2.43,
+          "modelProb": 0.409
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (RC Lens) @ Pinnacle",
+          "odds": 3.02,
+          "modelProb": 0.3266
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.75,
+          "modelProb": 0.2648
+        }
+      ]
+    },
+    {
+      "id": 3176,
+      "league": "Belgium First Div",
+      "time": "12.12 21:45",
+      "sort_ts": 1797104700.0,
+      "home": "SK Beveren",
+      "away": "Cercle Brugge KSV",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Cercle Brugge KSV) @ BetAnything",
+          "odds": 2.76,
+          "modelProb": 0.3604
+        }
+      ]
+    },
+    {
+      "id": 3152,
+      "league": "Dutch Eredivisie",
+      "time": "12.12 22:00",
+      "sort_ts": 1797105600.0,
+      "home": "FC Zwolle",
+      "away": "Excelsior",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Excelsior) @ Unibet (NL)",
+          "odds": 3.15,
+          "modelProb": 0.3276
+        }
+      ]
+    },
+    {
+      "id": 3168,
+      "league": "Primeira Liga - Portugal",
+      "time": "12.12 22:30",
+      "sort_ts": 1797107400.0,
+      "home": "Gil Vicente",
+      "away": "Sporting Lisbon",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Pinnacle",
+          "odds": 3.93,
+          "modelProb": 0.2548
+        }
+      ]
+    },
+    {
+      "id": 3185,
+      "league": "Turkey Super League",
+      "time": "13.12 12:30",
+      "sort_ts": 1797157800.0,
+      "home": "Kocaelispor",
+      "away": "Genclerbirligi SK",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.96,
+          "modelProb": 0.2545
+        }
+      ]
+    },
+    {
+      "id": 3197,
+      "league": "Ekstraklasa - Poland",
+      "time": "13.12 13:15",
+      "sort_ts": 1797160500.0,
+      "home": "Korona Kielce",
+      "away": "Jagiellonia Białystok",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Jagiellonia Białystok) @ Pinnacle",
+          "odds": 3.22,
+          "modelProb": 0.3082
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Coolbet",
+          "odds": 3.75,
+          "modelProb": 0.2621
+        }
+      ]
+    },
+    {
+      "id": 3052,
+      "league": "Serie A - Italy",
+      "time": "13.12 13:30",
+      "sort_ts": 1797161400.0,
+      "home": "Lazio",
+      "away": "AS Roma",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Lazio) @ 1xBet",
+          "odds": 3.67,
+          "modelProb": 0.2764
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (SE)",
+          "odds": 3.9,
+          "modelProb": 0.2631
+        }
+      ]
+    },
+    {
+      "id": 3178,
+      "league": "Belgium First Div",
+      "time": "13.12 14:30",
+      "sort_ts": 1797165000.0,
+      "home": "Anderlecht",
+      "away": "Charleroi",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Anderlecht) @ BetOnline.ag",
+          "odds": 2.0,
+          "modelProb": 0.5039
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Charleroi) @ 1xBet",
+          "odds": 4.21,
+          "modelProb": 0.2359
+        }
+      ]
+    },
+    {
+      "id": 3035,
+      "league": "La Liga - Spain",
+      "time": "13.12 15:00",
+      "sort_ts": 1797166800.0,
+      "home": "Atlético Madrid",
+      "away": "Valencia",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Atlético Madrid) @ 1xBet",
+          "odds": 1.4,
+          "modelProb": 0.7048
+        }
+      ]
+    },
+    {
+      "id": 3186,
+      "league": "Turkey Super League",
+      "time": "13.12 15:00",
+      "sort_ts": 1797166800.0,
+      "home": "Çaykur Rizespor",
+      "away": "Basaksehir",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 4.08,
+          "modelProb": 0.2465
+        }
+      ]
+    },
+    {
+      "id": 3187,
+      "league": "Turkey Super League",
+      "time": "13.12 15:00",
+      "sort_ts": 1797166800.0,
+      "home": "Goztepe",
+      "away": "Torku Konyaspor",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Torku Konyaspor) @ Pinnacle",
+          "odds": 4.16,
+          "modelProb": 0.2446
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.7,
+          "modelProb": 0.2674
+        }
+      ]
+    },
+    {
+      "id": 3154,
+      "league": "Dutch Eredivisie",
+      "time": "13.12 15:30",
+      "sort_ts": 1797168600.0,
+      "home": "Willem II",
+      "away": "ADO Den Haag",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (ADO Den Haag) @ 1xBet",
+          "odds": 2.53,
+          "modelProb": 0.3951
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Willem II) @ Unibet (NL)",
+          "odds": 2.95,
+          "modelProb": 0.3384
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (NL)",
+          "odds": 3.8,
+          "modelProb": 0.2649
+        }
+      ]
+    },
+    {
+      "id": 3155,
+      "league": "Dutch Eredivisie",
+      "time": "13.12 15:30",
+      "sort_ts": 1797168600.0,
+      "home": "Groningen",
+      "away": "Feyenoord",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Groningen) @ 1xBet",
+          "odds": 3.51,
+          "modelProb": 0.2858
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (NL)",
+          "odds": 4.25,
+          "modelProb": 0.2362
+        }
+      ]
+    },
     {
       "id": 3001,
       "league": "EPL",
       "time": "13.12 16:00",
+      "sort_ts": 1797170400.0,
       "home": "Arsenal",
       "away": "Bournemouth",
       "markets": [
@@ -27,6 +390,7 @@
       "id": 3002,
       "league": "EPL",
       "time": "13.12 16:00",
+      "sort_ts": 1797170400.0,
       "home": "Brighton and Hove Albion",
       "away": "Everton",
       "markets": [
@@ -42,6 +406,7 @@
       "id": 3003,
       "league": "EPL",
       "time": "13.12 16:00",
+      "sort_ts": 1797170400.0,
       "home": "Sunderland",
       "away": "Nottingham Forest",
       "markets": [
@@ -66,255 +431,10 @@
       ]
     },
     {
-      "id": 3004,
-      "league": "EPL",
-      "time": "13.12 18:30",
-      "home": "Coventry City",
-      "away": "Aston Villa",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Aston Villa) @ 1xBet",
-          "odds": 2.1,
-          "modelProb": 0.476
-        },
-        {
-          "type": "1X2",
-          "pick": "П1 (Coventry City) @ Pinnacle",
-          "odds": 3.99,
-          "modelProb": 0.2584
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (NL)",
-          "odds": 3.7,
-          "modelProb": 0.2669
-        }
-      ]
-    },
-    {
-      "id": 3005,
-      "league": "EPL",
-      "time": "13.12 21:00",
-      "home": "Crystal Palace",
-      "away": "Manchester United",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Crystal Palace) @ BetAnything",
-          "odds": 3.29,
-          "modelProb": 0.3051
-        },
-        {
-          "type": "1X2",
-          "pick": "П2 (Manchester United) @ 1xBet",
-          "odds": 2.22,
-          "modelProb": 0.445
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (SE)",
-          "odds": 3.95,
-          "modelProb": 0.2514
-        }
-      ]
-    },
-    {
-      "id": 3006,
-      "league": "EPL",
-      "time": "14.12 22:00",
-      "home": "Hull City",
-      "away": "Tottenham Hotspur",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (SE)",
-          "odds": 3.9,
-          "modelProb": 0.258
-        }
-      ]
-    },
-    {
-      "id": 3007,
-      "league": "EPL",
-      "time": "19.12 14:30",
-      "home": "Brentford",
-      "away": "Newcastle United",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Newcastle United) @ Unibet (NL)",
-          "odds": 4.0,
-          "modelProb": 0.2532
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (NL)",
-          "odds": 4.25,
-          "modelProb": 0.2389
-        }
-      ]
-    },
-    {
-      "id": 3008,
-      "league": "EPL",
-      "time": "19.12 17:00",
-      "home": "Bournemouth",
-      "away": "Coventry City",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Bournemouth) @ 1xBet",
-          "odds": 1.49,
-          "modelProb": 0.6587
-        }
-      ]
-    },
-    {
-      "id": 3009,
-      "league": "EPL",
-      "time": "19.12 17:00",
-      "home": "Leeds United",
-      "away": "Fulham",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Leeds United) @ 1xBet",
-          "odds": 1.93,
-          "modelProb": 0.5114
-        }
-      ]
-    },
-    {
-      "id": 3011,
-      "league": "EPL",
-      "time": "19.12 19:30",
-      "home": "Liverpool",
-      "away": "Tottenham Hotspur",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Tottenham Hotspur) @ 1xBet",
-          "odds": 4.32,
-          "modelProb": 0.2337
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ 1xBet",
-          "odds": 4.21,
-          "modelProb": 0.2356
-        }
-      ]
-    },
-    {
-      "id": 3013,
-      "league": "EPL",
-      "time": "20.12 16:00",
-      "home": "Sunderland",
-      "away": "Crystal Palace",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Crystal Palace) @ 1xBet",
-          "odds": 3.65,
-          "modelProb": 0.2706
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (NL)",
-          "odds": 3.55,
-          "modelProb": 0.2781
-        }
-      ]
-    },
-    {
-      "id": 3014,
-      "league": "EPL",
-      "time": "20.12 16:00",
-      "home": "Nottingham Forest",
-      "away": "Everton",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Everton) @ Pinnacle",
-          "odds": 3.8,
-          "modelProb": 0.2608
-        },
-        {
-          "type": "1X2",
-          "pick": "П1 (Nottingham Forest) @ 1xBet",
-          "odds": 2.13,
-          "modelProb": 0.4626
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ 1xBet",
-          "odds": 3.58,
-          "modelProb": 0.2767
-        }
-      ]
-    },
-    {
-      "id": 3015,
-      "league": "EPL",
-      "time": "20.12 18:30",
-      "home": "Arsenal",
-      "away": "Manchester United",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Arsenal) @ 1xBet",
-          "odds": 1.53,
-          "modelProb": 0.6438
-        }
-      ]
-    },
-    {
-      "id": 3016,
-      "league": "EPL",
-      "time": "21.12 22:00",
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Aston Villa) @ Tipico",
-          "odds": 3.8,
-          "modelProb": 0.2653
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ 1xBet",
-          "odds": 4.0,
-          "modelProb": 0.2457
-        }
-      ]
-    },
-    {
-      "id": 3017,
-      "league": "EPL",
-      "time": "26.12 14:30",
-      "home": "Aston Villa",
-      "away": "Leeds United",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Aston Villa) @ 1xBet",
-          "odds": 2.58,
-          "modelProb": 0.3877
-        },
-        {
-          "type": "1X2",
-          "pick": "П2 (Leeds United) @ 1xBet",
-          "odds": 2.9,
-          "modelProb": 0.3398
-        }
-      ]
-    },
-    {
-      "id": 3018,
+      "id": 3020,
       "league": "Championship",
       "time": "13.12 16:00",
+      "sort_ts": 1797170400.0,
       "home": "Lincoln City",
       "away": "Norwich City",
       "markets": [
@@ -333,171 +453,60 @@
       ]
     },
     {
-      "id": 3019,
-      "league": "Championship",
-      "time": "18.12 22:00",
-      "home": "West Bromwich Albion",
-      "away": "Sheffield United",
+      "id": 3085,
+      "league": "Ligue 1 - France",
+      "time": "13.12 16:00",
+      "sort_ts": 1797170400.0,
+      "home": "Lorient",
+      "away": "Lille",
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Sheffield United) @ Pinnacle",
-          "odds": 4.24,
-          "modelProb": 0.2488
-        }
-      ]
-    },
-    {
-      "id": 3020,
-      "league": "Championship",
-      "time": "19.12 14:30",
-      "home": "Birmingham City",
-      "away": "West Ham United",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (West Ham United) @ LeoVegas (SE)",
-          "odds": 2.48,
-          "modelProb": 0.3972
-        }
-      ]
-    },
-    {
-      "id": 3021,
-      "league": "Championship",
-      "time": "19.12 14:30",
-      "home": "Watford",
-      "away": "Bolton Wanderers",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Bolton Wanderers) @ LeoVegas (SE)",
-          "odds": 2.85,
-          "modelProb": 0.3592
+          "pick": "П2 (Lille) @ 1xBet",
+          "odds": 2.57,
+          "modelProb": 0.3837
         },
         {
           "type": "1X2",
-          "pick": "П1 (Watford) @ Pinnacle",
-          "odds": 2.68,
-          "modelProb": 0.3787
-        }
-      ]
-    },
-    {
-      "id": 3022,
-      "league": "Championship",
-      "time": "19.12 14:30",
-      "home": "Bristol City",
-      "away": "Cardiff City",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Cardiff City) @ LeoVegas (SE)",
-          "odds": 2.95,
-          "modelProb": 0.3374
+          "pick": "П1 (Lorient) @ LeoVegas (SE)",
+          "odds": 3.25,
+          "modelProb": 0.3148
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ LeoVegas (SE)",
-          "odds": 3.85,
-          "modelProb": 0.256
+          "odds": 3.3,
+          "modelProb": 0.3
         }
       ]
     },
     {
-      "id": 3023,
-      "league": "Championship",
-      "time": "19.12 14:30",
-      "home": "Millwall",
-      "away": "Charlton Athletic",
+      "id": 3069,
+      "league": "Bundesliga - Germany",
+      "time": "13.12 16:30",
+      "sort_ts": 1797172200.0,
+      "home": "FSV Mainz 05",
+      "away": "SC Freiburg",
       "markets": [
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ LeoVegas (SE)",
-          "odds": 4.0,
-          "modelProb": 0.2473
-        }
-      ]
-    },
-    {
-      "id": 3026,
-      "league": "Championship",
-      "time": "19.12 17:00",
-      "home": "Burnley",
-      "away": "Stoke City",
-      "markets": [
+          "pick": "П2 (SC Freiburg) @ 1xBet",
+          "odds": 2.93,
+          "modelProb": 0.3363
+        },
         {
           "type": "1X2",
-          "pick": "П2 (Stoke City) @ LeoVegas (SE)",
-          "odds": 3.05,
-          "modelProb": 0.3366
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.78,
+          "modelProb": 0.267
         }
       ]
     },
     {
-      "id": 3027,
-      "league": "Championship",
-      "time": "19.12 17:00",
-      "home": "Derby County",
-      "away": "Lincoln City",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Lincoln City) @ Nordic Bet",
-          "odds": 3.27,
-          "modelProb": 0.3099
-        }
-      ]
-    },
-    {
-      "id": 3029,
-      "league": "Championship",
-      "time": "19.12 17:00",
-      "home": "Norwich City",
-      "away": "Wolverhampton Wanderers",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Wolverhampton Wanderers) @ LeoVegas (SE)",
-          "odds": 2.38,
-          "modelProb": 0.4304
-        }
-      ]
-    },
-    {
-      "id": 3030,
-      "league": "Championship",
-      "time": "19.12 17:00",
-      "home": "Wrexham AFC",
-      "away": "Queens Park Rangers",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Wrexham AFC) @ LeoVegas (SE)",
-          "odds": 2.6,
-          "modelProb": 0.3844
-        }
-      ]
-    },
-    {
-      "id": 3033,
-      "league": "La Liga - Spain",
-      "time": "13.12 15:00",
-      "home": "Atlético Madrid",
-      "away": "Valencia",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Atlético Madrid) @ 1xBet",
-          "odds": 1.4,
-          "modelProb": 0.7048
-        }
-      ]
-    },
-    {
-      "id": 3034,
+      "id": 3036,
       "league": "La Liga - Spain",
       "time": "13.12 17:15",
+      "sort_ts": 1797174900.0,
       "home": "Deportivo La Coruña",
       "away": "Athletic Bilbao",
       "markets": [
@@ -522,65 +531,128 @@
       ]
     },
     {
-      "id": 3035,
-      "league": "La Liga - Spain",
-      "time": "13.12 19:30",
-      "home": "Real Sociedad",
-      "away": "Getafe",
+      "id": 3169,
+      "league": "Primeira Liga - Portugal",
+      "time": "13.12 17:30",
+      "sort_ts": 1797175800.0,
+      "home": "Casa Pia",
+      "away": "Nacional",
       "markets": [
         {
           "type": "1X2",
-          "pick": "П1 (Real Sociedad) @ 1xBet",
-          "odds": 1.6,
-          "modelProb": 0.6145
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ 1xBet",
-          "odds": 4.42,
-          "modelProb": 0.2244
+          "pick": "П2 (Nacional) @ Pinnacle",
+          "odds": 3.61,
+          "modelProb": 0.2917
         }
       ]
     },
     {
-      "id": 3037,
-      "league": "La Liga - Spain",
-      "time": "14.12 22:00",
-      "home": "Espanyol",
-      "away": "Celta Vigo",
+      "id": 3170,
+      "league": "Primeira Liga - Portugal",
+      "time": "13.12 17:30",
+      "sort_ts": 1797175800.0,
+      "home": "Moreirense FC",
+      "away": "Famalicão",
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Celta Vigo) @ Coolbet",
-          "odds": 3.0,
-          "modelProb": 0.3291
-        },
-        {
-          "type": "1X2",
-          "pick": "П1 (Espanyol) @ 1xBet",
-          "odds": 2.74,
-          "modelProb": 0.3696
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ 1xBet",
-          "odds": 3.38,
-          "modelProb": 0.2979
+          "pick": "П2 (Famalicão) @ Pinnacle",
+          "odds": 2.46,
+          "modelProb": 0.4073
         }
       ]
     },
     {
-      "id": 3038,
-      "league": "La Liga - Spain",
-      "time": "19.12 15:00",
-      "home": "Sevilla",
-      "away": "Real Racing Club de Santander",
+      "id": 3188,
+      "league": "Turkey Super League",
+      "time": "13.12 18:00",
+      "sort_ts": 1797177600.0,
+      "home": "Fenerbahce",
+      "away": "Trabzonspor",
       "markets": [
         {
           "type": "1X2",
-          "pick": "П1 (Sevilla) @ 1xBet",
-          "odds": 1.59,
-          "modelProb": 0.6214
+          "pick": "Х (Нічия) @ Tipico",
+          "odds": 4.4,
+          "modelProb": 0.2276
+        }
+      ]
+    },
+    {
+      "id": 3086,
+      "league": "Ligue 1 - France",
+      "time": "13.12 18:15",
+      "sort_ts": 1797178500.0,
+      "home": "Rennes",
+      "away": "AS Monaco",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (AS Monaco) @ 1xBet",
+          "odds": 2.97,
+          "modelProb": 0.3325
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Rennes) @ 1xBet",
+          "odds": 2.43,
+          "modelProb": 0.4047
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ BetOnline.ag",
+          "odds": 3.82,
+          "modelProb": 0.2619
+        }
+      ]
+    },
+    {
+      "id": 3004,
+      "league": "EPL",
+      "time": "13.12 18:30",
+      "sort_ts": 1797179400.0,
+      "home": "Coventry City",
+      "away": "Aston Villa",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Aston Villa) @ 1xBet",
+          "odds": 2.1,
+          "modelProb": 0.476
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Coventry City) @ Pinnacle",
+          "odds": 3.99,
+          "modelProb": 0.2584
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (NL)",
+          "odds": 3.7,
+          "modelProb": 0.2669
+        }
+      ]
+    },
+    {
+      "id": 3070,
+      "league": "Bundesliga - Germany",
+      "time": "13.12 18:30",
+      "sort_ts": 1797179400.0,
+      "home": "TSG Hoffenheim",
+      "away": "Bayern Munich",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Bayern Munich) @ 1xBet",
+          "odds": 1.86,
+          "modelProb": 0.5312
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (TSG Hoffenheim) @ Unibet (SE)",
+          "odds": 4.2,
+          "modelProb": 0.2492
         }
       ]
     }
