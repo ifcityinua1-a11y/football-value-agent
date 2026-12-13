@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T22:59:18+00:00",
-  "picks_count": 28,
+  "generated_at": "2026-12-13T05:29:29+00:00",
+  "picks_count": 29,
   "matches": [
     {
       "id": 3173,
@@ -13,8 +13,8 @@
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ 1xBet",
-          "odds": 3.96,
-          "modelProb": 0.2546
+          "odds": 3.85,
+          "modelProb": 0.258
         }
       ]
     },
@@ -30,29 +30,13 @@
           "type": "1X2",
           "pick": "П1 (Lazio) @ 1xBet",
           "odds": 3.67,
-          "modelProb": 0.2771
+          "modelProb": 0.2721
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ Unibet (SE)",
           "odds": 3.9,
-          "modelProb": 0.2629
-        }
-      ]
-    },
-    {
-      "id": 3034,
-      "league": "La Liga - Spain",
-      "time": "13.12 15:00",
-      "sort_ts": 1797166800.0,
-      "home": "Atlético Madrid",
-      "away": "Valencia",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Atlético Madrid) @ 1xBet",
-          "odds": 1.4,
-          "modelProb": 0.7047
+          "modelProb": 0.2659
         }
       ]
     },
@@ -66,9 +50,15 @@
       "markets": [
         {
           "type": "1X2",
+          "pick": "П2 (Basaksehir) @ Pinnacle",
+          "odds": 3.16,
+          "modelProb": 0.3185
+        },
+        {
+          "type": "1X2",
           "pick": "Х (Нічия) @ 1xBet",
           "odds": 4.08,
-          "modelProb": 0.2465
+          "modelProb": 0.2477
         }
       ]
     },
@@ -83,14 +73,14 @@
         {
           "type": "1X2",
           "pick": "П2 (Torku Konyaspor) @ Pinnacle",
-          "odds": 4.16,
-          "modelProb": 0.2469
+          "odds": 4.22,
+          "modelProb": 0.2459
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ 1xBet",
           "odds": 3.7,
-          "modelProb": 0.2674
+          "modelProb": 0.2685
         }
       ]
     },
@@ -105,20 +95,14 @@
         {
           "type": "1X2",
           "pick": "П2 (ADO Den Haag) @ Unibet (NL)",
-          "odds": 2.48,
-          "modelProb": 0.4015
+          "odds": 2.5,
+          "modelProb": 0.4058
         },
         {
           "type": "1X2",
-          "pick": "П1 (Willem II) @ Nordic Bet",
-          "odds": 2.95,
-          "modelProb": 0.3328
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (NL)",
-          "odds": 3.75,
-          "modelProb": 0.264
+          "pick": "Х (Нічия) @ Pinnacle",
+          "odds": 3.71,
+          "modelProb": 0.2667
         }
       ]
     },
@@ -132,15 +116,15 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П1 (Groningen) @ 1xBet",
-          "odds": 3.51,
-          "modelProb": 0.283
+          "pick": "П1 (Groningen) @ Unibet (NL)",
+          "odds": 3.45,
+          "modelProb": 0.2931
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ Unibet (NL)",
-          "odds": 4.2,
-          "modelProb": 0.2371
+          "odds": 4.1,
+          "modelProb": 0.2394
         }
       ]
     },
@@ -154,15 +138,9 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П1 (Arsenal) @ 1xBet",
-          "odds": 1.68,
-          "modelProb": 0.5872
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Coolbet",
-          "odds": 4.24,
-          "modelProb": 0.2356
+          "pick": "Х (Нічия) @ Betclic (FR)",
+          "odds": 4.25,
+          "modelProb": 0.236
         }
       ]
     },
@@ -176,9 +154,15 @@
       "markets": [
         {
           "type": "1X2",
+          "pick": "П1 (Brighton and Hove Albion) @ Coolbet",
+          "odds": 1.8,
+          "modelProb": 0.5465
+        },
+        {
+          "type": "1X2",
           "pick": "Х (Нічия) @ 1xBet",
           "odds": 4.16,
-          "modelProb": 0.2423
+          "modelProb": 0.2454
         }
       ]
     },
@@ -192,15 +176,15 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Nottingham Forest) @ BetAnything",
-          "odds": 2.45,
-          "modelProb": 0.4462
+          "pick": "П2 (Nottingham Forest) @ GTbets",
+          "odds": 2.22,
+          "modelProb": 0.4464
         },
         {
           "type": "1X2",
           "pick": "П1 (Sunderland) @ Unibet (NL)",
           "odds": 3.95,
-          "modelProb": 0.2535
+          "modelProb": 0.2511
         },
         {
           "type": "1X2",
@@ -222,13 +206,13 @@
           "type": "1X2",
           "pick": "П1 (Lincoln City) @ LeoVegas (SE)",
           "odds": 3.55,
-          "modelProb": 0.2826
+          "modelProb": 0.2817
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Pinnacle",
+          "pick": "Х (Нічия) @ BetOnline.ag",
           "odds": 3.7,
-          "modelProb": 0.2669
+          "modelProb": 0.2677
         }
       ]
     },
@@ -242,7 +226,7 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Lille) @ Pinnacle",
+          "pick": "П2 (Lille) @ BetOnline.ag",
           "odds": 2.58,
           "modelProb": 0.3837
         },
@@ -250,7 +234,7 @@
           "type": "1X2",
           "pick": "П1 (Lorient) @ LeoVegas (SE)",
           "odds": 3.2,
-          "modelProb": 0.3148
+          "modelProb": 0.3159
         },
         {
           "type": "1X2",
@@ -270,15 +254,21 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (SC Freiburg) @ 1xBet",
-          "odds": 2.93,
-          "modelProb": 0.3407
+          "pick": "П1 (FSV Mainz 05) @ 1xBet",
+          "odds": 2.6,
+          "modelProb": 0.3774
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ 1xBet",
-          "odds": 3.78,
-          "modelProb": 0.2664
+          "pick": "П2 (SC Freiburg) @ 1xBet",
+          "odds": 2.89,
+          "modelProb": 0.3411
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (SE)",
+          "odds": 3.55,
+          "modelProb": 0.2801
         }
       ]
     },
@@ -300,13 +290,13 @@
           "type": "1X2",
           "pick": "П1 (Deportivo La Coruña) @ Unibet (SE)",
           "odds": 3.55,
-          "modelProb": 0.2844
+          "modelProb": 0.2834
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ Unibet (SE)",
           "odds": 3.55,
-          "modelProb": 0.2782
+          "modelProb": 0.2787
         }
       ]
     },
@@ -321,8 +311,8 @@
         {
           "type": "1X2",
           "pick": "П2 (Nacional) @ Pinnacle",
-          "odds": 3.61,
-          "modelProb": 0.2891
+          "odds": 3.59,
+          "modelProb": 0.2812
         }
       ]
     },
@@ -337,8 +327,24 @@
         {
           "type": "1X2",
           "pick": "П2 (Famalicão) @ Pinnacle",
-          "odds": 2.49,
+          "odds": 2.5,
           "modelProb": 0.4018
+        }
+      ]
+    },
+    {
+      "id": 3146,
+      "league": "Dutch Eredivisie",
+      "time": "13.12 17:45",
+      "sort_ts": 1797176700.0,
+      "home": "AZ Alkmaar",
+      "away": "NEC Nijmegen",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (NL)",
+          "odds": 4.5,
+          "modelProb": 0.2183
         }
       ]
     },
@@ -352,15 +358,15 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Trabzonspor) @ Pinnacle",
-          "odds": 4.23,
-          "modelProb": 0.2362
+          "pick": "П2 (Trabzonspor) @ 1xBet",
+          "odds": 4.33,
+          "modelProb": 0.234
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ Pinnacle",
-          "odds": 4.43,
-          "modelProb": 0.2272
+          "odds": 4.4,
+          "modelProb": 0.2274
         }
       ]
     },
@@ -376,19 +382,19 @@
           "type": "1X2",
           "pick": "П2 (AS Monaco) @ 1xBet",
           "odds": 2.97,
-          "modelProb": 0.3323
+          "modelProb": 0.3327
         },
         {
           "type": "1X2",
           "pick": "П1 (Rennes) @ 1xBet",
           "odds": 2.43,
-          "modelProb": 0.4047
+          "modelProb": 0.4059
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ BetOnline.ag",
-          "odds": 3.82,
-          "modelProb": 0.2619
+          "pick": "Х (Нічия) @ Pinnacle",
+          "odds": 3.83,
+          "modelProb": 0.261
         }
       ]
     },
@@ -402,21 +408,21 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Aston Villa) @ Unibet (NL)",
-          "odds": 2.02,
-          "modelProb": 0.488
+          "pick": "П2 (Aston Villa) @ 1xBet",
+          "odds": 2.01,
+          "modelProb": 0.4917
         },
         {
           "type": "1X2",
-          "pick": "П1 (Coventry City) @ Pinnacle",
-          "odds": 4.12,
-          "modelProb": 0.2478
+          "pick": "П1 (Coventry City) @ Coolbet",
+          "odds": 4.15,
+          "modelProb": 0.245
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ William Hill",
-          "odds": 3.7,
-          "modelProb": 0.2651
+          "odds": 3.75,
+          "modelProb": 0.2626
         }
       ]
     },
@@ -430,15 +436,15 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Bayern Munich) @ Pinnacle",
-          "odds": 1.88,
-          "modelProb": 0.5235
+          "pick": "П1 (TSG Hoffenheim) @ Unibet (SE)",
+          "odds": 3.95,
+          "modelProb": 0.271
         },
         {
           "type": "1X2",
-          "pick": "П1 (TSG Hoffenheim) @ Unibet (SE)",
-          "odds": 4.2,
-          "modelProb": 0.2563
+          "pick": "Х (Нічия) @ Unibet (SE)",
+          "odds": 4.5,
+          "modelProb": 0.2246
         }
       ]
     },
@@ -452,9 +458,9 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Wisła Kraków) @ Pinnacle",
-          "odds": 2.91,
-          "modelProb": 0.3412
+          "pick": "П1 (GKS Katowice) @ Pinnacle",
+          "odds": 2.53,
+          "modelProb": 0.394
         }
       ]
     },
@@ -470,7 +476,7 @@
           "type": "1X2",
           "pick": "Х (Нічия) @ 1xBet",
           "odds": 4.32,
-          "modelProb": 0.2304
+          "modelProb": 0.2343
         }
       ]
     },
@@ -486,13 +492,13 @@
           "type": "1X2",
           "pick": "П1 (Real Sociedad) @ 1xBet",
           "odds": 1.6,
-          "modelProb": 0.6164
+          "modelProb": 0.6135
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Coolbet",
-          "odds": 4.45,
-          "modelProb": 0.2229
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 4.42,
+          "modelProb": 0.2256
         }
       ]
     },
@@ -513,6 +519,28 @@
       ]
     },
     {
+      "id": 3167,
+      "league": "Belgium First Div",
+      "time": "13.12 20:15",
+      "sort_ts": 1797185700.0,
+      "home": "Gent",
+      "away": "Sint Truiden",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Gent) @ BetOnline.ag",
+          "odds": 2.38,
+          "modelProb": 0.421
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Sint Truiden) @ Unibet (SE)",
+          "odds": 3.15,
+          "modelProb": 0.3144
+        }
+      ]
+    },
+    {
       "id": 3067,
       "league": "Bundesliga - Germany",
       "time": "13.12 20:30",
@@ -524,13 +552,13 @@
           "type": "1X2",
           "pick": "П1 (Werder Bremen) @ 1xBet",
           "odds": 3.9,
-          "modelProb": 0.2603
+          "modelProb": 0.2585
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ 1xBet",
           "odds": 4.41,
-          "modelProb": 0.2281
+          "modelProb": 0.23
         }
       ]
     },
@@ -545,20 +573,20 @@
         {
           "type": "1X2",
           "pick": "П1 (Crystal Palace) @ Coolbet",
-          "odds": 3.3,
-          "modelProb": 0.3023
+          "odds": 3.35,
+          "modelProb": 0.3042
         },
         {
           "type": "1X2",
           "pick": "П2 (Manchester United) @ 1xBet",
           "odds": 2.22,
-          "modelProb": 0.4478
+          "modelProb": 0.4472
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ Pinnacle",
           "odds": 3.95,
-          "modelProb": 0.2506
+          "modelProb": 0.2495
         }
       ]
     },
@@ -574,19 +602,13 @@
           "type": "1X2",
           "pick": "П2 (AC Milan) @ 1xBet",
           "odds": 3.23,
-          "modelProb": 0.3101
-        },
-        {
-          "type": "1X2",
-          "pick": "П1 (Napoli) @ Tipico",
-          "odds": 2.4,
-          "modelProb": 0.4112
+          "modelProb": 0.3092
         },
         {
           "type": "1X2",
           "pick": "Х (Нічия) @ 1xBet",
           "odds": 3.58,
-          "modelProb": 0.2772
+          "modelProb": 0.2777
         }
       ]
     },
@@ -602,19 +624,19 @@
           "type": "1X2",
           "pick": "П1 (Lyon) @ 1xBet",
           "odds": 2.25,
-          "modelProb": 0.4393
+          "modelProb": 0.4395
         },
         {
           "type": "1X2",
           "pick": "П2 (Marseille) @ Pinnacle",
-          "odds": 3.45,
-          "modelProb": 0.2891
+          "odds": 3.41,
+          "modelProb": 0.291
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ LeoVegas (SE)",
-          "odds": 3.8,
-          "modelProb": 0.2714
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.74,
+          "modelProb": 0.2697
         }
       ]
     }
