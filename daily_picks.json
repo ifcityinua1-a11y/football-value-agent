@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:43:30+00:00",
+  "generated_at": "2026-12-14T04:48:03+00:00",
   "picks_count": 4,
   "matches": [
     {
@@ -14,13 +14,13 @@
           "type": "1X2",
           "pick": "П2 (Genoa) @ Unibet (SE)",
           "odds": 4.5,
-          "modelProb": 0.2301
+          "modelProb": 0.2283
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ 1xBet",
-          "odds": 3.95,
-          "modelProb": 0.2502
+          "pick": "Х (Нічия) @ Coolbet",
+          "odds": 4.0,
+          "modelProb": 0.2489
         }
       ]
     },
@@ -36,7 +36,7 @@
           "type": "1X2",
           "pick": "П1 (Juventus) @ GTbets",
           "odds": 1.44,
-          "modelProb": 0.6868
+          "modelProb": 0.6847
         }
       ]
     },
@@ -50,9 +50,15 @@
       "markets": [
         {
           "type": "1X2",
+          "pick": "П2 (Tottenham Hotspur) @ 1xBet",
+          "odds": 1.91,
+          "modelProb": 0.5144
+        },
+        {
+          "type": "1X2",
           "pick": "Х (Нічия) @ Unibet (SE)",
           "odds": 3.85,
-          "modelProb": 0.2591
+          "modelProb": 0.2626
         }
       ]
     },
@@ -66,21 +72,21 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Celta Vigo) @ Coolbet",
+          "pick": "П2 (Celta Vigo) @ Unibet (NL)",
           "odds": 3.0,
-          "modelProb": 0.3319
+          "modelProb": 0.3282
         },
         {
           "type": "1X2",
           "pick": "П1 (Espanyol) @ 1xBet",
           "odds": 2.67,
-          "modelProb": 0.3683
+          "modelProb": 0.3685
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (NL)",
-          "odds": 3.3,
-          "modelProb": 0.299
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.29,
+          "modelProb": 0.3027
         }
       ]
     }
