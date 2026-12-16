@@ -1,20 +1,160 @@
 {
-  "generated_at": "2026-12-16T17:51:56+00:00",
-  "picks_count": 1,
+  "generated_at": "2026-12-16T22:00:13+00:00",
+  "picks_count": 9,
   "matches": [
     {
-      "id": 3189,
-      "league": "Ekstraklasa - Poland",
-      "time": "16.12 21:00",
-      "sort_ts": 1797447600.0,
-      "home": "Jagiellonia Białystok",
-      "away": "Pogoń Szczecin",
+      "id": 3139,
+      "league": "UEFA Europa Conference League",
+      "time": "17.12 22:00",
+      "sort_ts": 1797537600.0,
+      "home": "Panathinaikos FC",
+      "away": "Brighton and Hove Albion",
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Pogoń Szczecin) @ Pinnacle",
-          "odds": 3.71,
-          "modelProb": 0.2708
+          "pick": "П1 (Panathinaikos FC) @ Unibet (NL)",
+          "odds": 4.5,
+          "modelProb": 0.2284
+        }
+      ]
+    },
+    {
+      "id": 3140,
+      "league": "UEFA Europa Conference League",
+      "time": "17.12 22:00",
+      "sort_ts": 1797537600.0,
+      "home": "Universitatea Craiova",
+      "away": "FC Copenhagen",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (NL)",
+          "odds": 3.5,
+          "modelProb": 0.2802
+        }
+      ]
+    },
+    {
+      "id": 3143,
+      "league": "UEFA Europa Conference League",
+      "time": "17.12 22:00",
+      "sort_ts": 1797537600.0,
+      "home": "FC Lugano",
+      "away": "Sint Truiden",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (FC Lugano) @ Unibet (NL)",
+          "odds": 2.2,
+          "modelProb": 0.4471
+        }
+      ]
+    },
+    {
+      "id": 3144,
+      "league": "UEFA Europa Conference League",
+      "time": "17.12 22:00",
+      "sort_ts": 1797537600.0,
+      "home": "FC Midtjylland",
+      "away": "Hajduk Split",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Nordic Bet",
+          "odds": 4.5,
+          "modelProb": 0.2202
+        }
+      ]
+    },
+    {
+      "id": 3146,
+      "league": "UEFA Europa Conference League",
+      "time": "17.12 22:00",
+      "sort_ts": 1797537600.0,
+      "home": "PFC CSKA Sofia",
+      "away": "FC Thun",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (NL)",
+          "odds": 4.3,
+          "modelProb": 0.2305
+        }
+      ]
+    },
+    {
+      "id": 3147,
+      "league": "UEFA Europa Conference League",
+      "time": "17.12 22:00",
+      "sort_ts": 1797537600.0,
+      "home": "FK Borac Banja Luka",
+      "away": "Riga FC",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Riga FC) @ Unibet (NL)",
+          "odds": 4.1,
+          "modelProb": 0.2525
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Pinnacle",
+          "odds": 3.9,
+          "modelProb": 0.2517
+        }
+      ]
+    },
+    {
+      "id": 3149,
+      "league": "UEFA Europa Conference League",
+      "time": "17.12 22:00",
+      "sort_ts": 1797537600.0,
+      "home": "Gent",
+      "away": "SK Brann",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Coolbet",
+          "odds": 4.35,
+          "modelProb": 0.2257
+        }
+      ]
+    },
+    {
+      "id": 3150,
+      "league": "UEFA Europa Conference League",
+      "time": "17.12 22:00",
+      "sort_ts": 1797537600.0,
+      "home": "Pafos FC",
+      "away": "Hearts",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Hearts) @ 1xBet",
+          "odds": 2.99,
+          "modelProb": 0.3311
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Pinnacle",
+          "odds": 3.95,
+          "modelProb": 0.2539
+        }
+      ]
+    },
+    {
+      "id": 3152,
+      "league": "UEFA Europa Conference League",
+      "time": "17.12 22:00",
+      "sort_ts": 1797537600.0,
+      "home": "Red Star Belgrade",
+      "away": "Trabzonspor",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Coolbet",
+          "odds": 3.75,
+          "modelProb": 0.2646
         }
       ]
     }
