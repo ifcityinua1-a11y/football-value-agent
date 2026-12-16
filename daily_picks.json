@@ -1,22 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:52:41+00:00",
-  "picks_count": 1,
-  "matches": [
-    {
-      "id": 3189,
-      "league": "Ekstraklasa - Poland",
-      "time": "16.12 21:00",
-      "sort_ts": 1797447600.0,
-      "home": "Jagiellonia Białystok",
-      "away": "Pogoń Szczecin",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Pogoń Szczecin) @ Pinnacle",
-          "odds": 3.61,
-          "modelProb": 0.2715
-        }
-      ]
-    }
-  ]
+  "generated_at": "2026-12-16T06:53:14+00:00",
+  "picks_count": 0,
+  "matches": []
 }
