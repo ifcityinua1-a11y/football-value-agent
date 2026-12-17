@@ -1,7 +1,29 @@
 {
-  "generated_at": "2026-12-16T22:00:13+00:00",
-  "picks_count": 9,
+  "generated_at": "2026-12-17T14:05:20+00:00",
+  "picks_count": 8,
   "matches": [
+    {
+      "id": 3189,
+      "league": "Ekstraklasa - Poland",
+      "time": "17.12 21:00",
+      "sort_ts": 1797534000.0,
+      "home": "Wisła Płock",
+      "away": "Lech Poznań",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Wisła Płock) @ Unibet (NL)",
+          "odds": 3.95,
+          "modelProb": 0.2534
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Pinnacle",
+          "odds": 3.96,
+          "modelProb": 0.2476
+        }
+      ]
+    },
     {
       "id": 3139,
       "league": "UEFA Europa Conference League",
@@ -13,8 +35,14 @@
         {
           "type": "1X2",
           "pick": "П1 (Panathinaikos FC) @ Unibet (NL)",
-          "odds": 4.5,
-          "modelProb": 0.2284
+          "odds": 4.35,
+          "modelProb": 0.2274
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.9,
+          "modelProb": 0.2533
         }
       ]
     },
@@ -28,9 +56,15 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (NL)",
-          "odds": 3.5,
-          "modelProb": 0.2802
+          "pick": "П2 (FC Copenhagen) @ Pinnacle",
+          "odds": 3.1,
+          "modelProb": 0.3166
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Universitatea Craiova) @ Unibet (NL)",
+          "odds": 2.48,
+          "modelProb": 0.4
         }
       ]
     },
@@ -44,41 +78,15 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П1 (FC Lugano) @ Unibet (NL)",
-          "odds": 2.2,
-          "modelProb": 0.4471
-        }
-      ]
-    },
-    {
-      "id": 3144,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "FC Midtjylland",
-      "away": "Hajduk Split",
-      "markets": [
+          "pick": "П2 (Sint Truiden) @ BetOnline.ag",
+          "odds": 3.05,
+          "modelProb": 0.3231
+        },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Nordic Bet",
-          "odds": 4.5,
-          "modelProb": 0.2202
-        }
-      ]
-    },
-    {
-      "id": 3146,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "PFC CSKA Sofia",
-      "away": "FC Thun",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (NL)",
-          "odds": 4.3,
-          "modelProb": 0.2305
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.77,
+          "modelProb": 0.2604
         }
       ]
     },
@@ -93,14 +101,14 @@
         {
           "type": "1X2",
           "pick": "П2 (Riga FC) @ Unibet (NL)",
-          "odds": 4.1,
-          "modelProb": 0.2525
+          "odds": 4.0,
+          "modelProb": 0.2519
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Pinnacle",
-          "odds": 3.9,
-          "modelProb": 0.2517
+          "pick": "Х (Нічия) @ Unibet (NL)",
+          "odds": 3.95,
+          "modelProb": 0.2492
         }
       ]
     },
@@ -114,9 +122,9 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Coolbet",
-          "odds": 4.35,
-          "modelProb": 0.2257
+          "pick": "П2 (SK Brann) @ Unibet (NL)",
+          "odds": 4.2,
+          "modelProb": 0.2491
         }
       ]
     },
@@ -130,15 +138,15 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Hearts) @ 1xBet",
-          "odds": 2.99,
-          "modelProb": 0.3311
+          "pick": "П1 (Pafos FC) @ Pinnacle",
+          "odds": 3.13,
+          "modelProb": 0.3161
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Pinnacle",
-          "odds": 3.95,
-          "modelProb": 0.2539
+          "pick": "Х (Нічия) @ Unibet (NL)",
+          "odds": 3.9,
+          "modelProb": 0.2521
         }
       ]
     },
@@ -152,9 +160,15 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Coolbet",
+          "pick": "П2 (Trabzonspor) @ BetOnline.ag",
           "odds": 3.75,
           "modelProb": 0.2646
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Coolbet",
+          "odds": 3.85,
+          "modelProb": 0.2546
         }
       ]
     }
