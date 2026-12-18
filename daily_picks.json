@@ -1,177 +1,9 @@
 {
-  "generated_at": "2026-12-17T18:48:09+00:00",
-  "picks_count": 11,
+  "generated_at": "2026-12-18T13:43:47+00:00",
+  "picks_count": 10,
   "matches": [
     {
-      "id": 3189,
-      "league": "Ekstraklasa - Poland",
-      "time": "17.12 21:00",
-      "sort_ts": 1797534000.0,
-      "home": "Wisła Płock",
-      "away": "Lech Poznań",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Wisła Płock) @ Unibet (NL)",
-          "odds": 4.0,
-          "modelProb": 0.2588
-        }
-      ]
-    },
-    {
-      "id": 3139,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "Panathinaikos FC",
-      "away": "Brighton and Hove Albion",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Panathinaikos FC) @ Unibet (NL)",
-          "odds": 4.25,
-          "modelProb": 0.2334
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ 1xBet",
-          "odds": 3.96,
-          "modelProb": 0.2528
-        }
-      ]
-    },
-    {
-      "id": 3140,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "Universitatea Craiova",
-      "away": "FC Copenhagen",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (FC Copenhagen) @ 1xBet",
-          "odds": 3.08,
-          "modelProb": 0.3189
-        },
-        {
-          "type": "1X2",
-          "pick": "П1 (Universitatea Craiova) @ Unibet (NL)",
-          "odds": 2.48,
-          "modelProb": 0.399
-        }
-      ]
-    },
-    {
-      "id": 3143,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "FC Lugano",
-      "away": "Sint Truiden",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (FC Lugano) @ Pinnacle",
-          "odds": 2.35,
-          "modelProb": 0.4183
-        }
-      ]
-    },
-    {
-      "id": 3144,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "FC Midtjylland",
-      "away": "Hajduk Split",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (FC Midtjylland) @ Pinnacle",
-          "odds": 1.53,
-          "modelProb": 0.6411
-        }
-      ]
-    },
-    {
-      "id": 3147,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "FK Borac Banja Luka",
-      "away": "Riga FC",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Riga FC) @ BetOnline.ag",
-          "odds": 4.0,
-          "modelProb": 0.2513
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Coolbet",
-          "odds": 4.0,
-          "modelProb": 0.2474
-        }
-      ]
-    },
-    {
-      "id": 3149,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "Gent",
-      "away": "SK Brann",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (SK Brann) @ BetOnline.ag",
-          "odds": 3.7,
-          "modelProb": 0.269
-        },
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ BetOnline.ag",
-          "odds": 3.73,
-          "modelProb": 0.2634
-        }
-      ]
-    },
-    {
-      "id": 3150,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "Pafos FC",
-      "away": "Hearts",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Pafos FC) @ 1xBet",
-          "odds": 2.86,
-          "modelProb": 0.3427
-        }
-      ]
-    },
-    {
-      "id": 3152,
-      "league": "UEFA Europa Conference League",
-      "time": "17.12 22:00",
-      "sort_ts": 1797537600.0,
-      "home": "Red Star Belgrade",
-      "away": "Trabzonspor",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (NL)",
-          "odds": 3.75,
-          "modelProb": 0.2736
-        }
-      ]
-    },
-    {
-      "id": 3180,
+      "id": 3162,
       "league": "Turkey Super League",
       "time": "18.12 19:00",
       "sort_ts": 1797613200.0,
@@ -180,9 +12,15 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Goztepe) @ Unibet (NL)",
-          "odds": 3.3,
-          "modelProb": 0.3017
+          "pick": "П2 (Goztepe) @ Tipico",
+          "odds": 3.1,
+          "modelProb": 0.3201
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 3.62,
+          "modelProb": 0.2765
         }
       ]
     },
@@ -196,21 +34,185 @@
       "markets": [
         {
           "type": "1X2",
-          "pick": "П1 (Frosinone) @ BetOnline.ag",
-          "odds": 3.25,
-          "modelProb": 0.309
+          "pick": "П1 (Frosinone) @ Tipico",
+          "odds": 3.3,
+          "modelProb": 0.2982
         },
         {
           "type": "1X2",
           "pick": "П2 (Lazio) @ 1xBet",
-          "odds": 2.22,
-          "modelProb": 0.4499
+          "odds": 2.17,
+          "modelProb": 0.4584
         },
         {
           "type": "1X2",
-          "pick": "Х (Нічия) @ Unibet (SE)",
+          "pick": "Х (Нічия) @ Coolbet",
           "odds": 4.1,
-          "modelProb": 0.2415
+          "modelProb": 0.2445
+        }
+      ]
+    },
+    {
+      "id": 3072,
+      "league": "Bundesliga - Germany",
+      "time": "18.12 21:30",
+      "sort_ts": 1797622200.0,
+      "home": "Bayern Munich",
+      "away": "Werder Bremen",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Bayern Munich) @ 1xBet",
+          "odds": 1.37,
+          "modelProb": 0.7174
+        }
+      ]
+    },
+    {
+      "id": 3153,
+      "league": "Belgium First Div",
+      "time": "18.12 21:45",
+      "sort_ts": 1797623100.0,
+      "home": "Royal Antwerp",
+      "away": "Leuven",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Pinnacle",
+          "odds": 3.69,
+          "modelProb": 0.2665
+        }
+      ]
+    },
+    {
+      "id": 3020,
+      "league": "Championship",
+      "time": "18.12 22:00",
+      "sort_ts": 1797624000.0,
+      "home": "West Bromwich Albion",
+      "away": "Sheffield United",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Sheffield United) @ LeoVegas (SE)",
+          "odds": 3.9,
+          "modelProb": 0.2645
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ LeoVegas (SE)",
+          "odds": 3.55,
+          "modelProb": 0.2832
+        }
+      ]
+    },
+    {
+      "id": 3000,
+      "league": "EPL",
+      "time": "19.12 14:30",
+      "sort_ts": 1797683400.0,
+      "home": "Brentford",
+      "away": "Newcastle United",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Newcastle United) @ 1xBet",
+          "odds": 3.87,
+          "modelProb": 0.2611
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 4.05,
+          "modelProb": 0.2485
+        }
+      ]
+    },
+    {
+      "id": 3021,
+      "league": "Championship",
+      "time": "19.12 14:30",
+      "sort_ts": 1797683400.0,
+      "home": "Birmingham City",
+      "away": "West Ham United",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (West Ham United) @ Pinnacle",
+          "odds": 2.52,
+          "modelProb": 0.395
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ LeoVegas (SE)",
+          "odds": 3.65,
+          "modelProb": 0.2685
+        }
+      ]
+    },
+    {
+      "id": 3022,
+      "league": "Championship",
+      "time": "19.12 14:30",
+      "sort_ts": 1797683400.0,
+      "home": "Watford",
+      "away": "Bolton Wanderers",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П2 (Bolton Wanderers) @ Nordic Bet",
+          "odds": 2.95,
+          "modelProb": 0.333
+        },
+        {
+          "type": "1X2",
+          "pick": "П1 (Watford) @ LeoVegas (SE)",
+          "odds": 2.5,
+          "modelProb": 0.3977
+        }
+      ]
+    },
+    {
+      "id": 3023,
+      "league": "Championship",
+      "time": "19.12 14:30",
+      "sort_ts": 1797683400.0,
+      "home": "Bristol City",
+      "away": "Cardiff City",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Bristol City) @ Pinnacle",
+          "odds": 2.77,
+          "modelProb": 0.354
+        },
+        {
+          "type": "1X2",
+          "pick": "П2 (Cardiff City) @ LeoVegas (SE)",
+          "odds": 2.55,
+          "modelProb": 0.3864
+        },
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ LeoVegas (SE)",
+          "odds": 3.8,
+          "modelProb": 0.2588
+        }
+      ]
+    },
+    {
+      "id": 3165,
+      "league": "Turkey Super League",
+      "time": "19.12 15:00",
+      "sort_ts": 1797685200.0,
+      "home": "Basaksehir",
+      "away": "Erzurum BB",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ 1xBet",
+          "odds": 4.38,
+          "modelProb": 0.2244
         }
       ]
     }
