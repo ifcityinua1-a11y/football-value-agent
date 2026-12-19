@@ -17,11 +17,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Settle finished matches in clv_log.csv
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python settle_results.py
       - name: Run value_enhancer
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FOOTBALLDATA_KEY: ${{ secrets.FOOTBALLDATA_KEY }}
         run: python value_enhancer.py --sport upcoming --export daily_picks.json
-      - name: Commit daily_picks.json
-        run: git config user.name "github-actions[bot]" && git config user.email "github-actions[bot]@users.noreply.github.com" && git add daily_picks.json && (git diff --staged --quiet || (git commit -m "Update daily picks" && git push))
+      - name: Commit daily_picks.json and clv_log.csv
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add daily_picks.json data/clv_log.csv
+          git diff --staged --quiet || (git commit -m "Update daily picks and settle results" && git push)
