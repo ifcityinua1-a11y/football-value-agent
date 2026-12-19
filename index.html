@@ -150,22 +150,32 @@
     </section>
 
     <section id="view-tracker" class="hidden space-y-4">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Усього ставок</p><p id="trk-total" class="text-xl font-extrabold text-white mt-0.5">0</p></div>
         <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Зайшло / Програно</p><p id="trk-wl" class="text-xl font-extrabold text-white mt-0.5">0 / 0</p></div>
         <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Прибуток (у флетах)</p><p id="trk-profit" class="text-xl font-extrabold text-emerald-400 mt-0.5">0.00u</p></div>
         <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Фактичний ROI</p><p id="trk-roi" class="text-xl font-extrabold text-amber-400 mt-0.5">0.0%</p></div>
+        <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Середній CLV</p><p id="trk-clv" class="text-xl font-extrabold text-sky-400 mt-0.5">—</p></div>
       </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 card-surface rounded-xl px-4 py-2.5 text-xs">
+        <span id="clv-status" class="text-slate-300">CLV-лог: завантаження data/clv_log.csv...</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-reload-clv" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">Оновити лог</button>
+          <button type="button" id="btn-clear-tracker" class="px-3 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 font-semibold transition">Очистити ручні</button>
+        </div>
+      </div>
+
       <div class="card-surface rounded-2xl p-4 overflow-x-auto">
         <table class="w-full text-left text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
-              <th class="py-2">Матч</th><th class="py-2">Ринок / Вибір</th><th class="py-2">Коеф.</th><th class="py-2">Статус</th><th class="py-2 text-right">Дія</th>
+              <th class="py-2">Матч</th><th class="py-2">Ринок / Вибір</th><th class="py-2">Коеф. / CLV</th><th class="py-2">Статус</th><th class="py-2 text-right">Дія</th>
             </tr>
           </thead>
           <tbody id="tracker-body" class="divide-y divide-slate-800"></tbody>
         </table>
-        <p id="tracker-empty" class="text-center text-xs text-slate-500 py-6">Ви ще не додали жодної ставки у трекер.</p>
+        <p id="tracker-empty" class="text-center text-xs text-slate-500 py-6">Ставок поки немає.</p>
       </div>
     </section>
   </main>
@@ -216,7 +226,7 @@
 
   <script>
     (function () {
-      const state = { matches: [], nextMatchId: 100, tracker: [], chart: null };
+      const state = { matches: [], nextMatchId: 100, tracker: [], history: [], chart: null };
       try {
         const saved = JSON.parse(localStorage.getItem('betvalue_pro_v1') || 'null');
         if (saved && Array.isArray(saved.tracker)) state.tracker = saved.tracker;
@@ -362,28 +372,127 @@
         }
       }
 
+      function parseCsv(text) {
+        const lines = text.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) return [];
+        const delim = lines[0].includes(';') ? ';' : ',';
+        const splitLine = (line) => {
+          const out = []; let cur = ''; let q = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') q = !q;
+            else if (ch === delim && !q) { out.push(cur.trim()); cur = ''; }
+            else cur += ch;
+          }
+          out.push(cur.trim());
+          return out;
+        };
+        const headers = splitLine(lines[0]).map(h => h.toLowerCase().replace(/^"|"$/g, ''));
+        const idxOf = (...names) => {
+          for (const n of names) { const i = headers.indexOf(n); if (i !== -1) return i; }
+          return -1;
+        };
+        const iMatch = idxOf('match', 'match_name', 'fixture', 'event');
+        const iPick = idxOf('pick', 'selection', 'bet', 'market');
+        const iOdds = idxOf('odds', 'price', 'bet_odds', 'open_odds');
+        const iClose = idxOf('closing_odds', 'close_odds', 'closing', 'pinnacle_close');
+        const iClv = idxOf('clv', 'clv_pct', 'edge');
+        const iStatus = idxOf('status', 'result', 'outcome');
+        const iProfit = idxOf('profit', 'pnl', 'profit_u');
+
+        return lines.slice(1).map((line) => {
+          const cols = splitLine(line).map(c => c.replace(/^"|"$/g, ''));
+          const odds = Number((cols[iOdds] || '').replace(',', '.')) || 0;
+          const closingOdds = iClose !== -1 ? (Number((cols[iClose] || '').replace(',', '.')) || 0) : 0;
+          let clvPct = null;
+          if (iClv !== -1 && cols[iClv] !== '') {
+            const raw = Number(String(cols[iClv]).replace('%', '').replace(',', '.'));
+            if (!Number.isNaN(raw)) clvPct = Math.abs(raw) <= 1 ? raw * 100 : raw;
+          } else if (odds > 1 && closingOdds > 1) {
+            clvPct = ((odds / closingOdds) - 1) * 100;
+          }
+          const rawStatus = String(cols[iStatus] || '').toLowerCase();
+          const status = ['won', 'win', 'w', '1', 'зайшла'].includes(rawStatus) ? 'won'
+            : ['lost', 'loss', 'l', '0', 'програш'].includes(rawStatus) ? 'lost' : 'pending';
+          const profit = iProfit !== -1 && cols[iProfit] !== '' ? Number(String(cols[iProfit]).replace(',', '.')) : null;
+
+          return {
+            matchName: cols[iMatch] || 'Матч з логу',
+            pick: cols[iPick] || 'CLV запис',
+            odds,
+            clvPct,
+            status,
+            profit: Number.isNaN(profit) ? null : profit,
+            isHistory: true
+          };
+        }).filter(r => r.matchName && (r.odds > 0 || r.clvPct !== null));
+      }
+
+      async function loadClvLog() {
+        const statusEl = document.getElementById('clv-status');
+        try {
+          const r = await fetch('./data/clv_log.csv?t=' + Date.now());
+          if (!r.ok) { statusEl.textContent = `CLV-лог: не знайдено (${r.status})`; return; }
+          const text = await r.text();
+          state.history = parseCsv(text);
+          statusEl.textContent = `CLV-лог: data/clv_log.csv (${state.history.length} записів)`;
+        } catch (e) {
+          statusEl.textContent = 'CLV-лог: помилка читання';
+        }
+        if (!document.getElementById('view-tracker').classList.contains('hidden')) renderTracker();
+      }
+
       function renderTracker() {
         const body = document.getElementById('tracker-body');
-        document.getElementById('tracker-empty').classList.toggle('hidden', state.tracker.length > 0);
+        const allRows = [
+          ...state.tracker.map((x, idx) => ({ ...x, manualIdx: idx, isHistory: false })),
+          ...state.history
+        ];
+        document.getElementById('tracker-empty').classList.toggle('hidden', allRows.length > 0);
+
         let wins = 0, losses = 0, profit = 0, settled = 0;
-        body.innerHTML = state.tracker.map((item, idx) => {
-          if (item.status === 'won') { wins++; settled++; profit += (item.odds - 1); }
-          else if (item.status === 'lost') { losses++; settled++; profit -= 1; }
+        const clvVals = [];
+
+        body.innerHTML = allRows.map((item) => {
+          if (item.status === 'won') {
+            wins++; settled++;
+            profit += (typeof item.profit === 'number' ? item.profit : (Number(item.odds) - 1));
+          } else if (item.status === 'lost') {
+            losses++; settled++;
+            profit += (typeof item.profit === 'number' ? item.profit : -1);
+          }
+          if (typeof item.clvPct === 'number' && !Number.isNaN(item.clvPct)) clvVals.push(item.clvPct);
+
+          const clvBadge = typeof item.clvPct === 'number'
+            ? `<span class="ml-1 text-[11px] font-semibold ${item.clvPct >= 0 ? 'text-sky-400' : 'text-rose-400'}">CLV ${item.clvPct >= 0 ? '+' : ''}${item.clvPct.toFixed(1)}%</span>`
+            : '';
+
+          const statusHtml = item.status === 'won'
+            ? '<span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300">Зайшла</span>'
+            : item.status === 'lost'
+              ? '<span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-300">Програш</span>'
+              : '<span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300">Очікує</span>';
+
+          const actionHtml = item.isHistory
+            ? '<span class="text-[11px] text-slate-500">CSV</span>'
+            : `<button type="button" data-settle="${item.manualIdx}" data-res="won" class="px-2 py-1 rounded bg-emerald-600/30 text-emerald-200 text-[11px] font-bold">✓</button>
+               <button type="button" data-settle="${item.manualIdx}" data-res="lost" class="px-2 py-1 rounded bg-rose-600/30 text-rose-200 text-[11px] font-bold">✕</button>`;
+
           return `<tr>
             <td class="py-2.5 pr-2 font-semibold text-white">${item.matchName}</td>
             <td class="py-2.5 pr-2 text-slate-300">${item.pick}</td>
-            <td class="py-2.5 pr-2 font-bold text-amber-300">${Number(item.odds).toFixed(2)}</td>
-            <td class="py-2.5 pr-2"><span class="text-xs font-bold px-2 py-0.5 rounded-lg ${item.status === 'won' ? 'bg-emerald-500/20 text-emerald-300' : item.status === 'lost' ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-300'}">${item.status === 'won' ? 'Зайшла' : item.status === 'lost' ? 'Програш' : 'Очікує'}</span></td>
-            <td class="py-2.5 text-right space-x-1">
-              <button type="button" data-settle="${idx}" data-res="won" class="px-2 py-1 rounded bg-emerald-600/30 text-emerald-200 text-[11px] font-bold">✓</button>
-              <button type="button" data-settle="${idx}" data-res="lost" class="px-2 py-1 rounded bg-rose-600/30 text-rose-200 text-[11px] font-bold">✕</button>
-            </td>
+            <td class="py-2.5 pr-2 font-bold text-amber-300">${item.odds ? Number(item.odds).toFixed(2) : '—'}${clvBadge}</td>
+            <td class="py-2.5 pr-2">${statusHtml}</td>
+            <td class="py-2.5 text-right space-x-1">${actionHtml}</td>
           </tr>`;
         }).join('');
-        document.getElementById('trk-total').textContent = state.tracker.length;
+
+        document.getElementById('trk-total').textContent = allRows.length;
         document.getElementById('trk-wl').textContent = `${wins} / ${losses}`;
         document.getElementById('trk-profit').textContent = (profit >= 0 ? '+' : '') + profit.toFixed(2) + 'u';
         document.getElementById('trk-roi').textContent = (settled > 0 ? (profit / settled) * 100 : 0).toFixed(1) + '%';
+        const avgClv = clvVals.length ? clvVals.reduce((a, b) => a + b, 0) / clvVals.length : null;
+        document.getElementById('trk-clv').textContent = avgClv === null ? '—' : ((avgClv >= 0 ? '+' : '') + avgClv.toFixed(1) + '%');
       }
 
       function switchTab(tab) {
@@ -414,6 +523,11 @@
         if (!btn) return;
         const idx = Number(btn.dataset.settle);
         if (state.tracker[idx]) { state.tracker[idx].status = btn.dataset.res; persist(); renderTracker(); }
+      });
+
+      document.getElementById('btn-reload-clv').addEventListener('click', loadClvLog);
+      document.getElementById('btn-clear-tracker').addEventListener('click', () => {
+        state.tracker = []; persist(); updateHeader(); renderTracker(); showToast('Ручні ставки очищено');
       });
 
       document.getElementById('btn-add-match-modal').addEventListener('click', () => document.getElementById('match-modal').classList.remove('hidden'));
@@ -459,6 +573,7 @@
         }
       })();
 
+      loadClvLog();
       updateHeader(); syncLeagueFilter(); renderPicks(); renderMatches();
       if (window.lucide) lucide.createIcons();
     })();
