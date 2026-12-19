@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-19T13:33:44+00:00",
+  "generated_at": "2026-12-19T18:01:44+00:00",
   "picks_count": 2,
   "matches": [
     {
-      "id": 3150,
-      "league": "Belgium First Div",
-      "time": "19.12 17:00",
-      "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "sort_ts": 1797692400.0,
-      "home": "SK Beveren",
-      "away": "KV Mechelen",
+      "id": 3003,
+      "league": "EPL",
+      "time": "20.12 16:00",
+      "kickoff_utc": "2026-12-20T14:00:00+00:00",
+      "sort_ts": 1797775200.0,
+      "home": "Nottingham Forest",
+      "away": "Everton",
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (KV Mechelen) @ Tipico",
-          "odds": 4.0,
-          "modelProb": 0.2584,
-          "edge": 0.0338,
-          "booksCount": 18
+          "pick": "П2 (Everton) @ Unibet (NL)",
+          "odds": 3.9,
+          "modelProb": 0.2671,
+          "edge": 0.0418,
+          "booksCount": 22
         }
       ]
     },
     {
-      "id": 3034,
-      "league": "La Liga - Spain",
-      "time": "19.12 17:15",
-      "kickoff_utc": "2026-12-19T15:15:00+00:00",
-      "sort_ts": 1797693300.0,
-      "home": "Valencia",
-      "away": "Espanyol",
+      "id": 3049,
+      "league": "Serie A - Italy",
+      "time": "20.12 16:00",
+      "kickoff_utc": "2026-12-20T14:00:00+00:00",
+      "sort_ts": 1797775200.0,
+      "home": "Torino",
+      "away": "Cagliari",
       "markets": [
         {
           "type": "1X2",
-          "pick": "П2 (Espanyol) @ Unibet (NL)",
-          "odds": 3.7,
-          "modelProb": 0.2786,
-          "edge": 0.031,
-          "booksCount": 18
+          "pick": "П2 (Cagliari) @ Pinnacle",
+          "odds": 4.37,
+          "modelProb": 0.2389,
+          "edge": 0.0438,
+          "booksCount": 22
         }
       ]
     }
