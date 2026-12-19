@@ -1,45 +1,7 @@
 {
-  "generated_at": "2026-12-19T12:11:25+00:00",
-  "picks_count": 4,
+  "generated_at": "2026-12-19T12:25:25+00:00",
+  "picks_count": 2,
   "matches": [
-    {
-      "id": 3020,
-      "league": "Championship",
-      "time": "19.12 14:30",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "sort_ts": 1797683400.0,
-      "home": "Birmingham City",
-      "away": "West Ham United",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Birmingham City) @ LeoVegas (SE)",
-          "odds": 2.85,
-          "modelProb": 0.3679,
-          "edge": 0.0484,
-          "booksCount": 19
-        }
-      ]
-    },
-    {
-      "id": 3023,
-      "league": "Championship",
-      "time": "19.12 14:30",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "sort_ts": 1797683400.0,
-      "home": "Millwall",
-      "away": "Charlton Athletic",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Charlton Athletic) @ LeoVegas (SE)",
-          "odds": 4.4,
-          "modelProb": 0.2421,
-          "edge": 0.065,
-          "booksCount": 19
-        }
-      ]
-    },
     {
       "id": 3069,
       "league": "Bundesliga - Germany",
@@ -53,8 +15,8 @@
           "type": "1X2",
           "pick": "П2 (1. FC Köln) @ Unibet (SE)",
           "odds": 3.65,
-          "modelProb": 0.2842,
-          "edge": 0.0374,
+          "modelProb": 0.2856,
+          "edge": 0.0424,
           "booksCount": 20
         }
       ]
