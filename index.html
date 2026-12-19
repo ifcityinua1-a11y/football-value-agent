@@ -155,12 +155,19 @@
         <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Зайшло / Програно</p><p id="trk-wl" class="text-xl font-extrabold text-white mt-0.5">0 / 0</p></div>
         <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Прибуток (у флетах)</p><p id="trk-profit" class="text-xl font-extrabold text-emerald-400 mt-0.5">0.00u</p></div>
         <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Фактичний ROI</p><p id="trk-roi" class="text-xl font-extrabold text-amber-400 mt-0.5">0.0%</p></div>
-        <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Середній CLV</p><p id="trk-clv" class="text-xl font-extrabold text-sky-400 mt-0.5">—</p></div>
+        <div class="card-surface rounded-xl p-3.5"><p class="text-xs text-slate-400">Середній CLV / EV</p><p id="trk-clv" class="text-xl font-extrabold text-sky-400 mt-0.5">—</p></div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 card-surface rounded-xl px-4 py-2.5 text-xs">
         <span id="clv-status" class="text-slate-300">CLV-лог: завантаження data/clv_log.csv...</span>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800">
+            <button type="button" data-trk-filter="all" class="trk-f px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold">Усі</button>
+            <button type="button" data-trk-filter="pending" class="trk-f px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-semibold">Очікують</button>
+            <button type="button" data-trk-filter="settled" class="trk-f px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-semibold">Розраховані</button>
+            <button type="button" data-trk-filter="csv" class="trk-f px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-semibold">Лише CSV</button>
+          </div>
+          <button type="button" id="btn-export-csv" class="px-3 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 font-semibold transition">Експорт CSV</button>
           <button type="button" id="btn-reload-clv" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">Оновити лог</button>
           <button type="button" id="btn-clear-tracker" class="px-3 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 font-semibold transition">Очистити ручні</button>
         </div>
@@ -170,7 +177,7 @@
         <table class="w-full text-left text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
-              <th class="py-2">Матч</th><th class="py-2">Ринок / Вибір</th><th class="py-2">Коеф. / CLV</th><th class="py-2">Статус</th><th class="py-2 text-right">Дія</th>
+              <th class="py-2">Матч</th><th class="py-2">Ринок / Вибір</th><th class="py-2">Коеф. / CLV·EV</th><th class="py-2">Статус</th><th class="py-2 text-right">Дія</th>
             </tr>
           </thead>
           <tbody id="tracker-body" class="divide-y divide-slate-800"></tbody>
@@ -215,10 +222,23 @@
         <h3 class="text-base font-extrabold text-white">Підключення живих коефіцієнтів</h3>
         <button type="button" id="close-api-modal" class="p-1 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div class="space-y-3 text-xs">
-        <div><label for="odds-api-league" class="block text-slate-400 mb-1">Ліга</label><select id="odds-api-league" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white"><option value="upcoming">Усі топ-ліги футболу</option></select></div>
-        <div><label for="odds-api-key" class="block text-slate-400 mb-1">Ваш API Key</label><input id="odds-api-key" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" /></div>
-      </div>
+      <form id="api-fetch-form" class="space-y-3 text-xs">
+        <div>
+          <label for="odds-api-league" class="block text-slate-400 mb-1">Ліга</label>
+          <select id="odds-api-league" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white">
+            <option value="soccer_epl">Premier League</option>
+            <option value="soccer_germany_bundesliga">Bundesliga</option>
+            <option value="soccer_italy_serie_a">Serie A</option>
+            <option value="upcoming">Усі топ-ліги футболу</option>
+          </select>
+        </div>
+        <div>
+          <label for="odds-api-key" class="block text-slate-400 mb-1">Ваш API Key (The Odds API)</label>
+          <input id="odds-api-key" type="text" placeholder="Зберігається лише в браузері" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" />
+        </div>
+        <p id="api-status-msg" class="text-[11px] text-slate-400">Кеш діє 15 хв, щоб не витрачати зайві запити.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition">Завантажити лінії</button>
+      </form>
     </div>
   </div>
 
@@ -226,10 +246,12 @@
 
   <script>
     (function () {
-      const state = { matches: [], nextMatchId: 100, tracker: [], history: [], chart: null };
+      const state = { matches: [], nextMatchId: 100, tracker: [], history: [], trackerFilter: 'all', chart: null };
       try {
         const saved = JSON.parse(localStorage.getItem('betvalue_pro_v1') || 'null');
         if (saved && Array.isArray(saved.tracker)) state.tracker = saved.tracker;
+        const savedKey = localStorage.getItem('betvalue_odds_key');
+        if (savedKey) document.getElementById('odds-api-key').value = savedKey;
       } catch (e) {}
 
       function persist() {
@@ -242,6 +264,18 @@
         el.classList.remove('hidden');
         clearTimeout(showToast._t);
         showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      function normKey(name, pick) {
+        return `${String(name || '').toLowerCase().replace(/[^a-z0-9а-яіїєґ]+/gi, ' ').trim()}|${String(pick || '').split('@')[0].toLowerCase().replace(/[^a-z0-9а-яіїєґ]+/gi, ' ').trim()}`;
+      }
+
+      function getCombinedTrackerRows() {
+        const csvKeys = new Set(state.history.map(h => normKey(h.matchName, h.pick)));
+        const manualFiltered = state.tracker
+          .map((x, idx) => ({ ...x, manualIdx: idx, isHistory: false }))
+          .filter(x => !csvKeys.has(normKey(x.matchName, x.pick)));
+        return [...manualFiltered, ...state.history];
       }
 
       function syncLeagueFilter() {
@@ -277,7 +311,7 @@
 
       function updateHeader() {
         document.getElementById('quota-text').textContent = '∞';
-        document.getElementById('tracker-count').textContent = state.tracker.length;
+        document.getElementById('tracker-count').textContent = getCombinedTrackerRows().length;
       }
 
       function renderPicks() {
@@ -401,7 +435,8 @@
         const iPick = idxOf('pick', 'selection', 'bet');
         const iOdds = idxOf('odds_taken', 'odds', 'price', 'bet_odds', 'open_odds');
         const iClose = idxOf('odds_close', 'closing_odds', 'close_odds', 'closing');
-        const iClv = idxOf('clv', 'clv_pct', 'edge');
+        const iClv = idxOf('clv', 'clv_pct');
+        const iEdge = idxOf('edge');
         const iStatus = idxOf('result', 'status', 'outcome');
         const iProfit = idxOf('pnl', 'profit', 'profit_u');
 
@@ -414,11 +449,15 @@
           const closingOdds = iClose !== -1 ? (Number((cols[iClose] || '').replace(',', '.')) || 0) : 0;
 
           let clvPct = null;
+          let metricLabel = 'CLV';
           if (iClv !== -1 && cols[iClv] !== '') {
             const raw = Number(String(cols[iClv]).replace('%', '').replace(',', '.'));
             if (!Number.isNaN(raw)) clvPct = Math.abs(raw) <= 1 ? raw * 100 : raw;
           } else if (odds > 1 && closingOdds > 1) {
             clvPct = ((odds / closingOdds) - 1) * 100;
+          } else if (iEdge !== -1 && cols[iEdge] !== '') {
+            const raw = Number(String(cols[iEdge]).replace('%', '').replace(',', '.'));
+            if (!Number.isNaN(raw)) { clvPct = Math.abs(raw) <= 1 ? raw * 100 : raw; metricLabel = 'EV'; }
           }
 
           const rawStatus = String(cols[iStatus] || '').toLowerCase().trim();
@@ -435,6 +474,7 @@
             pick: `${marketLabel}${cols[iPick] || 'CLV запис'}`,
             odds,
             clvPct,
+            metricLabel,
             status,
             profit: Number.isNaN(profit) ? null : profit,
             isHistory: true
@@ -453,21 +493,27 @@
         } catch (e) {
           statusEl.textContent = 'CLV-лог: помилка читання';
         }
+        updateHeader();
         if (!document.getElementById('view-tracker').classList.contains('hidden')) renderTracker();
       }
 
       function renderTracker() {
         const body = document.getElementById('tracker-body');
-        const allRows = [
-          ...state.tracker.map((x, idx) => ({ ...x, manualIdx: idx, isHistory: false })),
-          ...state.history
-        ];
-        document.getElementById('tracker-empty').classList.toggle('hidden', allRows.length > 0);
+        const combined = getCombinedTrackerRows();
+        const filtered = combined.filter((item) => {
+          if (state.trackerFilter === 'pending') return item.status === 'pending';
+          if (state.trackerFilter === 'settled') return item.status === 'won' || item.status === 'lost';
+          if (state.trackerFilter === 'csv') return item.isHistory;
+          return true;
+        });
+
+        document.getElementById('tracker-empty').classList.toggle('hidden', filtered.length > 0);
 
         let wins = 0, losses = 0, profit = 0, settled = 0;
         const clvVals = [];
+        const evVals = [];
 
-        body.innerHTML = allRows.map((item) => {
+        body.innerHTML = filtered.map((item) => {
           if (item.status === 'won') {
             wins++; settled++;
             profit += (typeof item.profit === 'number' ? item.profit : (Number(item.odds) - 1));
@@ -475,10 +521,14 @@
             losses++; settled++;
             profit += (typeof item.profit === 'number' ? item.profit : -1);
           }
-          if (typeof item.clvPct === 'number' && !Number.isNaN(item.clvPct)) clvVals.push(item.clvPct);
+          if (typeof item.clvPct === 'number' && !Number.isNaN(item.clvPct)) {
+            if (item.metricLabel === 'EV') evVals.push(item.clvPct);
+            else clvVals.push(item.clvPct);
+          }
 
-          const clvBadge = typeof item.clvPct === 'number'
-            ? `<span class="ml-1 text-[11px] font-semibold ${item.clvPct >= 0 ? 'text-sky-400' : 'text-rose-400'}">CLV ${item.clvPct >= 0 ? '+' : ''}${item.clvPct.toFixed(1)}%</span>`
+          const lbl = item.metricLabel || 'CLV';
+          const metricBadge = typeof item.clvPct === 'number'
+            ? `<span class="ml-1 text-[11px] font-semibold ${item.clvPct >= 0 ? (lbl === 'EV' ? 'text-emerald-400' : 'text-sky-400') : 'text-rose-400'}">${lbl} ${item.clvPct >= 0 ? '+' : ''}${item.clvPct.toFixed(1)}%</span>`
             : '';
 
           const statusHtml = item.status === 'won'
@@ -492,21 +542,56 @@
             : `<button type="button" data-settle="${item.manualIdx}" data-res="won" class="px-2 py-1 rounded bg-emerald-600/30 text-emerald-200 text-[11px] font-bold">✓</button>
                <button type="button" data-settle="${item.manualIdx}" data-res="lost" class="px-2 py-1 rounded bg-rose-600/30 text-rose-200 text-[11px] font-bold">✕</button>`;
 
-          return `<tr>
+          const rowBg = typeof item.clvPct === 'number' && lbl === 'CLV'
+            ? (item.clvPct >= 0 ? 'bg-sky-500/[0.04]' : 'bg-rose-500/[0.04]')
+            : '';
+
+          return `<tr class="${rowBg}">
             <td class="py-2.5 pr-2 font-semibold text-white">${item.matchName}</td>
             <td class="py-2.5 pr-2 text-slate-300">${item.pick}</td>
-            <td class="py-2.5 pr-2 font-bold text-amber-300">${item.odds ? Number(item.odds).toFixed(2) : '—'}${clvBadge}</td>
+            <td class="py-2.5 pr-2 font-bold text-amber-300">${item.odds ? Number(item.odds).toFixed(2) : '—'}${metricBadge}</td>
             <td class="py-2.5 pr-2">${statusHtml}</td>
             <td class="py-2.5 text-right space-x-1">${actionHtml}</td>
           </tr>`;
         }).join('');
 
-        document.getElementById('trk-total').textContent = allRows.length;
+        document.getElementById('trk-total').textContent = combined.length;
         document.getElementById('trk-wl').textContent = `${wins} / ${losses}`;
         document.getElementById('trk-profit').textContent = (profit >= 0 ? '+' : '') + profit.toFixed(2) + 'u';
         document.getElementById('trk-roi').textContent = (settled > 0 ? (profit / settled) * 100 : 0).toFixed(1) + '%';
-        const avgClv = clvVals.length ? clvVals.reduce((a, b) => a + b, 0) / clvVals.length : null;
-        document.getElementById('trk-clv').textContent = avgClv === null ? '—' : ((avgClv >= 0 ? '+' : '') + avgClv.toFixed(1) + '%');
+
+        const clvEl = document.getElementById('trk-clv');
+        if (clvVals.length) {
+          const avg = clvVals.reduce((a, b) => a + b, 0) / clvVals.length;
+          clvEl.textContent = `CLV ${avg >= 0 ? '+' : ''}${avg.toFixed(1)}%`;
+        } else if (evVals.length) {
+          const avgEv = evVals.reduce((a, b) => a + b, 0) / evVals.length;
+          clvEl.textContent = `EV +${avgEv.toFixed(1)}%`;
+        } else {
+          clvEl.textContent = '—';
+        }
+        updateHeader();
+      }
+
+      function exportTrackerCsv() {
+        const rows = getCombinedTrackerRows();
+        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const lines = ['match,pick,odds,metric_type,metric_pct,status,source'];
+        rows.forEach((r) => {
+          lines.push([
+            esc(r.matchName), esc(r.pick), r.odds || '',
+            r.metricLabel || 'CLV', r.clvPct != null ? r.clvPct.toFixed(2) : '',
+            r.status, r.isHistory ? 'csv' : 'manual'
+          ].join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `tracker_export_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('CSV експортовано');
       }
 
       function switchTab(tab) {
@@ -522,6 +607,17 @@
       document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
       document.getElementById('filter-market').addEventListener('change', renderPicks);
       document.getElementById('filter-league').addEventListener('change', renderPicks);
+
+      document.querySelectorAll('.trk-f').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.trackerFilter = btn.dataset.trkFilter;
+          document.querySelectorAll('.trk-f').forEach((b) => {
+            const active = b.dataset.trkFilter === state.trackerFilter;
+            b.className = active ? 'trk-f px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold' : 'trk-f px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-semibold';
+          });
+          renderTracker();
+        });
+      });
 
       document.getElementById('picks-grid').addEventListener('click', (e) => {
         const btn = e.target.closest('.track-btn');
@@ -540,6 +636,7 @@
       });
 
       document.getElementById('btn-reload-clv').addEventListener('click', loadClvLog);
+      document.getElementById('btn-export-csv').addEventListener('click', exportTrackerCsv);
       document.getElementById('btn-clear-tracker').addEventListener('click', () => {
         state.tracker = []; persist(); updateHeader(); renderTracker(); showToast('Ручні ставки очищено');
       });
@@ -567,6 +664,56 @@
       document.getElementById('btn-api-modal').addEventListener('click', () => document.getElementById('api-modal').classList.remove('hidden'));
       document.getElementById('btn-live-inline').addEventListener('click', () => document.getElementById('api-modal').classList.remove('hidden'));
       document.getElementById('close-api-modal').addEventListener('click', () => document.getElementById('api-modal').classList.add('hidden'));
+
+      document.getElementById('api-fetch-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const sport = document.getElementById('odds-api-league').value;
+        const apiKey = document.getElementById('odds-api-key').value.trim();
+        const statusEl = document.getElementById('api-status-msg');
+        if (!apiKey) { statusEl.textContent = 'Введіть ключ The Odds API.'; return; }
+        localStorage.setItem('betvalue_odds_key', apiKey);
+
+        const cacheKey = `betvalue_api_cache_${sport}`;
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+          if (cached && Date.now() - cached.ts < 15 * 60 * 1000 && Array.isArray(cached.matches)) {
+            state.matches = cached.matches;
+            syncLeagueFilter(); renderMatches(); renderPicks();
+            document.getElementById('api-modal').classList.add('hidden');
+            showToast('Завантажено з кешу (15 хв)');
+            return;
+          }
+        } catch (err) {}
+
+        statusEl.textContent = 'Запит до The Odds API...';
+        try {
+          const url = `https://api.the-odds-api.com/v4/sports/${sport}/odds/?apiKey=${encodeURIComponent(apiKey)}&regions=eu&markets=h2h&oddsFormat=decimal`;
+          const r = await fetch(url);
+          if (!r.ok) { statusEl.textContent = `Помилка API (${r.status}).`; return; }
+          const events = await r.json();
+          const mapped = (Array.isArray(events) ? events : []).slice(0, 20).map((ev, i) => {
+            const book = (ev.bookmakers && ev.bookmakers[0]) || null;
+            const h2h = book && book.markets && book.markets.find(m => m.key === 'h2h');
+            const outcomes = (h2h && h2h.outcomes) || [];
+            const markets = outcomes.map((o) => {
+              const odds = Number(o.price) || 1;
+              const implied = 1 / odds;
+              return { type: '1X2', pick: `${o.name} @ ${book.title}`, odds, modelProb: implied * 1.03, booksCount: (ev.bookmakers || []).length };
+            });
+            const dt = ev.commence_time ? new Date(ev.commence_time).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+            return { id: `api_${i}`, league: ev.sport_title || sport, time: dt, home: ev.home_team, away: ev.away_team, markets };
+          }).filter(m => m.home && m.away);
+
+          state.matches = mapped;
+          localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), matches: mapped }));
+          document.getElementById('data-source-banner').textContent = `Live API (${sport}) — ${mapped.length} матчів.`;
+          syncLeagueFilter(); renderMatches(); renderPicks();
+          document.getElementById('api-modal').classList.add('hidden');
+          showToast(`Завантажено ${mapped.length} матчів`);
+        } catch (err) {
+          statusEl.textContent = 'Мережева помилка при запиті до API.';
+        }
+      });
 
       (async function loadDailyPicksJson() {
         const banner = document.getElementById('data-source-banner');
