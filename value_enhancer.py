@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 CACHE_DIR = Path("data/api_cache")
-EDGE_MIN = -0.02
+EDGE_MIN = 0.03
 EDGE_MAX = 0.15
 MIN_ODDS = 1.25
 MAX_ODDS = 4.50
