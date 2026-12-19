@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-19T12:25:25+00:00",
+  "generated_at": "2026-12-19T13:02:14+00:00",
   "picks_count": 2,
   "matches": [
     {
-      "id": 3069,
+      "id": 3071,
       "league": "Bundesliga - Germany",
       "time": "19.12 16:30",
       "kickoff_utc": "2026-12-19T14:30:00+00:00",
@@ -15,14 +15,14 @@
           "type": "1X2",
           "pick": "П2 (1. FC Köln) @ Unibet (SE)",
           "odds": 3.65,
-          "modelProb": 0.2856,
-          "edge": 0.0424,
+          "modelProb": 0.2871,
+          "edge": 0.0481,
           "booksCount": 20
         }
       ]
     },
     {
-      "id": 3053,
+      "id": 3055,
       "league": "Serie A - Italy",
       "time": "19.12 21:45",
       "kickoff_utc": "2026-12-19T19:45:00+00:00",
