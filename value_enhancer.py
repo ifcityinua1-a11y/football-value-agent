@@ -1,4 +1,5 @@
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -12,10 +13,13 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 CACHE_DIR = Path("data/api_cache")
-EDGE_MIN = 0.03
+CLV_LOG_PATH = Path("data/clv_log.csv")
+
+EDGE_MIN = 0.03       # Мінімум +3% EV, щоб відсікати маржу і шум
 EDGE_MAX = 0.15
 MIN_ODDS = 1.25
 MAX_ODDS = 4.50
+MIN_BOOKMAKERS = 3    # Мінімум 3 контори для надійнішої медіани
 EXCHANGE_KEYS = {"betfair_ex_eu", "matchbook", "smarkets", "betsson"}
 
 TOP_15_LEAGUES = [
@@ -44,7 +48,13 @@ def _cache_file(namespace: str, key: str) -> Path:
     return d / f"{digest}.json"
 
 
-def cached_get_json(namespace: str, url: str, headers: Optional[Dict[str, str]] = None, ttl_seconds: int = 43200, force: bool = False) -> Tuple[Any, Dict[str, str], bool]:
+def cached_get_json(
+    namespace: str,
+    url: str,
+    headers: Optional[Dict[str, str]] = None,
+    ttl_seconds: int = 43200,
+    force: bool = False,
+) -> Tuple[Any, Dict[str, str], bool]:
     path = _cache_file(namespace, url)
     if not force and path.exists():
         try:
@@ -64,7 +74,10 @@ def cached_get_json(namespace: str, url: str, headers: Optional[Dict[str, str]] 
         raise RuntimeError(f"HTTP {exc.code}: {body[:180]}") from exc
 
     try:
-        path.write_text(json.dumps({"ts": time.time(), "headers": resp_headers, "data": data}, ensure_ascii=False), encoding="utf-8")
+        path.write_text(
+            json.dumps({"ts": time.time(), "headers": resp_headers, "data": data}, ensure_ascii=False),
+            encoding="utf-8",
+        )
     except Exception:
         pass
     return data, resp_headers, False
@@ -83,7 +96,10 @@ def fetch_odds_api_top15(force: bool = False) -> List[Dict[str, Any]]:
 
     all_events: List[Dict[str, Any]] = []
     for sport in TOP_15_LEAGUES:
-        url = f"https://api.the-odds-api.com/v4/sports/{urllib.parse.quote(sport)}/odds/?apiKey={urllib.parse.quote(api_key)}&regions=eu&markets=h2h&oddsFormat=decimal"
+        url = (
+            f"https://api.the-odds-api.com/v4/sports/{urllib.parse.quote(sport)}/odds/"
+            f"?apiKey={urllib.parse.quote(api_key)}&regions=eu&markets=h2h&oddsFormat=decimal"
+        )
         try:
             data, headers, from_cache = cached_get_json("odds_api", url, ttl_seconds=43200, force=force)
             rem = headers.get("x-requests-remaining", "?")
@@ -120,13 +136,17 @@ def analyze_all(odds_events: List[Dict[str, Any]], sharp_events: List[Dict[str, 
         commence_raw = ev.get("commence_time", "")
         try:
             commence_dt = datetime.fromisoformat(commence_raw.replace("Z", "+00:00"))
-            if commence_dt <= now_utc + timedelta(minutes=10) or commence_dt > now_utc + timedelta(hours=24):
+            # Беремо тільки майбутні матчі (від +15 хв до +24 год)
+            if commence_dt <= now_utc + timedelta(minutes=15) or commence_dt > now_utc + timedelta(hours=24):
                 continue
         except Exception:
             continue
 
-        home = ev.get("home_team", "")
-        away = ev.get("away_team", "")
+        home = ev.get("home_team", "").strip()
+        away = ev.get("away_team", "").strip()
+        if not home or not away:
+            continue
+
         pair_key = f"{home.lower()}|{away.lower()}"
         if pair_key in seen_pairs:
             continue
@@ -157,7 +177,7 @@ def analyze_all(odds_events: List[Dict[str, Any]], sharp_events: List[Dict[str, 
 
         filtered_markets: List[Dict[str, Any]] = []
         for k, samples in prob_samples.items():
-            if len(samples) < 2 or k not in best_offer:
+            if len(samples) < MIN_BOOKMAKERS or k not in best_offer:
                 continue
             consensus_prob = statistics.median(samples)
             best_odds, best_book = best_offer[k]
@@ -171,56 +191,103 @@ def analyze_all(odds_events: List[Dict[str, Any]], sharp_events: List[Dict[str, 
                     "pick": f"{label} @ {best_book}",
                     "odds": round(best_odds, 2),
                     "modelProb": round(consensus_prob, 4),
+                    "edge": round(edge, 4),
+                    "booksCount": len(samples),
                 })
 
         if filtered_markets:
+            # 1 матч = максимум 1 найсильніший сигнал за edge
+            filtered_markets.sort(key=lambda x: x["edge"], reverse=True)
+            filtered_markets = filtered_markets[:1]
+
             seen_pairs.add(pair_key)
             kyiv_dt = commence_dt.astimezone(timezone(timedelta(hours=2)))
             web_matches.append({
                 "id": 3000 + idx,
                 "league": ev.get("sport_title", "Футбол"),
                 "time": kyiv_dt.strftime("%d.%m %H:%M"),
+                "kickoff_utc": commence_dt.isoformat(timespec="seconds"),
                 "sort_ts": commence_dt.timestamp(),
                 "home": home,
                 "away": away,
                 "markets": filtered_markets,
             })
 
-    for s_idx, sev in enumerate(sharp_events):
-        home = str(sev.get("home_team", "")).strip()
-        away = str(sev.get("away_team", "")).strip()
-        if not home or not away:
-            continue
-        pair_key = f"{home.lower()}|{away.lower()}"
-        if pair_key in seen_pairs:
-            continue
-        try:
-            o1 = float(sev.get("home_odds") or sev.get("odds_1") or 0)
-            ox = float(sev.get("draw_odds") or sev.get("odds_X") or 0)
-            o2 = float(sev.get("away_odds") or sev.get("odds_2") or 0)
-        except Exception:
-            continue
-        if o1 <= 1.05 or ox <= 1.05 or o2 <= 1.05:
-            continue
-        inv_sum = 1 / o1 + 1 / ox + 1 / o2
-        mkts = []
-        for lbl, odd in ((f"П1 ({home})", o1), ("Х (Нічия)", ox), (f"П2 ({away})", o2)):
-            if MIN_ODDS <= odd <= MAX_ODDS:
-                mkts.append({"type": "1X2", "pick": f"{lbl} @ SharpAPI", "odds": round(odd, 2), "modelProb": round((1 / odd) / inv_sum, 4)})
-        if mkts:
-            seen_pairs.add(pair_key)
-            web_matches.append({
-                "id": 6000 + s_idx,
-                "league": str(sev.get("league", "Інша ліга")),
-                "time": str(sev.get("start_time", "Сьогодні"))[:16],
-                "sort_ts": now_utc.timestamp() + 3600,
-                "home": home,
-                "away": away,
-                "markets": mkts,
-            })
+    # Сліпий експорт із SharpAPI вимкнено, бо там немає незалежного розрахунку edge
+    if sharp_events:
+        print(f"[SharpAPI] Пропущено {len(sharp_events)} подій без незалежної оцінки edge.")
 
     web_matches.sort(key=lambda m: m.get("sort_ts", 0))
     return web_matches[:30]
+
+
+def append_clv_log(generated_at: str, matches: List[Dict[str, Any]], log_path: Path = CLV_LOG_PATH) -> int:
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    existing_keys = set()
+    file_exists = log_path.exists() and log_path.stat().st_size > 0
+
+    if file_exists:
+        try:
+            with log_path.open("r", encoding="utf-8", newline="") as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    key = f"{row.get('home','')}|{row.get('away','')}|{row.get('kickoff_utc','')}|{row.get('pick','')}"
+                    existing_keys.add(key)
+        except Exception:
+            pass
+
+    fieldnames = [
+        "generated_at",
+        "league",
+        "kickoff_utc",
+        "time_kyiv",
+        "home",
+        "away",
+        "market_type",
+        "pick",
+        "odds_taken",
+        "model_prob",
+        "edge",
+        "books_count",
+        "odds_close",
+        "result",
+        "pnl",
+        "clv",
+    ]
+
+    added = 0
+    with log_path.open("a", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        if not file_exists:
+            writer.writeheader()
+
+        for m in matches:
+            for mk in m.get("markets", []):
+                dedup_key = f"{m['home']}|{m['away']}|{m.get('kickoff_utc','')}|{mk['pick']}"
+                if dedup_key in existing_keys:
+                    continue
+                writer.writerow({
+                    "generated_at": generated_at,
+                    "league": m["league"],
+                    "kickoff_utc": m.get("kickoff_utc", ""),
+                    "time_kyiv": m["time"],
+                    "home": m["home"],
+                    "away": m["away"],
+                    "market_type": mk["type"],
+                    "pick": mk["pick"],
+                    "odds_taken": mk["odds"],
+                    "model_prob": mk["modelProb"],
+                    "edge": mk.get("edge", ""),
+                    "books_count": mk.get("booksCount", ""),
+                    "odds_close": "",
+                    "result": "",
+                    "pnl": "",
+                    "clv": "",
+                })
+                existing_keys.add(dedup_key)
+                added += 1
+
+    return added
 
 
 def main() -> None:
@@ -234,13 +301,16 @@ def main() -> None:
     sharp_events = fetch_sharpapi_all(force=args.force)
     web_matches = analyze_all(odds_events, sharp_events)
 
+    generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     payload = {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": generated_at,
         "picks_count": len(web_matches),
         "matches": web_matches,
     }
     Path(args.export).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[EXPORT] Збережено {len(web_matches)} матчів у {args.export}")
+    added = append_clv_log(generated_at, web_matches)
+    print(f"[EXPORT] Збережено {len(web_matches)} матчів у {args.export} | Нових у {CLV_LOG_PATH}: {added}")
 
 
-main()
+if __name__ == "__main__":
+    main()
