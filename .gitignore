@@ -11,3 +11,4 @@ __pycache__/
 
 # сміття фаз 1-7 (football-data csv) не трекаємо; data/fotmob — окремо
 /data/*.csv
+!data/clv_log.csv
