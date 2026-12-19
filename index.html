@@ -99,11 +99,6 @@
           </select>
           <select id="filter-league" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none">
             <option value="all">Усі ліги</option>
-            <option value="АПЛ">АПЛ</option>
-            <option value="Ла Ліга">Ла Ліга</option>
-            <option value="Серія А">Серія А</option>
-            <option value="Бундесліга">Бундесліга</option>
-            <option value="УПЛ">УПЛ</option>
           </select>
         </div>
       </div>
@@ -255,7 +250,7 @@
               <option value="Ла Ліга">Ла Ліга</option>
               <option value="Серія А">Серія А</option>
               <option value="Бундесліга">Бундесліга</option>
-              <option value="УПЛ">УПЛ</option>
+              <option value="Championship">Championship</option>
             </select>
           </div>
           <div>
@@ -332,13 +327,9 @@
           <label for="odds-api-key" class="block text-slate-400 mb-1">Ваш API Key (The Odds API)</label>
           <input id="odds-api-key" type="text" placeholder="Вставте API-ключ..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" />
         </div>
-        <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
-          <input id="odds-force-refresh" type="checkbox" class="accent-sky-500 rounded" />
-          <span>Оновити примусово (ігнорувати 4-год кеш)</span>
-        </label>
         <p id="api-status-msg" class="text-[11px] text-amber-300 hidden"></p>
         <button type="button" id="btn-fetch-live-odds" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition">
-          Завантажити реальні матчі (з кешем)
+          Завантажити реальні матчі
         </button>
       </div>
     </div>
@@ -351,40 +342,12 @@
 
   <script>
     (function () {
-      function poissonP(k, lambda) {
-        let fact = 1;
-        for (let i = 2; i <= k; i++) fact *= i;
-        return (Math.pow(lambda, k) * Math.exp(-lambda)) / fact;
-      }
-
-      function computePoissonMarkets(xgHome, xgAway, xCorners, odds) {
-        let pHome = 0, pDraw = 0, pAway = 0, pOver25 = 0, pH1Minus15 = 0;
-        for (let h = 0; h <= 7; h++) {
-          for (let a = 0; a <= 7; a++) {
-            const p = poissonP(h, xgHome) * poissonP(a, xgAway);
-            if (h > a) pHome += p;
-            else if (h === a) pDraw += p;
-            else pAway += p;
-            if (h + a >= 3) pOver25 += p;
-            if (h - a >= 2) pH1Minus15 += p;
-          }
-        }
-        let pCornersUnder95 = 0;
-        for (let c = 0; c <= 9; c++) pCornersUnder95 += poissonP(c, xCorners);
-        const pCornersOver95 = 1 - pCornersUnder95;
-
-        return [
-          { type: '1X2', pick: `П1 (${odds.homeName || 'Господарі'})`, odds: odds.o1, modelProb: Math.max(0.05, Math.min(0.92, pHome)) },
-          { type: 'Тотал', pick: 'ТБ 2.5', odds: odds.over25, modelProb: Math.max(0.05, Math.min(0.90, pOver25)) },
-          { type: 'Фора', pick: 'Ф1 (-1.5)', odds: odds.h15, modelProb: Math.max(0.05, Math.min(0.85, pH1Minus15)) },
-          { type: 'Кутові', pick: 'Кутові Б 9.5', odds: odds.cornersOver95, modelProb: Math.max(0.05, Math.min(0.88, pCornersOver95)) }
-        ];
-      }
-
       const SAMPLE_MATCHES = [
         {
           id: 1, league: 'Бундесліга', time: '21:30', home: 'Гамбург', away: 'Шальке 04',
-          markets: computePoissonMarkets(1.55, 1.25, 10.2, { homeName: 'Гамбург', o1: 2.32, over25: 1.76, h15: 4.10, cornersOver95: 1.88 })
+          markets: [
+            { type: '1X2', pick: 'П1 (Гамбург)', odds: 2.32, modelProb: 0.46, edge: 0.067 }
+          ]
         }
       ];
 
@@ -423,22 +386,203 @@
         showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
       }
 
+      function syncLeagueFilter() {
+        const select = document.getElementById('filter-league');
+        const current = select.value || 'all';
+        const leagues = Array.from(new Set(state.matches.map(m => m.league).filter(Boolean)));
+        select.innerHTML = '<option value="all">Усі ліги</option>' +
+          leagues.map(l => `<option value="${l}">${l}</option>`).join('');
+        select.value = leagues.includes(current) ? current : 'all';
+      }
+
       function buildAllPicks() {
         const list = [];
         state.matches.forEach((m) => {
           let bestPick = null;
-          m.markets.forEach((mk, idx) => {
-            const ev = (mk.modelProb * mk.odds - 1) * 100;
-            const implied = (1 / mk.odds) * 100;
-            const kelly = Math.max(0.5, Math.min(5, ((mk.modelProb * mk.odds - 1) / Math.max(0.05, mk.odds - 1)) * 25));
+          const markets = Array.isArray(m.markets) ? m.markets : [];
+          markets.forEach((mk, idx) => {
+            const odds = Number(mk.odds) || 1;
+            const modelProb = Number(mk.modelProb) || (1 / odds);
+            const ev = typeof mk.edge === 'number'
+              ? mk.edge * 100
+              : (modelProb * odds - 1) * 100;
+            const implied = (1 / odds) * 100;
+            const kelly = Math.max(0.5, Math.min(5, ((modelProb * odds - 1) / Math.max(0.05, odds - 1)) * 25));
             const candidate = {
               pickId: `${m.id}_${idx}`,
               matchId: m.id,
-              league: m.league,
-              time: m.time,
+              league: m.league || 'Футбол',
+              time: m.time || '',
               matchName: `${m.home} — ${m.away}`,
-              type: mk.type,
-              pick: mk.pick,
-              odds: mk.odds,
-              modelProb: Math.round(mk.modelProb * 100),
-              impliedProb: Math.round
+              type: mk.type || '1X2',
+              pick: mk.pick || '',
+              odds,
+              modelProb: Math.round(modelProb * 100),
+              impliedProb: Math.round(implied),
+              ev: Number(ev.toFixed(1)),
+              stake: Number(kelly.toFixed(1)),
+              booksCount: mk.booksCount || null
+            };
+            if (!bestPick || candidate.ev > bestPick.ev) bestPick = candidate;
+          });
+          if (bestPick) list.push(bestPick);
+        });
+        return list.sort((a, b) => b.ev - a.ev);
+      }
+
+      function updateHeader() {
+        document.getElementById('quota-text').textContent = '∞';
+        document.getElementById('tracker-count').textContent = state.tracker.length;
+      }
+
+      function renderPicks() {
+        const marketFilter = document.getElementById('filter-market').value;
+        const leagueFilter = document.getElementById('filter-league').value;
+        const grid = document.getElementById('picks-grid');
+        grid.innerHTML = '';
+
+        const picks = buildAllPicks().filter((p) => {
+          const mOk = marketFilter === 'all' || p.type === marketFilter;
+          const lOk = leagueFilter === 'all' || p.league === leagueFilter;
+          return mOk && lOk;
+        });
+
+        if (picks.length === 0) {
+          grid.innerHTML = '<div class="card-surface rounded-2xl p-6 text-xs text-slate-400 col-span-full text-center">Немає прогнозів під обрані фільтри.</div>';
+          return;
+        }
+
+        picks.forEach((p) => {
+          const card = document.createElement('div');
+          card.className = 'card-surface rounded-2xl p-4 flex flex-col justify-between gap-3 relative overflow-hidden';
+
+          const evColor = p.ev >= 5
+            ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
+            : 'text-amber-300 bg-amber-500/15 border-amber-500/30';
+
+          const booksInfo = p.booksCount ? ` · ${p.booksCount} контор` : '';
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-300">${p.league} · ${p.time}</span>
+              <span class="font-extrabold px-2 py-0.5 rounded-lg border ${evColor}">EV ${p.ev >= 0 ? '+' : ''}${p.ev}%</span>
+            </div>
+
+            <div>
+              <p class="font-bold text-sm text-white">${p.matchName}</p>
+              <div class="mt-2 p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-slate-400">${p.type}</span>
+                  <span class="text-sm font-extrabold text-emerald-400">${p.odds.toFixed(2)}</span>
+                </div>
+                <p class="font-bold text-sm text-white mt-0.5">${p.pick}</p>
+                <p class="text-[11px] text-slate-400 mt-1">Модель: ${p.modelProb}% (лінія ${p.impliedProb}%) · Ставка: ${p.stake}% банку${booksInfo}</p>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="button" data-track="${p.pickId}" class="track-btn w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold transition">+ У трекер</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function renderMatches() {
+        const container = document.getElementById('matches-list');
+        container.innerHTML = '';
+        state.matches.forEach((m) => {
+          const card = document.createElement('div');
+          card.className = 'card-surface rounded-2xl p-4 space-y-3';
+          const mkHtml = (m.markets || []).map((mk) => {
+            const odds = Number(mk.odds) || 1;
+            const modelProb = Number(mk.modelProb) || (1 / odds);
+            const ev = (typeof mk.edge === 'number' ? mk.edge * 100 : (modelProb * odds - 1) * 100).toFixed(1);
+            return `
+              <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400">${mk.type || '1X2'}</span>
+                  <p class="text-xs font-semibold text-white">${mk.pick || ''}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-xs font-extrabold text-amber-300">${odds.toFixed(2)}</span>
+                  <p class="text-[10px] ${Number(ev) >= 5 ? 'text-emerald-400' : 'text-slate-400'}">EV ${Number(ev) >= 0 ? '+' : ''}${ev}%</p>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400">${m.league || 'Футбол'} · ${m.time || ''}</span>
+              <span class="font-bold text-sm text-white">${m.home} — ${m.away}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">${mkHtml}</div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function runSimulation() {
+        const odds = Number(document.getElementById('sim-odds').value);
+        const winPct = Number(document.getElementById('sim-win').value);
+        const stakePct = Number(document.getElementById('sim-stake').value);
+        const startBank = Number(document.getElementById('sim-bank').value);
+
+        document.getElementById('sim-odds-val').textContent = odds.toFixed(2);
+        document.getElementById('sim-win-val').textContent = winPct + '%';
+        document.getElementById('sim-stake-val').textContent = stakePct + '%';
+        document.getElementById('sim-bank-val').textContent = startBank.toLocaleString('uk-UA') + ' ₴';
+
+        const expRoi = ((winPct / 100) * odds - 1) * 100;
+        const breakeven = (1 / odds) * 100;
+
+        const roiEl = document.getElementById('sim-roi-out');
+        roiEl.textContent = (expRoi >= 0 ? '+' : '') + expRoi.toFixed(1) + '%';
+        roiEl.className = 'text-lg font-extrabold mt-0.5 ' + (expRoi >= 5 ? 'text-emerald-400' : (expRoi >= 0 ? 'text-amber-300' : 'text-rose-400'));
+        document.getElementById('sim-breakeven-out').textContent = breakeven.toFixed(1) + '%';
+
+        const labels = [];
+        const series = [];
+        let bank = startBank;
+        for (let i = 0; i <= 200; i += 5) {
+          labels.push(i);
+          series.push(Math.round(bank));
+          for (let k = 0; k < 5; k++) {
+            const stakeAmt = bank * (stakePct / 100);
+            if (Math.random() * 100 < winPct) bank += stakeAmt * (odds - 1);
+            else bank -= stakeAmt;
+            if (bank < 0) bank = 0;
+          }
+        }
+        document.getElementById('sim-final-bank').textContent = 'Фінал: ' + Math.round(bank).toLocaleString('uk-UA') + ' ₴';
+
+        const ctx = document.getElementById('roi-chart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        if (state.chart) {
+          state.chart.data.labels = labels;
+          state.chart.data.datasets[0].data = series;
+          state.chart.update();
+        } else {
+          state.chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{
+                label: 'Банк (₴)',
+                data: series,
+                borderColor: '#10b981',
+                backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                fill: true,
+                tension: 0.25,
+                borderWidth: 2.5,
+                pointRadius: 0
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
+                y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,
