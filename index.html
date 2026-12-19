@@ -393,17 +393,26 @@
           return -1;
         };
         const iMatch = idxOf('match', 'match_name', 'fixture', 'event');
-        const iPick = idxOf('pick', 'selection', 'bet', 'market');
-        const iOdds = idxOf('odds', 'price', 'bet_odds', 'open_odds');
-        const iClose = idxOf('closing_odds', 'close_odds', 'closing', 'pinnacle_close');
+        const iHome = idxOf('home', 'home_team');
+        const iAway = idxOf('away', 'away_team');
+        const iTime = idxOf('time_kyiv', 'kickoff_utc');
+        const iLeague = idxOf('league');
+        const iMarket = idxOf('market_type', 'market');
+        const iPick = idxOf('pick', 'selection', 'bet');
+        const iOdds = idxOf('odds_taken', 'odds', 'price', 'bet_odds', 'open_odds');
+        const iClose = idxOf('odds_close', 'closing_odds', 'close_odds', 'closing');
         const iClv = idxOf('clv', 'clv_pct', 'edge');
-        const iStatus = idxOf('status', 'result', 'outcome');
-        const iProfit = idxOf('profit', 'pnl', 'profit_u');
+        const iStatus = idxOf('result', 'status', 'outcome');
+        const iProfit = idxOf('pnl', 'profit', 'profit_u');
 
         return lines.slice(1).map((line) => {
           const cols = splitLine(line).map(c => c.replace(/^"|"$/g, ''));
+          const matchName = iMatch !== -1 && cols[iMatch]
+            ? cols[iMatch]
+            : `${cols[iHome] || ''} — ${cols[iAway] || ''}`.trim();
           const odds = Number((cols[iOdds] || '').replace(',', '.')) || 0;
           const closingOdds = iClose !== -1 ? (Number((cols[iClose] || '').replace(',', '.')) || 0) : 0;
+
           let clvPct = null;
           if (iClv !== -1 && cols[iClv] !== '') {
             const raw = Number(String(cols[iClv]).replace('%', '').replace(',', '.'));
@@ -411,21 +420,26 @@
           } else if (odds > 1 && closingOdds > 1) {
             clvPct = ((odds / closingOdds) - 1) * 100;
           }
-          const rawStatus = String(cols[iStatus] || '').toLowerCase();
+
+          const rawStatus = String(cols[iStatus] || '').toLowerCase().trim();
           const status = ['won', 'win', 'w', '1', 'зайшла'].includes(rawStatus) ? 'won'
             : ['lost', 'loss', 'l', '0', 'програш'].includes(rawStatus) ? 'lost' : 'pending';
           const profit = iProfit !== -1 && cols[iProfit] !== '' ? Number(String(cols[iProfit]).replace(',', '.')) : null;
 
+          const leaguePrefix = iLeague !== -1 && cols[iLeague] ? `${cols[iLeague]} · ` : '';
+          const timePrefix = iTime !== -1 && cols[iTime] ? `${cols[iTime]} · ` : '';
+          const marketLabel = iMarket !== -1 && cols[iMarket] ? `${cols[iMarket]}: ` : '';
+
           return {
-            matchName: cols[iMatch] || 'Матч з логу',
-            pick: cols[iPick] || 'CLV запис',
+            matchName: `${leaguePrefix}${timePrefix}${matchName}`,
+            pick: `${marketLabel}${cols[iPick] || 'CLV запис'}`,
             odds,
             clvPct,
             status,
             profit: Number.isNaN(profit) ? null : profit,
             isHistory: true
           };
-        }).filter(r => r.matchName && (r.odds > 0 || r.clvPct !== null));
+        }).filter(r => r.matchName && r.matchName !== '—' && (r.odds > 0 || r.clvPct !== null));
       }
 
       async function loadClvLog() {
