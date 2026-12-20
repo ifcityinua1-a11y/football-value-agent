@@ -1,44 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:08:42+00:00",
-  "picks_count": 2,
-  "matches": [
-    {
-      "id": 3045,
-      "league": "Serie A - Italy",
-      "time": "20.12 16:00",
-      "kickoff_utc": "2026-12-20T14:00:00+00:00",
-      "sort_ts": 1797775200.0,
-      "home": "Torino",
-      "away": "Cagliari",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П2 (Cagliari) @ 1xBet",
-          "odds": 4.12,
-          "modelProb": 0.2525,
-          "edge": 0.0404,
-          "booksCount": 22
-        }
-      ]
-    },
-    {
-      "id": 3029,
-      "league": "La Liga - Spain",
-      "time": "20.12 17:15",
-      "kickoff_utc": "2026-12-20T15:15:00+00:00",
-      "sort_ts": 1797779700.0,
-      "home": "Celta Vigo",
-      "away": "Atlético Madrid",
-      "markets": [
-        {
-          "type": "1X2",
-          "pick": "П1 (Celta Vigo) @ Unibet (SE)",
-          "odds": 4.1,
-          "modelProb": 0.2515,
-          "edge": 0.0312,
-          "booksCount": 17
-        }
-      ]
-    }
-  ]
+  "generated_at": "2026-12-20T18:07:25+00:00",
+  "picks_count": 0,
+  "matches": []
 }
