@@ -1,5 +1,44 @@
 {
-  "generated_at": "2026-12-31T20:45:56+00:00",
-  "picks_count": 0,
-  "matches": []
+  "generated_at": "2027-01-01T15:42:01+00:00",
+  "picks_count": 2,
+  "matches": [
+    {
+      "id": 3001,
+      "league": "EPL",
+      "time": "02.01 14:30",
+      "kickoff_utc": "2027-01-02T12:30:00+00:00",
+      "sort_ts": 1798893000.0,
+      "home": "Brighton and Hove Albion",
+      "away": "Manchester United",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "Х (Нічия) @ Unibet (SE)",
+          "odds": 4.4,
+          "modelProb": 0.2347,
+          "edge": 0.0326,
+          "booksCount": 21
+        }
+      ]
+    },
+    {
+      "id": 3052,
+      "league": "Serie A - Italy",
+      "time": "02.01 16:00",
+      "kickoff_utc": "2027-01-02T14:00:00+00:00",
+      "sort_ts": 1798898400.0,
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "markets": [
+        {
+          "type": "1X2",
+          "pick": "П1 (Fiorentina) @ Unibet (SE)",
+          "odds": 3.75,
+          "modelProb": 0.2792,
+          "edge": 0.047,
+          "booksCount": 21
+        }
+      ]
+    }
+  ]
 }
